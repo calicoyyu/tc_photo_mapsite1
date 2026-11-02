@@ -1,0 +1,767 @@
+<!doctype html>
+<html lang="zh-HK">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=5.0">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>東涌歷史照片地圖 — B04</title>
+<link rel="stylesheet" href="css/leaflet.css">
+<link rel="stylesheet" href="css/MarkerCluster.css">
+<link rel="stylesheet" href="css/MarkerCluster.Default.css">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--header-h:52px;--filter-w:280px;--photo-w:360px;
+--bg:#f0f2f5;--panel:#fff;--border:#e2e5e9;--text:#1a1a2e;--text2:#6c7184;
+--primary:#1976D2;--unknown:#9E9E9E;
+--t-high-b:#2E7D32;--t-high-f:#66BB6A;
+--t-med-b:#1565C0;--t-med-f:#42A5F5;
+--t-low-b:#F57F17;--t-low-f:#FFB300;
+--t-unk-b:#757575;--t-unk-f:#BDBDBD;
+}
+html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang TC','Microsoft JhengHei',Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.app-header{height:var(--header-h);background:var(--panel);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 16px;flex-shrink:0;gap:12px}
+.app-header h1{font-size:16px;font-weight:600;white-space:nowrap}
+.app-header .subtitle{font-size:12px;color:var(--text2);white-space:nowrap}
+.app-body{flex:1;display:flex;overflow:hidden;position:relative}
+
+/* Filter Panel */
+.filter-panel{width:var(--filter-w);flex-shrink:0;background:var(--panel);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.filter-panel-header{padding:12px 16px;border-bottom:1px solid var(--border);flex-shrink:0}
+.filter-panel-header h2{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;color:var(--text2);margin-bottom:6px}
+.record-count{font-size:13px}
+.record-count .cn{font-weight:700;color:var(--primary)}
+.filter-panel-body{flex:1;overflow-y:auto;padding:8px 0}
+.filter-group{padding:12px 16px;border-bottom:1px solid var(--border)}
+.filter-group-title{font-size:13px;font-weight:600;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.filter-group-actions{display:flex;gap:4px}
+.filter-btn{font-size:11px;color:var(--primary);background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:4px}
+.filter-btn:hover{background:rgba(25,118,210,.08)}
+.fcl{display:flex;flex-direction:column;gap:6px}
+.fc{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:13px;padding:3px 0}
+.fc input[type=checkbox]{margin:0;cursor:pointer;accent-color:var(--primary)}
+.fc .dot{width:10px;height:10px;border-radius:50%;border:2px solid;flex-shrink:0}
+.fc .dot.d{border-style:dashed}
+.fc .cnt{color:var(--text2);font-size:11px;margin-left:auto}
+
+/* Map Panel */
+.map-panel{flex:1;position:relative;overflow:hidden;display:flex;flex-direction:column}
+#map{flex:1;width:100%;background:#e8eaed}
+.map-legend{position:absolute;bottom:16px;right:16px;background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:8px;padding:10px 14px;font-size:12px;z-index:500;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.map-legend .lt{font-weight:600;margin-bottom:6px;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--text2)}
+.map-legend .li{display:flex;align-items:center;gap:8px;margin:4px 0}
+.map-legend .ld{width:12px;height:12px;border-radius:50%;border:2px solid;flex-shrink:0}
+.map-legend .ld.d{border-style:dashed}
+.no-results{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(255,255,255,.95);border:1px solid var(--border);border-radius:8px;padding:16px 24px;text-align:center;font-size:13px;color:var(--text2);z-index:500;box-shadow:0 2px 12px rgba(0,0,0,.1)}
+
+/* Photo Panel */
+.photo-panel{width:var(--photo-w);flex-shrink:0;background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.photo-panel-header{padding:12px 16px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-shrink:0}
+.photo-panel-header h2{font-size:14px;font-weight:600}
+.photo-panel-close{display:none;background:none;border:none;font-size:20px;cursor:pointer;color:var(--text2);padding:0;line-height:1}
+.photo-panel-body{flex:1;overflow-y:auto}
+.no-sel{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;padding:24px;text-align:center;color:var(--text2)}
+.no-sel .icon{font-size:48px;margin-bottom:12px;opacity:.3}
+.no-sel p{font-size:13px;line-height:1.6}
+
+.photo-id-bar{padding:10px 16px;background:#f8f9fa;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between}
+.photo-id{font-size:15px;font-weight:700}
+.conf-badge{font-size:11px;font-weight:600;padding:3px 10px;border-radius:12px;white-space:nowrap}
+.conf-badge.conf-high{background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7}
+.conf-badge.conf-medium{background:#E3F2FD;color:#1565C0;border:1px solid #90CAF9}
+.conf-badge.conf-low{background:#FFF8E1;color:#F57F17;border:1px solid #FFD54F}
+.conf-badge.conf-unknown{background:#F5F5F5;color:#616161;border:1px dashed #9E9E9E;font-style:italic}
+.unknown-warning{padding:8px 16px;background:#FFF3E0;border-bottom:1px solid var(--border);font-size:12px;color:#E65100}
+.photo-image-wrap{padding:12px 16px;text-align:center}
+.photo-image-wrap img{max-width:100%;max-height:280px;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.img-err{width:100%;height:180px;background:#f5f5f5;border-radius:8px;border:1px dashed var(--border);display:flex;align-items:center;justify-content:center;color:var(--text2);font-size:12px}
+.photo-meta{padding:0 16px 16px}
+.meta-row{display:flex;padding:8px 0;border-bottom:1px solid #f0f0f0;gap:12px}
+.meta-row:last-child{border-bottom:none}
+.meta-label{font-size:12px;color:var(--text2);width:80px;flex-shrink:0;font-weight:500}
+.meta-value{font-size:13px;color:var(--text);word-break:break-word;flex:1}
+.meta-value.unk{color:var(--unknown);font-style:italic}
+
+/* Marker styles */
+.marker-pin{position:relative;display:flex;align-items:center;justify-content:center}
+.marker-dot{width:16px;height:16px;border-radius:50%;border:2px solid;transition:all .2s ease;cursor:pointer}
+.marker-pin.dashed .marker-dot{border-style:dashed}
+.marker-pin.selected .marker-dot{width:22px;height:22px;border-width:3px;box-shadow:0 0 0 3px rgba(255,255,255,.85),0 2px 6px rgba(0,0,0,.3)}
+.marker-pin.selected::after{content:'';position:absolute;top:50%;left:50%;width:32px;height:32px;border-radius:50%;border:2px solid #FFD600;transform:translate(-50%,-50%);animation:mp 1.5s ease-out infinite;pointer-events:none}
+@keyframes mp{0%{transform:translate(-50%,-50%) scale(.6);opacity:1}100%{transform:translate(-50%,-50%) scale(1.8);opacity:0}}
+
+/* Permanent place-name labels (no tooltip bubble, plain text on map) */
+.leaflet-tooltip.place-label{background:none;box-shadow:none;border:none;color:#1a1a2e00;font-size:11px;font-weight:600;padding:0;white-space:nowrap;text-shadow:-1px -1px 0 #fffaf400,1px -1px 0 #fffaf400,-1px 1px 0 #fffaf400,1px 1px 0 #fffaf400,0 0 4px #fffaf400,0 0 4px #fffaf400;opacity:0;pointer-events:none}
+.leaflet-tooltip.place-label::before{display:none}
+.leaflet-tooltip.place-label.unknown{color:#75757500;font-style:italic;font-weight:500}
+
+/* CUHK credit */
+.map-credit{position:absolute;top:10px;right:10px;z-index:500;font-size:11px;color:var(--text2);background:rgba(255,255,255,.85);padding:4px 10px;border-radius:6px;border:1px solid var(--border);backdrop-filter:blur(4px);pointer-events:auto}
+
+/* Panel collapse toggles */
+.panel-toggle{position:absolute;top:50%;transform:translateY(-50%);width:20px;height:48px;background:var(--panel);border:1px solid var(--border);border-radius:6px;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:14px;color:var(--text2);z-index:600;transition:all .2s;user-select:none}
+.panel-toggle:hover{background:var(--bg);color:var(--text)}
+.toggle-left{left:0;border-left:none;border-radius:0 6px 6px 0}
+.toggle-right{right:0;border-right:none;border-radius:6px 0 0 6px}
+.filter-panel.collapsed{width:0!important;border-right:none;overflow:hidden}
+.filter-panel.collapsed+.map-panel .toggle-left{left:0;border-radius:0 6px 6px 0}
+.photo-panel.collapsed{width:0!important;border-left:none;overflow:hidden}
+.photo-panel.collapsed~.toggle-right,.map-panel .toggle-right.photo-hidden{right:0;border-radius:6px 0 0 6px}
+
+/* Search box */
+.search-box{padding:8px 16px;border-bottom:1px solid var(--border);flex-shrink:0}
+.search-box input{width:100%;padding:6px 10px;border:1px solid var(--border);border-radius:6px;font-size:13px;outline:none;transition:border-color .15s}
+.search-box input:focus{border-color:var(--primary)}
+
+/* Map action buttons */
+.map-actions{position:absolute;top:10px;left:48px;z-index:500;display:flex;gap:6px}
+.map-btn{background:rgba(255,255,255,.9);border:1px solid var(--border);border-radius:6px;padding:6px 10px;font-size:12px;cursor:pointer;color:var(--text);transition:all .15s;display:flex;align-items:center;gap:4px;backdrop-filter:blur(4px)}
+.map-btn:hover{background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+
+/* Photo navigation */
+.photo-nav{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--border);background:#f8f9fa;flex-shrink:0}
+.photo-nav button{background:none;border:1px solid var(--border);border-radius:6px;padding:4px 12px;cursor:pointer;font-size:14px;color:var(--text);transition:all .15s}
+.photo-nav button:hover:not(:disabled){background:var(--primary);color:#fff;border-color:var(--primary)}
+.photo-nav button:disabled{opacity:.3;cursor:default}
+.photo-nav .pos{font-size:12px;color:var(--text2);white-space:nowrap}
+
+/* Cluster styling */
+.marker-cluster-small{background-color:rgba(25,118,210,.15)}
+.marker-cluster-small div{background-color:rgba(25,118,210,.55);color:#fff}
+.marker-cluster-medium{background-color:rgba(25,118,210,.25)}
+.marker-cluster-medium div{background-color:rgba(25,118,210,.65);color:#fff}
+.marker-cluster-large{background-color:rgba(25,118,210,.35)}
+.marker-cluster-large div{background-color:rgba(25,118,210,.75);color:#fff}
+
+/* Mobile tabs */
+.mobile-tabs{display:none}
+
+/* Panel transitions */
+.filter-panel,.photo-panel{transition:width .25s ease}
+.filter-panel-body,.photo-panel-body{min-width:var(--filter-w)}
+.photo-panel-body{min-width:var(--photo-w)}
+
+/* Desktop */
+@media(min-width:1024px){.app-body{flex-direction:row}}
+
+/* Tablet */
+@media(min-width:768px) and (max-width:1023px){
+:root{--filter-w:240px}
+.photo-panel{position:absolute;right:0;top:0;bottom:0;width:320px;transform:translateX(100%);transition:transform .3s ease;z-index:1000;box-shadow:-3px 0 12px rgba(0,0,0,.12)}
+.photo-panel.open{transform:translateX(0)}
+.photo-panel-close{display:block}
+.panel-toggle{display:none}
+.map-actions{left:48px}
+}
+
+/* Mobile */
+@media(max-width:767px){
+.app-body{flex-direction:column}
+.filter-panel{width:100%;border-right:none;border-bottom:1px solid var(--border);display:none}
+.filter-panel.active{display:flex;flex:1}
+.map-panel{display:none}
+.map-panel.active{display:flex;flex:1}
+.photo-panel{width:100%;border-left:none;border-top:1px solid var(--border);display:none}
+.photo-panel.active{display:flex;flex:1}
+.photo-panel-close{display:block}
+.panel-toggle{display:none}
+.mobile-tabs{display:flex;height:48px;background:var(--panel);border-top:1px solid var(--border);flex-shrink:0}
+.mobile-tab{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:none;cursor:pointer;font-size:10px;color:var(--text2);padding:4px}
+.mobile-tab.active{color:var(--primary)}
+.mobile-tab .ti{font-size:18px}
+.map-legend{bottom:8px;right:8px;padding:6px 10px;font-size:10px}
+.map-credit{font-size:9px;padding:2px 6px;top:6px;right:6px}
+.map-actions{left:44px;top:6px}
+.map-btn{padding:4px 8px;font-size:10px}
+.photo-nav{padding:6px 10px}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="app-header">
+    <h1>東涌歷史照片地圖</h1>
+    <span class="subtitle">Box B04</span>
+  </header>
+  <div class="app-body">
+    <aside class="filter-panel" id="filterPanel">
+      <div class="filter-panel-header">
+        <h2>篩選條件</h2>
+        <div class="record-count">共 <span class="cn" id="totalCount">0</span> 張 · 顯示 <span class="cn" id="visibleCount">0</span> 張</div>
+      </div>
+      <div class="search-box"><input type="text" id="searchInput" placeholder="搜尋照片編號、地點、備註…" /></div>
+      <div class="filter-panel-body" id="filterBody"></div>
+    </aside>
+    <main class="map-panel active" id="mapPanel">
+      <div id="map"></div>
+      <div class="map-actions">
+        <button class="map-btn" id="fitBtn" title="縮放至所有可見標記">&#128269; 全部標記</button>
+      </div>
+      <div class="map-credit">資料來源：香港中文大學人類學系</div>
+      <div class="panel-toggle toggle-left" id="toggleLeft" title="收起/展開篩選面板">&#9664;</div>
+      <div class="panel-toggle toggle-right" id="toggleRight" title="收起/展開照片面板">&#9654;</div>
+      <div class="map-legend">
+        <div class="lt">坐標精度</div>
+        <div class="li"><span class="ld" style="border-color:var(--t-high-b);background:var(--t-high-f)"></span>高 (Exact / Approx / Pier)</div>
+        <div class="li"><span class="ld" style="border-color:var(--t-med-b);background:var(--t-med-f)"></span>中 (Village / Bay)</div>
+        <div class="li"><span class="ld" style="border-color:var(--t-low-b);background:var(--t-low-f)"></span>低 (District)</div>
+        <div class="li"><span class="ld d" style="border-color:var(--t-unk-b);background:var(--t-unk-f)"></span><i>未知 (Unknown)</i></div>
+      </div>
+      <div class="no-results" id="noResults">沒有符合篩選條件的照片</div>
+    </main>
+    <aside class="photo-panel" id="photoPanel">
+      <div class="photo-panel-header">
+        <h2>照片詳情</h2>
+        <button class="photo-panel-close" id="photoPanelClose">&times;</button>
+      </div>
+      <div class="photo-nav" id="photoNav" style="display:none">
+        <button id="prevPhoto" title="上一張">&#9664;</button>
+        <span class="pos" id="photoPos">— / —</span>
+        <button id="nextPhoto" title="下一張">&#9654;</button>
+      </div>
+      <div class="photo-panel-body" id="photoPanelBody">
+        <div class="no-sel"><div class="icon">&#128247;</div><p>點擊地圖上的標記<br>查看照片及元數據</p></div>
+      </div>
+    </aside>
+  </div>
+  <nav class="mobile-tabs" id="mobileTabs">
+    <button class="mobile-tab" data-tab="filterPanel"><span class="ti">&#9776;</span><span>篩選</span></button>
+    <button class="mobile-tab active" data-tab="mapPanel"><span class="ti">&#128506;</span><span>地圖</span></button>
+    <button class="mobile-tab" data-tab="photoPanel"><span class="ti">&#128247;</span><span>照片</span></button>
+  </nav>
+</div>
+<script src="js/leaflet.js"></script>
+<script src="js/leaflet.markercluster.js"></script>
+<script src="data/individualphoto_B04_filled_4.js"></script>
+<script>
+/* ── Override default spiral spiderfy with a grid layout for clearer distribution ── */
+L.MarkerCluster.prototype._generatePointsSpiral = function(count, center) {
+    var mult = this._group.options.spiderfyDistanceMultiplier || 1;
+    var sep = 20 * mult;   /* pixel separation between grid points */
+    var cols = Math.ceil(Math.sqrt(count));
+    var rows = Math.ceil(count / cols);
+    var ox = center.x - ((cols - 1) * sep) / 2;
+    var oy = center.y - ((rows - 1) * sep) / 2;
+    var pts = [];
+    pts.length = count;
+    for (var i = 0; i < count; i++) {
+        var c = i % cols;
+        var r = Math.floor(i / cols);
+        pts[i] = new L.Point(ox + c * sep, oy + r * sep)._round();
+    }
+    return pts;
+};
+
+/* ── Confidence configuration (4 unified tiers) ── */
+var CONF = {
+  'Exact':{tier:'high',color:'#2E7D32',fill:'#66BB6A',dashed:false,order:0},
+  'Approximate':{tier:'high',color:'#2E7D32',fill:'#66BB6A',dashed:false,order:1},
+  'Pier-level':{tier:'high',color:'#2E7D32',fill:'#66BB6A',dashed:false,order:2},
+  'Village-level':{tier:'medium',color:'#1565C0',fill:'#42A5F5',dashed:false,order:3},
+  'Bay-level':{tier:'medium',color:'#1565C0',fill:'#42A5F5',dashed:false,order:4},
+  'District-level':{tier:'low',color:'#F57F17',fill:'#FFB300',dashed:false,order:5},
+  'Unknown':{tier:'unknown',color:'#757575',fill:'#BDBDBD',dashed:true,order:6}
+};
+var F = {
+  photoId:'照片總編號', captureDate:'指攝日期', placeName:'照片地點',
+  subject:'photo_subject', coordSrc:'coordinate_source', coordConf:'coordinate_confidence',
+  locNote:'location_note', notes:'notes', photoPath:'photo_path', lat:'latitude', lng:'longitude'
+};
+function ci(c){ return CONF[c] || CONF['Unknown']; }
+function photoUrl(p){ return p ? 'images/'+String(p).replace(/[\\/:]/g,'_').trim() : null; }
+function fname(p){ return p ? String(p).split(/[\\\/]/).pop() : ''; }
+function esc(s){ if(s===null||s===undefined) return ''; return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+function disp(v){ return (v===null||v===undefined||v==='') ? '—' : esc(v); }
+
+/* ── Map init (bounds from original index.html) ── */
+var map = L.map('map', { zoomControl:true, maxZoom:28, minZoom:1 })
+  .fitBounds([[22.261437485607807,113.89336128465693],[22.30779186957927,113.97431590523566]]);
+
+/* ── Raster layers (data/*.png + bounds from original) ── */
+[
+  {p:'pane_OPM100_2025_0',i:'data/OPM100_2025_0.png',b:[[22.076205181083964,113.75167100210537],[22.624727555473488,114.51155829843452]],z:400},
+  {p:'pane_63D9SE8B00_1',i:'data/63D9SE8B00_1.png',b:[[22.2845049777764,113.93410190516055],[22.289934026843603,113.94138886434231]],z:401},
+  {p:'pane_63D9SE9A00_2',i:'data/63D9SE9A00_2.png',b:[[22.284515695281364,113.94137979025932],[22.289944420918758,113.94866647334709]],z:402},
+  {p:'pane_63D9SE8C00_3',i:'data/63D9SE8C00_3.png',b:[[22.2790756047447,113.92683365962723],[22.2845049777764,113.934120611394]],z:403}
+].forEach(function(r){
+  map.createPane(r.p);
+  map.getPane(r.p).style.zIndex = r.z;
+  map.addLayer(L.imageOverlay(r.i, r.b, {pane:r.p}));
+});
+
+/* ── Cluster group (spiderfy: circle for ≤8, grid for ≥9; see override above) ── */
+var clusterGroup = L.markerClusterGroup({
+  showCoverageOnHover:false, spiderfyDistanceMultiplier:2, maxClusterRadius:45,
+  spiderLegPolylineOptions:{weight:1.5,color:'#999',opacity:.4},
+  iconCreateFunction:function(cluster){
+    var n = cluster.getChildCount();
+    var s = n<10?'small':(n<20?'medium':'large');
+    return L.divIcon({html:'<div><span>'+n+'</span></div>',className:'marker-cluster marker-cluster-'+s,iconSize:[32,32]});
+  }
+});
+map.addLayer(clusterGroup);
+
+/* ── Create markers from json_individualphoto_B04_filled_4.features ── */
+var features = json_individualphoto_B04_filled_4.features;
+var allMarkers = [];
+var selectedMarker = null;
+
+function mkIcon(c, sel){
+  var cls = 'marker-pin';
+  if (c.dashed) cls += ' dashed';
+  if (sel) cls += ' selected';
+  return L.divIcon({
+    className:cls,
+    html:'<div class="marker-dot" style="border-color:'+c.color+';background:'+c.fill+'"></div>',
+    iconSize:[24,24], iconAnchor:[12,12], tooltipAnchor:[0,-14]
+  });
+}
+
+features.forEach(function(feature, idx){
+  var p = feature.properties;
+  var co = feature.geometry.coordinates;
+  var ll = [co[1], co[0]];
+  var conf = p[F.coordConf] || 'Unknown';
+  var c = ci(conf);
+
+  var marker = L.marker(ll, {icon:mkIcon(c,false)});
+  marker._feature = feature;
+  marker._confInfo = c;
+  marker._idx = idx;
+
+  var placeText = p[F.placeName] || '';
+  var lc = 'place-label';
+  if (conf === 'Unknown'){ lc += ' unknown'; placeText = '<i>'+esc(placeText)+'</i>'; }
+  else placeText = esc(placeText);
+  marker.bindTooltip(placeText, {permanent:true, offset:[0,0], direction:'top', className:lc});
+
+  marker.on('click', function(){ selectMarker(marker); });
+  allMarkers.push(marker);
+  clusterGroup.addLayer(marker);
+});
+
+var visibleMarkers = []; /* ordered list for prev/next navigation */
+
+/* ──────────────────────────────────────────────────────────────────────────
+   Label deduplication v3 — spatial clustering + per-unique-name centroid pick
+   ──────────────────────────────────────────────────────────────────────────
+   For each group of markers that overlap (within CLUSTER_TH pixels on screen),
+   only the marker closest to the group's centroid gets its tooltip shown —
+   one tooltip per unique place name per cluster.  This replaces the old
+   first-come-first-served overlap hiding and eliminates the 200 ms delay.
+────────────────────────────────────────────────────────────────────────── */
+
+var CLUSTER_TH = 50;          /* pixel radius for "same cluster"           */
+var CLUSTER_TH_SQ = CLUSTER_TH * CLUSTER_TH;
+
+function updateLabels(){
+    /* 1 ── Collect markers currently rendered (unclustered) on the map ── */
+    var items = [];
+    for (var i = 0; i < allMarkers.length; i++){
+        var m = allMarkers[i];
+        if (!clusterGroup.hasLayer(m) || !m._icon) continue;
+        var co = m._feature.geometry.coordinates;
+        var pt = map.latLngToContainerPoint([co[1], co[0]]);
+        var name = (m._feature.properties[F.placeName] || '').trim();
+        items.push({ m: m, x: pt.x, y: pt.y, name: name });
+    }
+
+    /* 2 ── Reset all tooltips to default (transparent via CSS) ── */
+    for (var j = 0; j < items.length; j++){
+        var t = items[j].m.getTooltip();
+        if (t && t._container){
+            t._container.style.opacity = '';
+            t._container.style.pointerEvents = '';
+        }
+    }
+    if (items.length === 0) return;
+
+    /* 3 ── Greedy spatial clustering: assign each marker to the first
+            cluster whose running centroid is within CLUSTER_TH pixels ── */
+    var clusters = [];                       /* each: {cx, cy, ids:[]}    */
+    for (var k = 0; k < items.length; k++){
+        var placed = false;
+        for (var c = 0; c < clusters.length; c++){
+            var cl = clusters[c];
+            var dx = items[k].x - cl.cx;
+            var dy = items[k].y - cl.cy;
+            if (dx*dx + dy*dy <= CLUSTER_TH_SQ){
+                var n = cl.ids.length;
+                cl.cx = (cl.cx * n + items[k].x) / (n + 1);
+                cl.cy = (cl.cy * n + items[k].y) / (n + 1);
+                cl.ids.push(k);
+                placed = true;
+                break;
+            }
+        }
+        if (!placed) clusters.push({ cx: items[k].x, cy: items[k].y, ids: [k] });
+    }
+
+    /* 4 ── For each cluster, pick one tooltip per unique place name:
+            the marker closest to the cluster centroid ── */
+    for (var c2 = 0; c2 < clusters.length; c2++){
+        var cl2 = clusters[c2];
+        var cx = cl2.cx, cy = cl2.cy;
+
+        /* Group marker indices by place name */
+        var byName = {};
+        for (var r = 0; r < cl2.ids.length; r++){
+            var idx = cl2.ids[r];
+            var nm = items[idx].name;
+            if (!nm) continue;               /* skip empty place names    */
+            if (!byName[nm]) byName[nm] = [];
+            byName[nm].push(idx);
+        }
+
+        /* For each unique name, find the marker closest to centroid */
+        var names = Object.keys(byName);
+        for (var s = 0; s < names.length; s++){
+            var group = byName[names[s]];
+            var best   = group[0];
+            var bestD  = (items[best].x - cx)*(items[best].x - cx)
+                       + (items[best].y - cy)*(items[best].y - cy);
+            for (var g = 1; g < group.length; g++){
+                var gi = group[g];
+                var d  = (items[gi].x - cx)*(items[gi].x - cx)
+                       + (items[gi].y - cy)*(items[gi].y - cy);
+                if (d < bestD){ best = gi; bestD = d; }
+            }
+            /* Re-show this marker's tooltip (override CSS transparent default) */
+            var tt = items[best].m.getTooltip();
+            if (tt && tt._container){
+                tt._container.style.opacity = '1';
+                tt._container.style.pointerEvents = 'auto';
+                tt._container.style.color = '#FFFAF4';
+                tt._container.style.weight = '900'
+            }
+        }
+    }
+
+
+}
+
+/* ── Scheduler: use requestAnimationFrame for near-zero-delay updates,
+      falling back to setTimeout only when an explicit delay is requested
+      (e.g. panel-collapse transitions that need to wait for CSS animation) ── */
+var labelRAF = null;
+var labelTimer = null;
+function scheduleUpdateLabels(delay){
+    if (delay && delay > 16){
+        clearTimeout(labelTimer);
+        labelTimer = setTimeout(updateLabels, delay);
+        return;
+    }
+    if (labelRAF) return;               /* already scheduled — coalesce    */
+    labelRAF = requestAnimationFrame(function(){
+        labelRAF = null;
+        updateLabels();
+    });
+}
+
+/* ── Marker selection ── */
+function selectMarker(marker){
+  if (selectedMarker && selectedMarker !== marker){
+    selectedMarker.setIcon(mkIcon(selectedMarker._confInfo, false));
+  }
+  selectedMarker = marker;
+  marker.setIcon(mkIcon(marker._confInfo, true));
+  showPhotoDetail(marker._feature);
+  updatePhotoNav();
+
+  var pp = document.getElementById('photoPanel');
+  if (window.innerWidth < 1024){
+    pp.classList.add('open');
+    if (window.innerWidth < 768) switchTab('photoPanel');
+  }
+  var co = marker._feature.geometry.coordinates;
+  map.panTo([co[1], co[0]], {animate:true});
+}
+
+function updatePhotoNav(){
+  var nav = document.getElementById('photoNav');
+  if (!selectedMarker){ nav.style.display = 'none'; return; }
+  nav.style.display = 'flex';
+  var idx = visibleMarkers.indexOf(selectedMarker);
+  if (idx < 0){ nav.style.display = 'none'; return; }
+  document.getElementById('photoPos').textContent = (idx+1)+' / '+visibleMarkers.length;
+  document.getElementById('prevPhoto').disabled = (idx <= 0);
+  document.getElementById('nextPhoto').disabled = (idx >= visibleMarkers.length-1);
+}
+
+/* ── Photo detail panel ── */
+function metaRow(label, value, unk){
+  return '<div class="meta-row"><span class="meta-label">'+label+'</span>'+
+    '<span class="meta-value'+(unk?' unk':'')+'">'+disp(value)+'</span></div>';
+}
+function showPhotoDetail(feature){
+  var p = feature.properties;
+  var conf = p[F.coordConf] || 'Unknown';
+  var c = ci(conf);
+  var photoId = p[F.photoId] || '';
+  var fn = fname(p[F.photoPath]);
+  var url = photoUrl(p[F.photoPath]);
+  var lat = p[F.lat], lng = p[F.lng];
+  var coords = (lat!==null && lat!==undefined) ? (Number(lat).toFixed(5)+', '+Number(lng).toFixed(5)) : '—';
+
+  var h = '';
+  if (conf === 'Unknown')
+    h += '<div class="unknown-warning">⚠ 此照片的拍攝位置不確定</div>';
+
+  h += '<div class="photo-id-bar"><span class="photo-id">'+esc(photoId)+'</span>';
+  h += '<span class="conf-badge conf-'+c.tier+'">'+(c.dashed?'<i>'+esc(conf)+'</i>':esc(conf))+'</span></div>';
+
+  h += '<div class="photo-image-wrap">';
+  if (url)
+    h += '<img src="'+esc(url)+'" alt="'+esc(photoId)+'" onerror="this.style.display=\'none\';this.nextElementSibling.style.display=\'flex\'"/>'+
+         '<div class="img-err" style="display:none">照片載入失敗</div>';
+  else
+    h += '<div class="img-err" style="display:flex">無照片路徑</div>';
+  h += '</div>';
+
+  h += '<div class="photo-meta">';
+  h += metaRow('檔案名稱', fn);
+  h += metaRow('地點', p[F.placeName]);
+  h += metaRow('拍攝日期', p[F.captureDate]);
+  h += metaRow('照片主題', p[F.subject]);
+  h += metaRow('坐標', coords);
+  h += metaRow('位置精度', conf, conf==='Unknown');
+  h += metaRow('坐標來源', p[F.coordSrc]);
+  h += metaRow('備註', p[F.notes]);
+  h += metaRow('位置說明', p[F.locNote]);
+  h += '</div>';
+
+  document.getElementById('photoPanelBody').innerHTML = h;
+}
+function showNoSelection(){
+  document.getElementById('photoPanelBody').innerHTML =
+    '<div class="no-sel"><div class="icon">&#128247;</div><p>點擊地圖上的標記<br>查看照片及元數據</p></div>';
+  document.getElementById('photoNav').style.display = 'none';
+}
+
+/* ── Filters ── */
+var FILTER_DEFS = [
+  {id:'placeName', label:'地點 (place_name)', field:F.placeName, colored:false},
+  {id:'subject', label:'照片主題 (photo_subject)', field:F.subject, colored:false},
+  {id:'precision', label:'位置精度 (location_precision)', field:F.coordConf, colored:true}
+];
+var filterState = {};
+
+function buildFilters(){
+  var body = document.getElementById('filterBody');
+  body.innerHTML = '';
+  FILTER_DEFS.forEach(function(fd){
+    var vm = {};
+    features.forEach(function(f){
+      var v = f.properties[fd.field];
+      if (v!==null && v!==undefined && v!=='') vm[v] = (vm[v]||0)+1;
+    });
+    var values;
+    if (fd.colored) values = Object.keys(vm).sort(function(a,b){return (ci(a).order)-(ci(b).order);});
+    else values = Object.keys(vm).sort();
+
+    filterState[fd.id] = {};
+    values.forEach(function(v){ filterState[fd.id][v] = true; });
+
+    var g = document.createElement('div');
+    g.className = 'filter-group';
+    var t = document.createElement('div');
+    t.className = 'filter-group-title';
+    t.innerHTML = '<span>'+fd.label+'</span>';
+    var a = document.createElement('div');
+    a.className = 'filter-group-actions';
+    a.innerHTML = '<button class="filter-btn" data-action="all" data-id="'+fd.id+'">全選</button>'+
+                  '<button class="filter-btn" data-action="clear" data-id="'+fd.id+'">清除</button>';
+    t.appendChild(a);
+    g.appendChild(t);
+
+    var list = document.createElement('div');
+    list.className = 'fcl';
+    values.forEach(function(v){
+      var item = document.createElement('label');
+      item.className = 'fc';
+      var cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = true;
+      cb.dataset.fid = fd.id; cb.dataset.val = v;
+      var lab = document.createElement('span');
+      lab.textContent = v;
+
+      if (fd.colored){
+        var c = ci(v);
+        var dot = document.createElement('span');
+        dot.className = 'dot'+(c.dashed?' d':'');
+        dot.style.borderColor = c.color;
+        dot.style.background = c.fill;
+        item.appendChild(cb); item.appendChild(dot); item.appendChild(lab);
+        if (c.dashed){ lab.style.fontStyle='italic'; lab.style.color='#757575'; }
+      } else {
+        item.appendChild(cb); item.appendChild(lab);
+      }
+      var cnt = document.createElement('span');
+      cnt.className = 'cnt';
+      cnt.textContent = '('+vm[v]+')';
+      item.appendChild(cnt);
+
+      cb.addEventListener('change', function(){
+        filterState[this.dataset.fid][this.dataset.val] = this.checked;
+        applyFilters();
+      });
+      list.appendChild(item);
+    });
+    g.appendChild(list);
+    body.appendChild(g);
+  });
+
+  body.querySelectorAll('.filter-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var id = this.dataset.id, action = this.dataset.action;
+      body.querySelectorAll('input[data-fid="'+id+'"]').forEach(function(cb){
+        cb.checked = (action === 'all');
+        filterState[id][cb.dataset.val] = cb.checked;
+      });
+      applyFilters();
+    });
+  });
+}
+
+var searchTerm = '';
+function applyFilters(){
+  var vis = 0;
+  visibleMarkers = [];
+  var st = searchTerm.toLowerCase().trim();
+  allMarkers.forEach(function(m){
+    var p = m._feature.properties;
+    var pv = p[F.placeName] || '', sv = p[F.subject] || '', cv = p[F.coordConf] || 'Unknown';
+    var ok = (filterState.placeName[pv]!==false) && (filterState.subject[sv]!==false) && (filterState.precision[cv]!==false);
+    if (ok && st){
+      var searchText = ((p[F.photoId]||'')+' '+(p[F.placeName]||'')+' '+(p[F.notes]||'')+' '+(p[F.subject]||'')+' '+(p[F.captureDate]||'')).toLowerCase();
+      if (searchText.indexOf(st) === -1) ok = false;
+    }
+    if (ok){
+      if (!clusterGroup.hasLayer(m)) clusterGroup.addLayer(m);
+      vis++;
+      visibleMarkers.push(m);
+    } else {
+      if (clusterGroup.hasLayer(m)) clusterGroup.removeLayer(m);
+      if (selectedMarker === m){
+        selectedMarker.setIcon(mkIcon(selectedMarker._confInfo, false));
+        selectedMarker = null;
+        showNoSelection();
+      }
+    }
+  });
+  document.getElementById('visibleCount').textContent = vis;
+  document.getElementById('noResults').style.display = (vis === 0) ? 'block' : 'none';
+  updatePhotoNav();
+  scheduleUpdateLabels();
+}
+
+/* ── Mobile tabs ── */
+function switchTab(tabId){
+  ['filterPanel','mapPanel','photoPanel'].forEach(function(id){
+    document.getElementById(id).classList.toggle('active', id === tabId);
+  });
+  document.querySelectorAll('.mobile-tab').forEach(function(t){
+    t.classList.toggle('active', t.dataset.tab === tabId);
+  });
+  if (tabId === 'mapPanel') setTimeout(function(){ map.invalidateSize(); scheduleUpdateLabels(); }, 100);
+}
+
+/* ── Photo panel close ── */
+document.getElementById('photoPanelClose').addEventListener('click', function(){
+  if (window.innerWidth < 768){
+    switchTab('mapPanel');
+  } else {
+    document.getElementById('photoPanel').classList.remove('open');
+  }
+});
+
+/* ── Mobile tab bindings ── */
+document.querySelectorAll('.mobile-tab').forEach(function(t){
+  t.addEventListener('click', function(){ switchTab(this.dataset.tab); });
+});
+
+/* ── Collapse / expand panels (desktop) ── */
+var filterPanel = document.getElementById('filterPanel');
+var photoPanel = document.getElementById('photoPanel');
+var toggleLeft = document.getElementById('toggleLeft');
+var toggleRight = document.getElementById('toggleRight');
+
+toggleLeft.addEventListener('click', function(){
+  filterPanel.classList.toggle('collapsed');
+  var collapsed = filterPanel.classList.contains('collapsed');
+  toggleLeft.innerHTML = collapsed ? '&#9654;' : '&#9664;';
+  setTimeout(function(){ map.invalidateSize(); scheduleUpdateLabels(300); }, 280);
+});
+
+toggleRight.addEventListener('click', function(){
+  photoPanel.classList.toggle('collapsed');
+  var collapsed = photoPanel.classList.contains('collapsed');
+  toggleRight.innerHTML = collapsed ? '&#9664;' : '&#9654;';
+  setTimeout(function(){ map.invalidateSize(); scheduleUpdateLabels(300); }, 280);
+});
+
+/* ── Search box ── */
+var searchTimer;
+document.getElementById('searchInput').addEventListener('input', function(){
+  searchTerm = this.value;
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(applyFilters, 200);
+});
+
+/* ── Prev / Next photo ── */
+function navPhoto(dir){
+  if (!selectedMarker) return;
+  var idx = visibleMarkers.indexOf(selectedMarker);
+  if (idx < 0) return;
+  var ni = idx + dir;
+  if (ni < 0 || ni >= visibleMarkers.length) return;
+  selectMarker(visibleMarkers[ni]);
+}
+document.getElementById('prevPhoto').addEventListener('click', function(){ navPhoto(-1); });
+document.getElementById('nextPhoto').addEventListener('click', function(){ navPhoto(1); });
+
+/* ── Fit to visible markers ── */
+document.getElementById('fitBtn').addEventListener('click', function(){
+  if (visibleMarkers.length === 0) return;
+  var grp = L.featureGroup(visibleMarkers);
+  map.fitBounds(grp.getBounds(), {padding:[50,50], maxZoom:18});
+});
+
+/* ── Keyboard navigation ── */
+document.addEventListener('keydown', function(e){
+  if (e.target.tagName === 'INPUT' && e.target.type === 'text') return;
+  if (e.key === 'ArrowLeft') navPhoto(-1);
+  else if (e.key === 'ArrowRight') navPhoto(1);
+  else if (e.key === 'Escape'){
+    if (selectedMarker){
+      selectedMarker.setIcon(mkIcon(selectedMarker._confInfo, false));
+      selectedMarker = null;
+      showNoSelection();
+    }
+  }
+});
+
+/* ── Resize handler ── */
+var resizeTimer;
+window.addEventListener('resize', function(){
+  clearTimeout(resizeTimer);
+  resizeTimer = setTimeout(function(){ map.invalidateSize(); scheduleUpdateLabels(); }, 200);
+});
+
+/* ── Label update on map / cluster events ── */
+map.on('zoomend', scheduleUpdateLabels);
+map.on('moveend', scheduleUpdateLabels);
+clusterGroup.on('spiderfied', scheduleUpdateLabels);   /* RAF: instant after spiderfy  */
+clusterGroup.on('unspiderfied', function(){ scheduleUpdateLabels(300); });
+
+/* ── Init ── */
+document.getElementById('totalCount').textContent = features.length;
+buildFilters();
+applyFilters();
+scheduleUpdateLabels(300);
+</script>
+</body>
+</html>
