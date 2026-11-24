@@ -1,0 +1,108 @@
+[
+    {
+        "images": [
+            12,
+            15,
+            16,
+            19,
+            20,
+            23,
+            24,
+            25,
+            26,
+            33,
+            34
+        ],
+        "img": "B24P30.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 1"
+    },
+    {
+        "images": [
+            8,
+            11,
+            17,
+            18,
+            27,
+            28,
+            29,
+            31,
+            32,
+            35
+        ],
+        "img": "B24P31.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 2"
+    },
+    {
+        "images": [
+            10,
+            13,
+            14,
+            21,
+            22
+        ],
+        "img": "B24P18.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 3"
+    },
+    {
+        "images": [
+            0,
+            37
+        ],
+        "img": "IMG-20191219-WA0001.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 4"
+    },
+    {
+        "images": [
+            4,
+            5
+        ],
+        "img": "20230805_192301.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 5"
+    },
+    {
+        "images": [
+            7,
+            9
+        ],
+        "img": "B24P05.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 6"
+    },
+    {
+        "images": [
+            1
+        ],
+        "img": "20180924_173155.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 7"
+    },
+    {
+        "images": [
+            2
+        ],
+        "img": "20181221_152940.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 8"
+    },
+    {
+        "images": [
+            3
+        ],
+        "img": "20190513_161454_735.jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 9"
+    },
+    {
+        "images": [
+            6
+        ],
+        "img": "20241028_160405 (1).jpg",
+        "layout": "inception_vectors",
+        "label": "Cluster 10"
+    }
+]

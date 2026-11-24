@@ -1,0 +1,51 @@
+{
+    "version": "0.0.113",
+    "plot_id": "a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83",
+    "output_directory": "output",
+    "layouts": {
+        "umap": {
+            "variants": [
+                {
+                    "n_neighbors": 15,
+                    "min_dist": 0.01,
+                    "layout": "output\\data\\layouts\\umap-a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83.json",
+                    "jittered": "output\\data\\layouts\\umap-jittered-a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83.json"
+                }
+            ]
+        },
+        "alphabetic": {
+            "layout": "output\\data\\layouts\\grid-a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83.json"
+        },
+        "grid": {
+            "layout": "output\\data\\layouts\\rasterfairy-a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83.json"
+        },
+        "categorical": false,
+        "date": false,
+        "geographic": null,
+        "custom": null
+    },
+    "initial_layout": "umap",
+    "point_sizes": {
+        "min": 0,
+        "grid": 0.16666666666666666,
+        "max": 0.19999999999999998,
+        "scatter": 0.03333333333333333,
+        "initial": 0.03333333333333333,
+        "categorical": 0.09999999999999999,
+        "geographic": 0.004166666666666667
+    },
+    "imagelist": "output\\data\\imagelists\\imagelist-a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83.json",
+    "atlas_dir": "output\\data\\atlases\\a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83",
+    "metadata": false,
+    "default_hotspots": "output\\data\\hotspots\\hotspot-a72b5c60-e1cf-11f1-ba40-bfd3d8a8ef83.json",
+    "custom_hotspots": "output\\data\\hotspots\\user_hotspots.json",
+    "gzipped": false,
+    "config": {
+        "sizes": {
+            "atlas": 2048,
+            "cell": 32,
+            "lod": 128
+        }
+    },
+    "creation_date": "16-November-2026-23:09:45"
+}
