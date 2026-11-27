@@ -379,14 +379,24 @@ S.forEach(s => {
 
 function Lopts(stage){ return {pane: 'st'+stage}; }
 
+// 命中輔助：小半徑圓點（5.5/6.5px）的 SVG 命中範圍就是可視形狀本身，很難點中——
+// 在同一位置疊一個透明大圓（半徑 14px）承接滑鼠事件，彈窗綁在它身上；可視外觀不變
+function hitMarker(latlng, stage, popup){
+  const m = L.circleMarker(latlng, {...Lopts(stage), radius:14, stroke:false, opacity:0, fillOpacity:0});
+  if (popup) m.bindPopup(popup);
+  return m;
+}
+
 DATA.stations.forEach(q => {
-  L.circleMarker([q.lat, q.lon], {...Lopts(q.stage), radius:5.5, color:'#fff', weight:1.4,
-      fillColor:STAGE_COLORS[q.stage], fillOpacity:1})
-    .bindPopup(`<div class="popup"><h3>第 ${q.step} 站：${esc(q.name)}</h3>
+  const ll = [q.lat, q.lon];
+  const popup = `<div class="popup"><h3>第 ${q.step} 站：${esc(q.name)}</h3>
       <div class="meta">${esc(q.person)}・${esc(q.period)}</div>
-      ${q.basis ? `<div class="note">${esc(q.basis)}</div>` : ''}</div>`)
-    .addTo(layerByStage[q.stage]);
-  boundsByStage[q.stage].extend([q.lat, q.lon]);
+      ${q.basis ? `<div class="note">${esc(q.basis)}</div>` : ''}</div>`;
+  L.circleMarker(ll, {...Lopts(q.stage), radius:5.5, color:'#fff', weight:1.4,
+      fillColor:STAGE_COLORS[q.stage], fillOpacity:1})
+    .addTo(layerByStage[q.stage]);           // 純視覺；點擊由透明命中圓承接
+  hitMarker(ll, q.stage, popup).addTo(layerByStage[q.stage]);
+  boundsByStage[q.stage].extend(ll);
 });
 DATA.segs.forEach(sg => {
   L.polyline([[sg.lat1,sg.lon1],[sg.lat2,sg.lon2]],
@@ -396,11 +406,11 @@ DATA.segs.forEach(sg => {
 });
 DATA.points.filter(p => !DATA.stations.some(q => q.locId===p.id && q.person===p.person)).forEach(p => {
   const vague = ['地區','模糊','城市','縣','村鎮'].includes(p.precision);
-  const m = L.circleMarker([p.lat, p.lon], {...Lopts(p.stage), radius:6.5, weight:1.6,
+  L.circleMarker([p.lat, p.lon], {...Lopts(p.stage), radius:6.5, weight:1.6,
       color:STAGE_COLORS[p.stage], fillColor:STAGE_COLORS[p.stage],
       fillOpacity:.78, opacity:.95})
-    .bindPopup(popupHtml(p));
-  m.addTo(layerByStage[p.stage]);
+    .addTo(layerByStage[p.stage]);
+  hitMarker([p.lat, p.lon], p.stage, popupHtml(p)).addTo(layerByStage[p.stage]);
   boundsByStage[p.stage].extend([p.lat, p.lon]);
   if (vague)
     L.circle([p.lat,p.lon], {...Lopts(p.stage), radius:(p.precision==='地區'?7000:14000),
@@ -496,9 +506,12 @@ function renderStage(k, dir){
     g.eachLayer(l => {
       const el = l.getElement && l.getElement();
       if (!el) return;
+      const interactive = !(l.options && l.options.interactive === false);
       const op = n===k ? 1 : (n<k ? .15 : 0);
       el.style.transition='opacity .4s'; el.style.opacity = op;
-      el.style.pointerEvents = (n<=k) ? 'auto' : 'none';
+      // 非互動層（模糊範圍圈等）一律 pointer-events:none——範圍圈半徑 7-14km 且畫在命中圓之上，
+      // 若被設成可接事件會蓋住底下所有標記的點擊（階段 1/3 實測按不動的根因）
+      el.style.pointerEvents = (interactive && n<=k) ? 'auto' : 'none';
     });
   });
   if (boundsByStage[k].isValid()){
