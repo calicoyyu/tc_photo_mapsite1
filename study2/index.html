@@ -1,0 +1,1976 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Love Korean 1 · 第1–6課 複習總整理</title>
+<style>
+  :root{
+    --bg:#f7f8fa; --card:#ffffff; --ink:#1f2430; --muted:#6b7280;
+    --accent:#e5533c; --accent2:#2f6fed; --line:#e5e7eb;
+    --hl:#fff3e6; --hl2:#eef4ff;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:"Malgun Gothic","Apple SD Gothic Neo","Noto Sans KR","Microsoft JhengHei",sans-serif;
+       background:var(--bg); color:var(--ink); line-height:1.65; padding:24px 16px 80px;}
+  .wrap{max-width:880px; margin:0 auto;}
+  header.top{background:linear-gradient(135deg,#e5533c,#f0964a); color:#fff; border-radius:16px;
+       padding:28px 32px; margin-bottom:20px;}
+  header.top h1{font-size:24px; margin-bottom:6px;}
+  header.top p{opacity:.92; font-size:14px;}
+  .controls{position:sticky; top:10px; z-index:50; background:var(--card); border:1px solid var(--line);
+       border-radius:12px; padding:12px 16px; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+       box-shadow:0 4px 14px rgba(0,0,0,.08); margin-bottom:24px;}
+  .controls .tip{font-size:13px; color:var(--muted); flex:1; min-width:180px;}
+  button{border:none; border-radius:8px; padding:8px 14px; font-size:14px; cursor:pointer;
+       font-family:inherit; transition:.15s;}
+  .btn-quiz{background:var(--accent); color:#fff;}
+  .btn-quiz.on{background:#b23a28;}
+  .btn-nav{background:var(--hl2); color:var(--accent2);}
+  section.unit{background:var(--card); border:1px solid var(--line); border-radius:14px;
+       padding:26px 28px; margin-bottom:26px;}
+  .unit-tag{display:inline-block; background:var(--accent); color:#fff; font-size:13px;
+       padding:3px 12px; border-radius:999px; margin-bottom:8px;}
+  h2{font-size:21px; margin-bottom:4px;}
+  .pages{font-size:13px; color:var(--muted); margin-bottom:18px;}
+  h3{font-size:17px; margin:22px 0 10px; padding-left:10px; border-left:4px solid var(--accent);}
+  h3:first-of-type{margin-top:6px;}
+  table{width:100%; border-collapse:collapse; font-size:15px;}
+  th{background:#f1f3f6; text-align:left; padding:8px 12px; font-size:13px; color:var(--muted);
+     border-bottom:2px solid var(--line);}
+  td{padding:7px 12px; border-bottom:1px solid var(--line);}
+  tr:last-child td{border-bottom:none;}
+  td.kr{font-weight:600; min-width:130px;}
+  td.zh{color:#444;}
+  body.quiz td.zh{visibility:hidden;}
+  body.quiz td.zh::after{content:"？"; visibility:visible; color:#c9ccd3; font-weight:700;}
+  .vocab-cols{display:grid; grid-template-columns:1fr 1fr; gap:0 28px;}
+  @media (max-width:640px){.vocab-cols{grid-template-columns:1fr;}}
+  .pattern{background:var(--hl); border-radius:10px; padding:14px 18px; margin-bottom:14px;}
+  .pattern .kp{font-size:18px; font-weight:700; color:var(--accent);}
+  .pattern .kp .g{color:var(--accent2);}
+  .pattern .cn{font-size:14px; color:#555; margin-top:2px;}
+  .pattern .ex{font-size:14.5px; margin-top:8px; padding-top:8px; border-top:1px dashed #eecfaf;}
+  .pattern .ex b{color:#333;}
+  .pattern .ex .cn2{color:#8a8f99; font-size:13px;}
+  .note{background:var(--hl2); border-radius:10px; padding:12px 16px; font-size:14px; margin:10px 0;}
+  .note b{color:var(--accent2);}
+  .letters{display:flex; flex-wrap:wrap; gap:8px;}
+  .letter{background:#f1f3f6; border:1px solid var(--line); border-radius:8px; padding:6px 12px;
+      font-size:16px; font-weight:700;}
+  .letter small{display:block; font-weight:400; font-size:11px; color:var(--muted);}
+  footer{font-size:13px; color:var(--muted); text-align:center; margin-top:10px;}
+
+  /* ===== 標記星星 ===== */
+  .star{cursor:pointer; color:#c9ccd3; font-size:14px; margin-left:6px; user-select:none;
+        display:inline-block; vertical-align:middle; transition:.15s; line-height:1;}
+  .star:hover{transform:scale(1.25); color:#e0a800;}
+  .star.on{color:#f0a500; text-shadow:0 0 7px rgba(240,165,0,.4);}
+  .p-q .star{font-size:22px; margin-left:2px;}
+  tr.starred td{background:#fffdf2;}
+  .p-starinfo{font-size:13px; color:var(--muted);}
+  .p-starinfo b{color:#c98a00;}
+
+  /* ===== 拼字練習 ===== */
+  .p-setup{display:flex; flex-wrap:wrap; gap:14px; align-items:center; background:var(--hl2);
+      border-radius:10px; padding:14px 16px; font-size:14px;}
+  .p-setup label{display:flex; align-items:center; gap:5px; cursor:pointer; white-space:nowrap;}
+  .p-setup .sep{width:1px; height:20px; background:var(--line);}
+  .p-score{font-size:13px; color:var(--muted); margin-bottom:6px;}
+  .p-score b{color:var(--accent);}
+  .p-q{font-size:20px; margin:14px 0 12px; display:flex; align-items:baseline; gap:12px; flex-wrap:wrap;}
+  .p-q .badge{font-size:12px; background:var(--hl2); color:var(--accent2); border-radius:999px; padding:2px 10px;}
+  .p-q .zh-big{font-size:24px; font-weight:700; color:var(--accent);}
+  #pInput{font-size:24px; padding:10px 16px; border:2px solid var(--line); border-radius:10px;
+      width:min(360px,100%); font-family:inherit; letter-spacing:1px;}
+  #pInput:focus{outline:none; border-color:var(--accent2); background:#fbfdff;}
+  #pInput.ok{border-color:#1a7f37; background:#f0faf3;}
+  #pInput.bad{border-color:#c0392b; background:#fdf3f1;}
+  .p-btns{display:flex; gap:10px; margin-top:14px; flex-wrap:wrap;}
+  .btn-check{background:var(--accent); color:#fff;}
+  .btn-hint{background:#fdf1df; color:#a05a1a;}
+  .btn-skip{background:#eef0f3; color:var(--muted);}
+  .btn-next{background:var(--accent2); color:#fff;}
+  .btn-restart{background:var(--accent); color:#fff;}
+  .p-fb{margin-top:16px; font-size:17px; font-weight:600; min-height:26px;}
+  .p-fb.ok{color:#1a7f37;}
+  .p-fb.bad{color:#c0392b;}
+  .p-fb .ans{font-size:20px; letter-spacing:1px;}
+  .p-hintline{margin-top:10px; font-size:16px; color:#a05a1a; letter-spacing:2px; min-height:22px;}
+  .p-summary{text-align:center; padding:26px 0 8px;}
+  .p-summary .big{font-size:40px; margin-bottom:8px;}
+  .p-summary .rate{font-size:20px; font-weight:700; color:var(--accent2); margin-bottom:4px;}
+  .p-summary .sub{font-size:14px; color:var(--muted); margin-bottom:16px;}
+
+  /* ===== ★ 已標記清單 / 匯出 ===== */
+  #starListBtn{background:#fff6e0; color:#a06a00;}
+  #starListBtn .navcount{display:inline-block; min-width:16px; background:#f0a500; color:#fff;
+      border-radius:999px; font-size:11px; padding:0 5px; margin-left:3px; vertical-align:1px;}
+  .modal{position:fixed; inset:0; z-index:200; background:rgba(20,24,32,.5);
+      display:flex; align-items:center; justify-content:center; padding:20px;}
+  .modal[hidden]{display:none;}
+  .modal-card{background:var(--card); width:min(700px,100%); max-height:86vh; border-radius:16px;
+      display:flex; flex-direction:column; overflow:hidden; box-shadow:0 24px 60px rgba(0,0,0,.3);}
+  .modal-head{display:flex; align-items:center; gap:12px; padding:16px 20px; border-bottom:1px solid var(--line);}
+  .modal-head h2{font-size:18px; flex:1; margin:0;}
+  .modal-head .x{background:#eef0f3; color:var(--muted); font-size:15px; padding:4px 11px; border-radius:8px;}
+  .tabs{display:flex; gap:8px; padding:12px 20px 0;}
+  .tab{background:#eef0f3; color:var(--muted); font-size:13px; border-radius:999px; padding:5px 14px;}
+  .tab.on{background:var(--hl2); color:var(--accent2); font-weight:700;}
+  .modal-body{overflow:auto; padding:14px 20px; flex:1;}
+  .sgroup{margin-bottom:16px;}
+  .sgroup h4{font-size:12px; color:var(--accent2); background:var(--hl2); display:inline-block;
+      padding:2px 10px; border-radius:999px; margin-bottom:6px; font-weight:600;}
+  .srow{display:flex; align-items:center; gap:10px; padding:5px 4px; border-bottom:1px dashed var(--line);}
+  .srow:last-child{border-bottom:none;}
+  .srow .star{margin-left:0; font-size:16px; flex:none;}
+  .srow .skr{font-weight:700; min-width:118px;}
+  .srow .szh{color:#555; font-size:14px; flex:1;}
+  .sempty{text-align:center; color:var(--muted); padding:44px 10px; font-size:14px; line-height:1.9;}
+  .modal-foot{display:flex; flex-wrap:wrap; gap:8px; padding:13px 20px; border-top:1px solid var(--line); background:#fafbfc;}
+  .manual{display:flex; flex-direction:column; gap:8px; padding:12px 20px; border-top:1px solid var(--line);
+      background:#fcfdff; max-height:44vh;}
+  .manual[hidden]{display:none;}
+  .manual-head{display:flex; align-items:center; gap:8px; flex-wrap:wrap;}
+  .manual-title{flex:1; min-width:120px; font-size:13px; color:var(--accent2); font-weight:600;}
+  .manual-head button{font-size:12px; padding:4px 10px;}
+  #manualText{width:100%; flex:1; min-height:110px; height:130px; font-size:12px; line-height:1.5;
+      font-family:ui-monospace,Consolas,monospace; padding:8px 10px; border:1px solid var(--line);
+      border-radius:8px; resize:vertical; background:#fff; color:var(--ink);}
+  .manual-tip{font-size:12px; color:var(--muted); line-height:1.6;}
+  .modal-foot .spacer{flex:1; min-width:0;}
+  .modal-foot button{font-size:13px;}
+  .modal-foot button:disabled{opacity:.45; cursor:not-allowed;}
+  #toast{position:fixed; left:50%; bottom:36px; transform:translate(-50%,16px); background:#1f2430;
+      color:#fff; padding:10px 20px; border-radius:999px; font-size:14px; opacity:0;
+      pointer-events:none; transition:.25s; z-index:300; max-width:90vw; text-align:center;}
+  #toast.show{opacity:1; transform:translate(-50%,0);}
+  @media (max-width:640px){
+    .srow{flex-wrap:wrap; gap:2px 8px;}
+    .srow .szh{flex:1 0 100%; padding-left:26px; font-size:13px;}
+    .modal-foot button{flex:1 1 45%;}
+  }
+
+  /* ===== 進度保存 ===== */
+  .btn-pause{background:#eef7ee; color:#2c7a3f;}
+  .p-resume{display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:12px;
+      background:#f0faf3; border:1px dashed #a8d5b5; border-radius:10px; padding:11px 14px; font-size:14px;}
+  .p-resume[hidden]{display:none;}
+  .p-resume span{flex:1; min-width:180px; color:#2c7a3f;}
+  .p-resume b{color:#1a5c2c;}
+  .p-resume button{font-size:13px;}
+  .chz{display:inline-block;cursor:pointer;padding:3px 10px;border-radius:8px;font-size:15px;line-height:1.5;transition:.15s;}
+  .chz:hover{transform:translateY(-1px);}
+  .chz .wk{opacity:.5;font-size:13px;}
+  .chz-n{background:#E6F1FB;color:#0C447C;border:0.5px solid #185FA5;}
+  .chz-mod{background:#E1F5EE;color:#085041;border:0.5px solid #0F6E56;}
+  .chz-pred{background:#FAEEDA;color:#633806;border:0.5px solid #BA7517;}
+  .chz-adv{background:#EEEDFE;color:#26215C;border:0.5px solid #534AB7;}
+  .chz-slash{color:#b0b3ba;font-size:13px;margin:0 1px;}
+  .chz-pron,.chz-gloss{font-size:12px;color:var(--muted);margin:-2px 0 8px 6px;}
+  .song-line{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;}
+  .song-sec{font-size:12px;color:var(--muted);margin:16px 0 4px;font-weight:700;}
+  details.note summary{cursor:pointer;font-weight:700;user-select:none;}
+  details.note summary::marker{color:#8a8f9c;}
+  #sngPop{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);max-width:680px;width:calc(100% - 32px);background:#fff;border:1px solid #d7dae0;border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.18);padding:12px 40px 12px 14px;z-index:999;display:none;font-size:14px;line-height:1.7;}
+  #sngPop.on{display:block;}
+  #sngPop .sng-close{position:absolute;top:6px;right:10px;cursor:pointer;border:none;background:none;font-size:15px;color:#8a8f9c;padding:2px 4px;}
+  #sngPop .sng-close:hover{color:#444;}
+  .oral-card{background:#fff;border:1px solid #e3e6ec;border-radius:12px;padding:14px 16px;margin:12px 0;box-shadow:0 1px 3px rgba(0,0,0,.04);}
+  .oral-h{font-size:15px;font-weight:700;margin:0 0 2px;}
+  .oral-meta{font-size:12px;color:var(--muted);margin-bottom:8px;}
+  .oral-text{font-size:17px;line-height:2.05;}
+  .oral-k{display:inline-block;padding:0 2px;border-radius:4px;}
+  .oral-known{background:#E1F5EE;color:#085041;border-bottom:2px solid #0F6E56;cursor:help;}
+  .oral-new{background:#FAEEDA;color:#633806;border-bottom:2px solid #BA7517;cursor:help;font-weight:600;}
+  .oral-plain{background:none !important;color:inherit !important;border-bottom:none !important;cursor:default !important;font-weight:normal !important;}
+  .oral-hint{font-size:12px;color:var(--muted);margin-top:8px;}
+  details.oral-note summary{cursor:pointer;font-weight:700;color:#1a5c2c;}
+  .oral-gloss{font-size:13px;line-height:1.9;color:#444;margin-top:8px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1 data-en="🇰🇷 I Love Korean 1 · Units 1–6 Review Sheet">🇰🇷 I Love Korean 1 · 第 1–6 課 複習總整理</h1>
+  <p data-en="Textbook p.20–79｜Hangeul → Greetings → Introductions → Objects → Food and Ordering　Click Quiz Mode in the top bar to hide the Chinese meanings for self-testing.">涵蓋書本 p.20–79｜한글 → 인사 → 소개 → 물건 → 음식과 주문　點右上「測驗模式」可隱藏中文意思自測</p>
+</header>
+
+<div class="controls">
+  <button class="btn-nav" id="langBtn" onclick="toggleLang()">🌐 EN</button>
+  <button class="btn-quiz" id="quizBtn" onclick="toggleQuiz()">測驗模式：隱藏中文</button>
+  <button class="btn-nav" onclick="document.getElementById('u1').scrollIntoView({behavior:'smooth'})" data-en="Unit 1">第1課</button>
+  <button class="btn-nav" onclick="document.getElementById('u2').scrollIntoView({behavior:'smooth'})" data-en="Unit 2">第2課</button>
+  <button class="btn-nav" onclick="document.getElementById('u3').scrollIntoView({behavior:'smooth'})" data-en="Unit 3">第3課</button>
+  <button class="btn-nav" onclick="document.getElementById('u4').scrollIntoView({behavior:'smooth'})" data-en="Unit 4">第4課</button>
+  <button class="btn-nav" onclick="document.getElementById('u5').scrollIntoView({behavior:'smooth'})" data-en="Unit 5">第5課</button>
+  <button class="btn-nav" onclick="document.getElementById('u6').scrollIntoView({behavior:'smooth'})" data-en="Unit 6">第6課</button>
+  <button class="btn-nav" onclick="document.getElementById('song').scrollIntoView({behavior:'smooth'})" data-en="🎵 Read">🎵 朗讀切塊</button>
+  <button class="btn-nav" onclick="document.getElementById('oral').scrollIntoView({behavior:'smooth'})" data-en="🎤 Oral">🎤 口試段落</button>
+  <button class="btn-nav" onclick="document.getElementById('practice').scrollIntoView({behavior:'smooth'})" data-en="✍️ Spelling">✍️ 拼字練習</button>
+  <button class="btn-nav" id="starListBtn" onclick="openStarList()">★ 已標記 <span class="navcount">0</span></button>
+  <span class="tip" data-en="In quiz mode, the Chinese meanings turn into ？ — read the Korean, recall the meaning, then press the button to check yourself.">測驗模式下，詞彙表的中文會變成「？」——先看韓語回想意思，再點按鈕對答案。</span>
+</div>
+
+<!-- ================= 第 1 課 ================= -->
+<section class="unit" id="u1">
+  <span class="unit-tag" data-en="Unit 1">第 1 課</span>
+  <h2 data-en="1. 한글 배우기 (1)　Hangeul Letters (1)">1. 한글 배우기 (1)　韓文字母（一）</h2>
+  <p class="pages" data-en="Textbook p.20–24｜Basic vowels, basic consonants, building syllables">對應課本 p.20–24｜內容：基本母音、基本子音、音節拼讀</p>
+
+  <h3 data-en="① Basic Vowels">① 基本母音（Vowels 1）</h3>
+  <div class="letters">
+    <div class="letter">ㅏ<small>[a] 啊</small></div>
+    <div class="letter">ㅓ<small>[eo] 哦(張口較小)</small></div>
+    <div class="letter">ㅗ<small>[o] 歐(圓唇)</small></div>
+    <div class="letter">ㅜ<small>[u] 烏</small></div>
+    <div class="letter">ㅡ<small>[eu] 嘴扁平</small></div>
+    <div class="letter">ㅣ<small>[i] 衣</small></div>
+  </div>
+
+  <h3 data-en="② Basic Consonants">② 基本子音（Consonants 1）</h3>
+  <div class="letters">
+    <div class="letter">ㄱ<small>[g/k]</small></div>
+    <div class="letter">ㄴ<small>[n]</small></div>
+    <div class="letter">ㄷ<small>[t/d]</small></div>
+    <div class="letter">ㄹ<small>[l/r]</small></div>
+    <div class="letter">ㅁ<small>[m]</small></div>
+    <div class="letter">ㅂ<small>[p/b]</small></div>
+    <div class="letter">ㅅ<small>[s]</small></div>
+    <div class="letter">ㅇ<small>詞首不發音／詞尾[ng]</small></div>
+  </div>
+
+  <h3 data-en="③ Practice Words from the Textbook">③ 課本練習單詞（聽音辨字用）</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">아이<span class="star" data-kr="아이" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="child, baby">小孩</td></tr>
+    <tr><td class="kr">아우<span class="star" data-kr="아우" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="younger brother">弟弟</td></tr>
+    <tr><td class="kr">오이<span class="star" data-kr="오이" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cucumber">黃瓜</td></tr>
+    <tr><td class="kr">부모<span class="star" data-kr="부모" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="parents">父母</td></tr>
+    <tr><td class="kr">나무<span class="star" data-kr="나무" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="tree">樹</td></tr>
+    <tr><td class="kr">너무<span class="star" data-kr="너무" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="too, very">太、非常</td></tr>
+    <tr><td class="kr">구두<span class="star" data-kr="구두" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="leather shoes">皮鞋</td></tr>
+    <tr><td class="kr">가구<span class="star" data-kr="가구" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="furniture">家具</td></tr>
+    <tr><td class="kr">허리<span class="star" data-kr="허리" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="waist, lower back">腰</td></tr>
+    <tr><td class="kr">모자<span class="star" data-kr="모자" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="hat, cap">帽子</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">코<span class="star" data-kr="코" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="nose">鼻子</td></tr>
+    <tr><td class="kr">기타<span class="star" data-kr="기타" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="guitar">吉他</td></tr>
+    <tr><td class="kr">치즈<span class="star" data-kr="치즈" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cheese">起司</td></tr>
+    <tr><td class="kr">피아노<span class="star" data-kr="피아노" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="piano">鋼琴</td></tr>
+    <tr><td class="kr">코끼리<span class="star" data-kr="코끼리" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="elephant">大象</td></tr>
+    <tr><td class="kr">나비<span class="star" data-kr="나비" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="butterfly">蝴蝶</td></tr>
+    <tr><td class="kr">아버지<span class="star" data-kr="아버지" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="father">爸爸</td></tr>
+    <tr><td class="kr">어머니<span class="star" data-kr="어머니" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="mother">媽媽</td></tr>
+    <tr><td class="kr">바나나<span class="star" data-kr="바나나" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="banana">香蕉</td></tr>
+    <tr><td class="kr">라디오<span class="star" data-kr="라디오" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="radio">收音機</td></tr>
+    <tr><td class="kr">야구<span class="star" data-kr="야구" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="baseball">棒球</td></tr>
+    <tr><td class="kr">여자<span class="star" data-kr="여자" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="woman">女生</td></tr>
+    <tr><td class="kr">해<span class="star" data-kr="해" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="sun">太陽</td></tr>
+  </table></div>
+
+  <div class="note">📌 本課重點：母音＋子音組成音節的書寫順序（先母音筆畫、後子音），以及透過最短對立詞分辨發音，如 <b>나무／너무</b>、<b>부모／보모</b>。</div>
+</section>
+
+<!-- ================= 第 2 課 ================= -->
+<section class="unit" id="u2">
+  <span class="unit-tag" data-en="Unit 2">第 2 課</span>
+  <h2 data-en="2. 한글 배우기 (2)(3) ＋ 교실 한국어와 인사　Hangeul (2)(3) ＋ Classroom Korean and Greetings">2. 한글 배우기 (2)(3) ＋ 교실 한국어와 인사　字母（二）＋教室韓語與打招呼</h2>
+  <p class="pages" data-en="Textbook p.25–37｜y-vowels, tense consonants, compound vowels, final consonants, classroom phrases, numbers 1–10, greetings">對應課本 p.25–37｜內容：y 系母音、緊音、複合母音、收音、教室用語、數字 1–10、問候語</p>
+
+  <h3 data-en="① Vowels 2: y-series and compound vowels">① 母音（二）：y 系與複合母音</h3>
+  <div class="letters">
+    <div class="letter">ㅑ<small>[ya]</small></div>
+    <div class="letter">ㅕ<small>[yeo]</small></div>
+    <div class="letter">ㅛ<small>[yo]</small></div>
+    <div class="letter">ㅠ<small>[yu]</small></div>
+    <div class="letter">ㅐ/ㅔ<small>[e/ɛ]</small></div>
+    <div class="letter">ㅖ<small>[ye]</small></div>
+    <div class="letter">ㅘ<small>[wa]</small></div>
+    <div class="letter">ㅝ<small>[wo]</small></div>
+    <div class="letter">ㅙ/ㅞ<small>[we]</small></div>
+    <div class="letter">ㅚ<small>[we/o]</small></div>
+    <div class="letter">ㅢ<small>[eui]</small></div>
+  </div>
+
+  <h3 data-en="② Consonants 2: aspirated and tense consonants">② 子音（二）：送氣音與緊音</h3>
+  <div class="letters">
+    <div class="letter">ㅋ<small>[kʰ]</small></div>
+    <div class="letter">ㅌ<small>[tʰ]</small></div>
+    <div class="letter">ㅍ<small>[pʰ]</small></div>
+    <div class="letter">ㅊ<small>[ch]</small></div>
+    <div class="letter">ㄲ<small>[kk] 緊音</small></div>
+    <div class="letter">ㄸ<small>[tt] 緊音</small></div>
+    <div class="letter">ㅃ<small>[pp] 緊音</small></div>
+    <div class="letter">ㅆ<small>[ss] 緊音</small></div>
+    <div class="letter">ㅉ<small>[tch] 緊音</small></div>
+  </div>
+
+  <h3 data-en="③ The Seven Representative Final Consonants (받침)">③ 收音（받침）七個代表音</h3>
+  <div class="letters">
+    <div class="letter">ㄱ/ㅋ/ㄲ<small>[k]　악</small></div>
+    <div class="letter">ㄴ<small>[n]　안</small></div>
+    <div class="letter">ㄷ/ㅅ/ㅈ/ㅊ/ㅌ<small>[t]　앗</small></div>
+    <div class="letter">ㄹ<small>[l]　알</small></div>
+    <div class="letter">ㅁ<small>[m]　암</small></div>
+    <div class="letter">ㅂ/ㅍ<small>[p]　압</small></div>
+    <div class="letter">ㅇ<small>[ng]　앙</small></div>
+  </div>
+
+  <h3 data-en="④ Practice Words in This Unit">④ 本課練習單詞</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">휴지<span class="star" data-kr="휴지" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="tissue, toilet paper">衛生紙</td></tr>
+    <tr><td class="kr">요가<span class="star" data-kr="요가" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="yoga">瑜伽</td></tr>
+    <tr><td class="kr">우유<span class="star" data-kr="우유" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="milk">牛奶</td></tr>
+    <tr><td class="kr">시계<span class="star" data-kr="시계" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="clock, watch">時鐘、手錶</td></tr>
+    <tr><td class="kr">개구리<span class="star" data-kr="개구리" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="frog">青蛙</td></tr>
+    <tr><td class="kr">얘기<span class="star" data-kr="얘기" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="talk, story">話、故事</td></tr>
+    <tr><td class="kr">세수<span class="star" data-kr="세수" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="washing up, washing ones face">洗臉、洗漱</td></tr>
+    <tr><td class="kr">돼지<span class="star" data-kr="돼지" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="pig">豬</td></tr>
+    <tr><td class="kr">웨이터<span class="star" data-kr="웨이터" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="waiter">服務生</td></tr>
+    <tr><td class="kr">쥐<span class="star" data-kr="쥐" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="mouse, rat">老鼠</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">의자<span class="star" data-kr="의자" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="chair">椅子</td></tr>
+    <tr><td class="kr">레몬<span class="star" data-kr="레몬" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="lemon">檸檬</td></tr>
+    <tr><td class="kr">가방<span class="star" data-kr="가방" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bag, backpack">包包</td></tr>
+    <tr><td class="kr">밖<span class="star" data-kr="밖" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="outside">外面</td></tr>
+    <tr><td class="kr">시작<span class="star" data-kr="시작" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="beginning, start">開始</td></tr>
+    <tr><td class="kr">시장<span class="star" data-kr="시장" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="market">市場</td></tr>
+    <tr><td class="kr">얼마<span class="star" data-kr="얼마" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="how much (money)">多少（錢）</td></tr>
+    <tr><td class="kr">엄마<span class="star" data-kr="엄마" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="mom">媽媽</td></tr>
+    <tr><td class="kr">사람<span class="star" data-kr="사람" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="person">人</td></tr>
+    <tr><td class="kr">커피<span class="star" data-kr="커피" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="coffee">咖啡</td></tr>
+    <tr><td class="kr">파리<span class="star" data-kr="파리" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="fly (insect)">蒼蠅</td></tr>
+    <tr><td class="kr">토끼<span class="star" data-kr="토끼" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="rabbit">兔子</td></tr>
+    <tr><td class="kr">토마토<span class="star" data-kr="토마토" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="tomato">番茄</td></tr>
+    <tr><td class="kr">찌개<span class="star" data-kr="찌개" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Korean stew">韓式湯</td></tr>
+    <tr><td class="kr">오빠<span class="star" data-kr="오빠" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="older brother (of a woman)">哥哥（女生稱）</td></tr>
+    <tr><td class="kr">허리띠<span class="star" data-kr="허리띠" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="belt">腰帶</td></tr>
+    <tr><td class="kr">쓰레기<span class="star" data-kr="쓰레기" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="trash">垃圾</td></tr>
+    <tr><td class="kr">사과<span class="star" data-kr="사과" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="apple">蘋果</td></tr>
+    <tr><td class="kr">뇌<span class="star" data-kr="뇌" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="brain">腦</td></tr>
+    <tr><td class="kr">회사<span class="star" data-kr="회사" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="company">公司</td></tr>
+    <tr><td class="kr">귀<span class="star" data-kr="귀" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="ear">耳朵</td></tr>
+    <tr><td class="kr">부엌<span class="star" data-kr="부엌" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="kitchen">廚房</td></tr>
+    <tr><td class="kr">낚시<span class="star" data-kr="낚시" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="fishing">釣魚</td></tr>
+    <tr><td class="kr">신문<span class="star" data-kr="신문" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="newspaper">報紙</td></tr>
+    <tr><td class="kr">눈<span class="star" data-kr="눈" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="eye; snow">眼睛；雪</td></tr>
+    <tr><td class="kr">빛<span class="star" data-kr="빛" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="light">光</td></tr>
+    <tr><td class="kr">옷<span class="star" data-kr="옷" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="clothes">衣服</td></tr>
+    <tr><td class="kr">낮<span class="star" data-kr="낮" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="daytime">白天</td></tr>
+    <tr><td class="kr">꽃<span class="star" data-kr="꽃" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="flower">花</td></tr>
+    <tr><td class="kr">잎<span class="star" data-kr="잎" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="leaf">葉子</td></tr>
+    <tr><td class="kr">숟가락<span class="star" data-kr="숟가락" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="spoon">匙</td></tr>
+    <tr><td class="kr">젓가락<span class="star" data-kr="젓가락" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="chopsticks">筷子</td></tr>
+    <tr><td class="kr">샤워<span class="star" data-kr="샤워" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="shower">淋浴</td></tr>
+    <tr><td class="kr">밑<span class="star" data-kr="밑" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bottom; under">底部；下面</td></tr>
+    <tr><td class="kr">히읗<span class="star" data-kr="히읗" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="name of the Korean letter 'ㅎ'">韓文字母「ㅎ」的名稱</td></tr>
+    <tr><td class="kr">발<span class="star" data-kr="발" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="foot">腳</td></tr>
+    <tr><td class="kr">딸기<span class="star" data-kr="딸기" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="strawberry">草莓</td></tr>
+    <tr><td class="kr">곰<span class="star" data-kr="곰" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bear">熊</td></tr>
+    <tr><td class="kr">무릎<span class="star" data-kr="무릎" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="knee">膝蓋</td></tr>
+    <tr><td class="kr">공<span class="star" data-kr="공" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="ball">球</td></tr>
+    <tr><td class="kr">냉장고<span class="star" data-kr="냉장고" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="refrigerator">冰箱</td></tr>
+  </table></div>
+
+  <h3 data-en="⑤ Classroom Korean">⑤ 教室用語（교실 한국어）</h3>
+  <table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">잘 들으세요.<span class="star" data-kr="잘 들으세요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Please listen carefully.">請仔細聽。</td></tr>
+    <tr><td class="kr">읽으세요.<span class="star" data-kr="읽으세요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Please read.">請讀。</td></tr>
+    <tr><td class="kr">쓰세요.<span class="star" data-kr="쓰세요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Please write.">請寫。</td></tr>
+    <tr><td class="kr">앉으세요.<span class="star" data-kr="앉으세요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Please sit down.">請坐。</td></tr>
+    <tr><td class="kr">말하세요.<span class="star" data-kr="말하세요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Please speak.">請說。</td></tr>
+    <tr><td class="kr">따라하세요.<span class="star" data-kr="따라하세요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Please repeat after me.">請跟著做／跟讀。</td></tr>
+    <tr><td class="kr">좋아요.<span class="star" data-kr="좋아요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Good! / That is good.">很好。</td></tr>
+    <tr><td class="kr">몰라요.<span class="star" data-kr="몰라요." onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="I do not know.">我不知道。</td></tr>
+  </table>
+
+  <h3 data-en="⑥ Numbers 1–10">⑥ 數字 1–10</h3>
+  <div class="letters">
+    <div class="letter">일<small>1</small></div>
+    <div class="letter">이<small>2</small></div>
+    <div class="letter">삼<small>3</small></div>
+    <div class="letter">사<small>4</small></div>
+    <div class="letter">오<small>5</small></div>
+    <div class="letter">육<small>6</small></div>
+    <div class="letter">칠<small>7</small></div>
+    <div class="letter">팔<small>8</small></div>
+    <div class="letter">구<small>9</small></div>
+    <div class="letter">십<small>10</small></div>
+    <div class="letter">영/공<small>0（電話號碼多用「공」）</small></div>
+  </div>
+
+  <h3 data-en="⑦ Key Expressions: Greetings">⑦ 核心句式：打招呼（인사）</h3>
+  <div class="pattern">
+    <div class="kp">안녕하세요? <span class="g">／ 만나서 반가워요.</span></div>
+    <div class="cn">你好？／見到你很高興。無論早晚、任何時候都可使用；初次見面時可只說「반가워요」。</div>
+  </div>
+  <div class="pattern">
+    <div class="kp">안녕히 가세요. <span class="g">／ 안녕히 계세요.</span></div>
+    <div class="cn">再見。對「要離開的人」說 안녕히 가세요；對「留下的人」說 안녕히 계세요。</div>
+  </div>
+  <div class="pattern">
+    <div class="kp">감사합니다. <span class="g">／ 고마워요.</span></div>
+    <div class="cn">謝謝。對長輩或陌生人用「감사합니다」更恭敬。</div>
+  </div>
+  <div class="pattern">
+    <div class="kp">죄송합니다. <span class="g">／ 미안해요.</span></div>
+    <div class="cn">對不起。對長輩或陌生人用「죄송합니다」更恭敬。</div>
+  </div>
+
+  <div class="note" data-en="📌 Extension: reading Seoul subway station names — 시청 (City Hall), 동대문 (Dongdaemun), 용산 (Yongsan), 신촌 (Sinchon), 강남 (Gangnam), 명동 (Myeongdong), 경복궁 (Gyeongbokgung), 광화문 (Gwanghwamun), 여의도 (Yeouido), 김포공항 (Gimpo Airport), 이태원 (Itaewon), 가락시장 (Garak Market), etc.">📌 課外延伸：首爾地鐵站名朗讀練習——<b>시청（市廳）、동대문（東大門）、용산（龍山）、신촌（新村）、강남（江南）、명동（明洞）、경복궁（景福宮）、광화문（光化門）、여의도（汝矣島）、김포공항（金浦機場）、이태원（梨泰院）、가락시장（可樂市場）</b>等。</div>
+</section>
+
+<!-- ================= 第 3 課 ================= -->
+<section class="unit" id="u3">
+  <span class="unit-tag" data-en="Unit 3">第 3 課</span>
+  <h2 data-en="3. 소개　Introductions">3. 소개　自我介紹</h2>
+  <p class="pages" data-en="Textbook p.38–52｜3-1 I am an American ＋ 3-2 Is Tingting a student?">對應課本 p.38–52｜3-1 저는 미국 사람이에요 ＋ 3-2 팅팅 씨는 학생이에요?</p>
+
+  <h3 data-en="① Vocabulary: Countries">① 詞彙：나라（國家）</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">한국<span class="star" data-kr="한국" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="(South) Korea">韓國</td></tr>
+    <tr><td class="kr">중국<span class="star" data-kr="중국" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="China">中國</td></tr>
+    <tr><td class="kr">일본<span class="star" data-kr="일본" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Japan">日本</td></tr>
+    <tr><td class="kr">미국<span class="star" data-kr="미국" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="U.S.A.">美國</td></tr>
+    <tr><td class="kr">영국<span class="star" data-kr="영국" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="United Kingdom">英國</td></tr>
+    <tr><td class="kr">독일<span class="star" data-kr="독일" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Germany">德國</td></tr>
+    <tr><td class="kr">프랑스<span class="star" data-kr="프랑스" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="France">法國</td></tr>
+    <tr><td class="kr">러시아<span class="star" data-kr="러시아" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Russia">俄羅斯</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">인도<span class="star" data-kr="인도" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="India">印度</td></tr>
+    <tr><td class="kr">베트남<span class="star" data-kr="베트남" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Vietnam">越南</td></tr>
+    <tr><td class="kr">호주<span class="star" data-kr="호주" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Australia">澳洲</td></tr>
+    <tr><td class="kr">브라질<span class="star" data-kr="브라질" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Brazil">巴西</td></tr>
+    <tr><td class="kr">태국<span class="star" data-kr="태국" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Thailand">泰國</td></tr>
+    <tr><td class="kr">나라<span class="star" data-kr="나라" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="country">國家</td></tr>
+    <tr><td class="kr">국적<span class="star" data-kr="국적" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="nationality">國籍</td></tr>
+    <tr><td class="kr">사람<span class="star" data-kr="사람" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="person">人</td></tr>
+  </table></div>
+
+  <h3 data-en="② Vocabulary: Jobs">② 詞彙：직업（職業）</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">학생<span class="star" data-kr="학생" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="student">學生</td></tr>
+    <tr><td class="kr">선생님<span class="star" data-kr="선생님" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="teacher">老師</td></tr>
+    <tr><td class="kr">회사원<span class="star" data-kr="회사원" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="office worker">公司職員</td></tr>
+    <tr><td class="kr">의사<span class="star" data-kr="의사" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="doctor">醫生</td></tr>
+    <tr><td class="kr">간호사<span class="star" data-kr="간호사" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="nurse">護士</td></tr>
+    <tr><td class="kr">경찰<span class="star" data-kr="경찰" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="police officer">警察</td></tr>
+    <tr><td class="kr">군인<span class="star" data-kr="군인" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="soldier">軍人</td></tr>
+    <tr><td class="kr">변호사<span class="star" data-kr="변호사" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="lawyer">律師</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">가수<span class="star" data-kr="가수" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="singer">歌手</td></tr>
+    <tr><td class="kr">요리사<span class="star" data-kr="요리사" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cook, chef">廚師</td></tr>
+    <tr><td class="kr">기자<span class="star" data-kr="기자" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="reporter">記者</td></tr>
+    <tr><td class="kr">연구원<span class="star" data-kr="연구원" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="researcher">研究員</td></tr>
+    <tr><td class="kr">직업<span class="star" data-kr="직업" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="job, occupation">職業</td></tr>
+    <tr><td class="kr">이름<span class="star" data-kr="이름" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="name">名字</td></tr>
+    <tr><td class="kr">친구<span class="star" data-kr="친구" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="friend">朋友</td></tr>
+    <tr><td class="kr">씨<span class="star" data-kr="씨" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Mr. / Ms. (after a name)">先生／小姐（加在名字後）</td></tr>
+  </table></div>
+
+  <h3 data-en="③ Other Words">③ 其他詞彙</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">어느<span class="star" data-kr="어느" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="which">哪個</td></tr>
+    <tr><td class="kr">뭐<span class="star" data-kr="뭐" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="what (short for 무엇)">什麼（무엇的口語縮略）</td></tr>
+    <tr><td class="kr">네<span class="star" data-kr="네" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="yes">是、好的</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">아니요<span class="star" data-kr="아니요" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="no">不是</td></tr>
+    <tr><td class="kr">그럼<span class="star" data-kr="그럼" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="well then, in that case">那麼</td></tr>
+    <tr><td class="kr">그래요?<span class="star" data-kr="그래요?" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Is that so? Really?">是嗎？（附和用語）</td></tr>
+  </table></div>
+
+  <h3 data-en="④ Key Expressions">④ 核心句式</h3>
+  <div class="pattern">
+    <div class="kp">저는 N<span class="g">이에요/예요</span>.</div>
+    <div class="cn">我是～。用於自我介紹（名字、國籍、職業皆可）。名詞有收音→이에요，無收音→예요。</div>
+    <div class="ex">A: <b>안녕하세요? 저는 케빈이에요.</b> <span class="cn2">你好，我是 Kevin。</span><br>B: <b>안녕하세요? 저는 유카예요.</b> <span class="cn2">你好，我是 Yuka。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">이름이 <span class="g">뭐예요?</span></div>
+    <div class="cn">你叫什麼名字？詢問對方名字時使用。</div>
+    <div class="ex">A: <b>이름이 뭐예요?</b>　B: <b>저는 양양이에요.</b></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">어느 나라 <span class="g">사람이에요?</span></div>
+    <div class="cn">你是哪國人？詢問對方國籍時使用。</div>
+    <div class="ex">A: <b>어느 나라 사람이에요?</b>　B: <b>저는 미국 사람이에요.</b> <span class="cn2">＝저는 미국에서 왔어요.（我來自美國）</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N<span class="g">은/는</span> N <span class="g">아니에요</span>.</div>
+    <div class="cn">～不是～。用於否定對方所說的內容。收音後用「은」、無收音用「는」。</div>
+    <div class="ex">A: <b>팅팅 씨는 일본 사람이에요?</b> <span class="cn2">Tingting 是日本人嗎？</span><br>B: <b>아니요, 저는 일본 사람이 아니에요. 중국 사람이에요.</b> <span class="cn2">不，我不是日本人，我是中國人。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">이쪽은 N<span class="g">이에요/예요</span>.</div>
+    <div class="cn">這位是～。介紹第三者時，一邊指著對方一邊說「이쪽」（也可說「여기는」）。介紹輩分高的人要用「이분」。</div>
+    <div class="ex">A: <b>이쪽은 다쿠야 씨예요. 다쿠야 씨는 회사원이에요.</b> <span class="cn2">這位是 Takuya，他是公司職員。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">직업이 <span class="g">뭐예요?</span></div>
+    <div class="cn">你的職業是什麼？</div>
+    <div class="ex">A: <b>직업이 뭐예요?</b>　B: <b>저는 의사예요.</b> <span class="cn2">我是醫生。</span></div>
+  </div>
+
+  <div class="note">📌 文法要點：<br>
+  1. 助詞 <b>은/는</b>（主題）：有收音 → 은（로렌<b>은</b> 영국 사람이에요），無收音 → 는（지우<b>는</b> 회사원이에요）。<br>
+  2. 敘述尾 <b>이에요/예요</b>：有收音 → 이에요（학생이에요），無收音 → 예요（의사예요）。疑問句語調上揚、敘述句語調下降。<br>
+  3. 主題明確時（尤其口語）主語常<b>省略</b>：「(저는) 일본 사람이에요.」；需要明確指出時不省略。<br>
+  4. 稱呼「씨」可加在名字或全名後（김태우 씨○／태우 씨○），只稱姓＋씨（김 씨）較無禮。</div>
+</section>
+
+<!-- ================= 第 4 課 ================= -->
+<section class="unit" id="u4">
+  <span class="unit-tag" data-en="Unit 4">第 4 課</span>
+  <h2 data-en="4. 물건　Objects">4. 물건　物品</h2>
+  <p class="pages" data-en="Textbook p.53–65｜4-1 What is this? ＋ 4-2 Do you have any tissues?">對應課本 p.53–65｜4-1 이거는 뭐예요? ＋ 4-2 휴지가 있어요?</p>
+
+  <h3 data-en="① Vocabulary: Classroom and Personal Items">① 詞彙：教室與隨身物品</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">가방<span class="star" data-kr="가방" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bag, backpack">包包</td></tr>
+    <tr><td class="kr">의자<span class="star" data-kr="의자" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="chair">椅子</td></tr>
+    <tr><td class="kr">책상<span class="star" data-kr="책상" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="desk">書桌</td></tr>
+    <tr><td class="kr">노트북<span class="star" data-kr="노트북" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="laptop">筆記型電腦</td></tr>
+    <tr><td class="kr">컴퓨터<span class="star" data-kr="컴퓨터" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="computer">電腦</td></tr>
+    <tr><td class="kr">휴대폰<span class="star" data-kr="휴대폰" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cell phone">手機</td></tr>
+    <tr><td class="kr">연필<span class="star" data-kr="연필" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="pencil">鉛筆</td></tr>
+    <tr><td class="kr">볼펜<span class="star" data-kr="볼펜" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="ballpoint pen">原子筆</td></tr>
+    <tr><td class="kr">필통<span class="star" data-kr="필통" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="pencil case">筆袋</td></tr>
+    <tr><td class="kr">지우개<span class="star" data-kr="지우개" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="eraser">橡皮擦</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">책<span class="star" data-kr="책" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="book">書</td></tr>
+    <tr><td class="kr">공책<span class="star" data-kr="공책" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="notebook">筆記本</td></tr>
+    <tr><td class="kr">사전<span class="star" data-kr="사전" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="dictionary">詞典</td></tr>
+    <tr><td class="kr">시계<span class="star" data-kr="시계" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="clock, watch">鐘、錶</td></tr>
+    <tr><td class="kr">지도<span class="star" data-kr="지도" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="map">地圖</td></tr>
+    <tr><td class="kr">창문<span class="star" data-kr="창문" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="window">窗戶</td></tr>
+    <tr><td class="kr">모자<span class="star" data-kr="모자" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="hat, cap">帽子</td></tr>
+    <tr><td class="kr">지갑<span class="star" data-kr="지갑" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="wallet">錢包</td></tr>
+    <tr><td class="kr">돈<span class="star" data-kr="돈" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="money">錢</td></tr>
+    <tr><td class="kr">휴지<span class="star" data-kr="휴지" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="tissue, toilet paper">衛生紙、面紙</td></tr>
+  </table></div>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">우산<span class="star" data-kr="우산" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="umbrella">雨傘</td></tr>
+    <tr><td class="kr">카메라<span class="star" data-kr="카메라" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="camera">相機</td></tr>
+    <tr><td class="kr">차<span class="star" data-kr="차" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="car">車</td></tr>
+    <tr><td class="kr">물<span class="star" data-kr="물" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="water">水</td></tr>
+    <tr><td class="kr">거울<span class="star" data-kr="거울" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="mirror">鏡子</td></tr>
+    <tr><td class="kr">열쇠<span class="star" data-kr="열쇠" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="key">鑰匙</td></tr>
+    <tr><td class="kr">명함<span class="star" data-kr="명함" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="business card">名片</td></tr>
+    <tr><td class="kr">사진<span class="star" data-kr="사진" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="picture, photo">照片</td></tr>
+    <tr><td class="kr">안경<span class="star" data-kr="안경" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="glasses">眼鏡</td></tr>
+    <tr><td class="kr">카드<span class="star" data-kr="카드" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="card">卡片</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">누구<span class="star" data-kr="누구" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="who">誰</td></tr>
+    <tr><td class="kr">것<span class="star" data-kr="것" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="thing">東西</td></tr>
+    <tr><td class="kr">한국어<span class="star" data-kr="한국어" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="Korean (language)">韓語</td></tr>
+    <tr><td class="kr">집<span class="star" data-kr="집" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="house, home">家</td></tr>
+    <tr><td class="kr">많이<span class="star" data-kr="많이" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="a lot, much">很多、非常</td></tr>
+    <tr><td class="kr">기타<span class="star" data-kr="기타" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="guitar">吉他</td></tr>
+    <tr><td class="kr">여자친구<span class="star" data-kr="여자친구" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="girlfriend">女朋友</td></tr>
+    <tr><td class="kr">남자친구<span class="star" data-kr="남자친구" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="boyfriend">男朋友</td></tr>
+    <tr><td class="kr">개<span class="star" data-kr="개" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="dog">狗</td></tr>
+    <tr><td class="kr">고양이<span class="star" data-kr="고양이" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cat">貓</td></tr>
+  </table></div>
+
+  <h3 data-en="② Key Expressions">② 核心句式</h3>
+  <div class="pattern">
+    <div class="kp">이거/그거/저거는 <span class="g">뭐예요?</span></div>
+    <div class="cn">這／那（你那邊）／那（遠處）是什麼？이거＝離說話者近；그거＝離聽話者近；저거＝離兩人都遠。不能用於指人。</div>
+    <div class="ex">A: <b>이거는 뭐예요?</b> <span class="cn2">這是什麼？</span>　B: <b>책이에요.</b> <span class="cn2">是書。</span><br>A: <b>저거는 뭐예요?</b> <span class="cn2">那個（遠處）是什麼？</span>　B: <b>가방이에요.</b> <span class="cn2">是包包。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp"><span class="g">이/그/저</span> ＋ N</div>
+    <div class="cn">這個／那個／那個＋名詞。放在名詞前限定事物或人：이 의자（這把椅子）、그 우산（那把傘）、저 사람（那個人）。</div>
+    <div class="ex">A: <b>이 가방은 로렌 씨 가방이에요?</b> <span class="cn2">這個包是 Lauren 的嗎？</span>　B: <b>네, 제 가방이에요.</b> <span class="cn2">是的，是我的包。</span><br>A: <b>저 사람은 누구예요?</b> <span class="cn2">那個人是誰？</span>　B: <b>호세예요.</b></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">이거는 누구<span class="g">의</span> N이에요?</div>
+    <div class="cn">這是誰的～？「의」表示所屬，口語中常省略或讀成 [에]；「저의」縮略為「제」。</div>
+    <div class="ex">A: <b>저거는 누구(의) 노트북이에요?</b>　B: <b>기용(의) 노트북이에요.</b><br>이거는 팅팅(의) 필통이에요. ＝ 그거는 <b>제</b> 휴대폰이에요.</div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N<span class="g">이/가</span> 있어요/없어요.</div>
+    <div class="cn">有／沒有～。「있어요」表示擁有或存在某物，「없어요」表示沒有。口語中「이/가」常省略：휴지 있어요?</div>
+    <div class="ex">A: <b>올리버 씨, 휴지가 있어요?</b> <span class="cn2">Oliver，你有紙巾嗎？</span>　B: <b>네, 있어요. / 아니요, 없어요.</b><br>저는 한국 친구가 있어요. 지우 씨는 노트북이 없어요.</div>
+  </div>
+  <div class="pattern">
+    <div class="kp">이거는 한국어로 <span class="g">뭐예요?</span></div>
+    <div class="cn">這個用韓語說是什麼？想知道某物的韓語說法時使用。</div>
+    <div class="ex">A: <b>이거는 한국어로 뭐예요?</b>　B: <b>그거는 휴대폰이에요.</b></div>
+  </div>
+
+  <div class="note">📌 文法要點：<br>
+  1. 指示詞對照：<b>이거</b>（這個）→ <b>이</b>＋名詞；<b>그거</b>（你那邊的那個）→ <b>그</b>＋名詞；<b>저거</b>（遠處那個）→ <b>저</b>＋名詞。<br>
+  2. 所屬助詞 <b>의</b>：書面寫 의，口語常省略（케빈 씨(의) 볼펜）或讀 [에]。「저의（我的）」→「제」。<br>
+  3. 存在句 <b>있어요/없어요</b> 前的助詞：有收音 → 이（책상<b>이</b> 있어요），無收音 → 가（휴지<b>가</b> 있어요），口語可省略。</div>
+</section>
+
+<!-- ================= 第 5 課 ================= -->
+<section class="unit" id="u5">
+  <span class="unit-tag" data-en="Unit 5">第 5 課</span>
+  <h2 data-en="5. 음식과 주문　Food and Ordering">5. 음식과 주문　食物與點餐</h2>
+  <p class="pages" data-en="Textbook p.66–79｜5-1 Orange juice, please ＋ 5-2 Bibimbap and a bottle of cola, please">對應課本 p.66–79｜5-1 오렌지 주스 주세요 ＋ 5-2 비빔밥하고 콜라 한 병 주세요</p>
+
+  <h3 data-en="① Vocabulary: Food and Drinks">① 詞彙：음식・음료（食物與飲料）</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">메뉴<span class="star" data-kr="메뉴" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="menu">菜單</td></tr>
+    <tr><td class="kr">음식<span class="star" data-kr="음식" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="food">食物</td></tr>
+    <tr><td class="kr">음료<span class="star" data-kr="음료" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="beverage">飲料</td></tr>
+    <tr><td class="kr">커피<span class="star" data-kr="커피" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="coffee">咖啡</td></tr>
+    <tr><td class="kr">아메리카노<span class="star" data-kr="아메리카노" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="americano">美式咖啡</td></tr>
+    <tr><td class="kr">카페라테<span class="star" data-kr="카페라테" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cafe latte">拿鐵咖啡</td></tr>
+    <tr><td class="kr">홍차<span class="star" data-kr="홍차" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="black tea">紅茶</td></tr>
+    <tr><td class="kr">녹차<span class="star" data-kr="녹차" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="green tea">綠茶</td></tr>
+    <tr><td class="kr">유자차<span class="star" data-kr="유자차" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="citrus tea (yuja tea)">柚子茶</td></tr>
+    <tr><td class="kr">오렌지 주스<span class="star" data-kr="오렌지 주스" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="orange juice">柳橙汁</td></tr>
+    <tr><td class="kr">토마토 주스<span class="star" data-kr="토마토 주스" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="tomato juice">番茄汁</td></tr>
+    <tr><td class="kr">사과 주스<span class="star" data-kr="사과 주스" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="apple juice">蘋果汁</td></tr>
+    <tr><td class="kr">포도 주스<span class="star" data-kr="포도 주스" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="grape juice">葡萄汁</td></tr>
+    <tr><td class="kr">주스<span class="star" data-kr="주스" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="juice">果汁</td></tr>
+    <tr><td class="kr">아이스커피<span class="star" data-kr="아이스커피" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="iced coffee">冰咖啡</td></tr>
+    <tr><td class="kr">차<span class="star" data-kr="차" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="tea">茶</td></tr>
+    <tr><td class="kr">콜라<span class="star" data-kr="콜라" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cola">可樂</td></tr>
+    <tr><td class="kr">사이다<span class="star" data-kr="사이다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="soda (like Sprite)">雪碧汽水</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">우유<span class="star" data-kr="우유" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="milk">牛奶</td></tr>
+    <tr><td class="kr">맥주<span class="star" data-kr="맥주" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="beer">啤酒</td></tr>
+    <tr><td class="kr">와인<span class="star" data-kr="와인" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="wine">葡萄酒</td></tr>
+    <tr><td class="kr">술<span class="star" data-kr="술" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="alcoholic beverage">酒</td></tr>
+    <tr><td class="kr">소주<span class="star" data-kr="소주" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="soju">燒酒</td></tr>
+    <tr><td class="kr">비빔밥<span class="star" data-kr="비빔밥" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bibimbap (mixed rice)">拌飯</td></tr>
+    <tr><td class="kr">불고기<span class="star" data-kr="불고기" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bulgogi (Korean barbecue)">烤肉</td></tr>
+    <tr><td class="kr">냉면<span class="star" data-kr="냉면" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="naengmyeon (cold noodles)">冷麵</td></tr>
+    <tr><td class="kr">김밥<span class="star" data-kr="김밥" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="gimbap (seaweed rice roll)">紫菜包飯</td></tr>
+    <tr><td class="kr">떡볶이<span class="star" data-kr="떡볶이" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="tteokbokki (spicy rice cakes)">炒年糕</td></tr>
+    <tr><td class="kr">라면<span class="star" data-kr="라면" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="ramyeon (instant noodles)">泡麵</td></tr>
+    <tr><td class="kr">밥<span class="star" data-kr="밥" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cooked rice, meal">米飯</td></tr>
+  </table></div>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">빵<span class="star" data-kr="빵" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bread">麵包</td></tr>
+    <tr><td class="kr">샌드위치<span class="star" data-kr="샌드위치" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="sandwich">三明治</td></tr>
+    <tr><td class="kr">케이크<span class="star" data-kr="케이크" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cake">蛋糕</td></tr>
+    <tr><td class="kr">쿠키<span class="star" data-kr="쿠키" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cookie">餅乾</td></tr>
+    <tr><td class="kr">햄버거<span class="star" data-kr="햄버거" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="hamburger">漢堡</td></tr>
+    <tr><td class="kr">피자<span class="star" data-kr="피자" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="pizza">披薩</td></tr>
+    <tr><td class="kr">스파게티<span class="star" data-kr="스파게티" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="spaghetti">義大利麵</td></tr>
+    <tr><td class="kr">치킨<span class="star" data-kr="치킨" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="fried chicken">炸雞</td></tr>
+    <tr><td class="kr">김치<span class="star" data-kr="김치" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="kimchi">泡菜</td></tr>
+    <tr><td class="kr">반찬<span class="star" data-kr="반찬" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="side dishes">（韓式）小菜</td></tr>
+    <tr><td class="kr">치즈<span class="star" data-kr="치즈" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="cheese">起司</td></tr>
+    <tr><td class="kr">샐러드<span class="star" data-kr="샐러드" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="salad">沙拉</td></tr>
+    <tr><td class="kr">소스<span class="star" data-kr="소스" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="sauce">醬料</td></tr>
+    <tr><td class="kr">물<span class="star" data-kr="물" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="water">水</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">주다<span class="star" data-kr="주다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to give">給</td></tr>
+    <tr><td class="kr">기다리다<span class="star" data-kr="기다리다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to wait">等待</td></tr>
+    <tr><td class="kr">앉다<span class="star" data-kr="앉다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to sit">坐</td></tr>
+    <tr><td class="kr">쉬다<span class="star" data-kr="쉬다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to rest">休息</td></tr>
+    <tr><td class="kr">쓰다<span class="star" data-kr="쓰다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to write">寫</td></tr>
+    <tr><td class="kr">보다<span class="star" data-kr="보다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to look, to see">看</td></tr>
+    <tr><td class="kr">읽다<span class="star" data-kr="읽다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to read">讀</td></tr>
+    <tr><td class="kr">주문하다<span class="star" data-kr="주문하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to order">點餐</td></tr>
+    <tr><td class="kr">주문서<span class="star" data-kr="주문서" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="order sheet">點菜單</td></tr>
+    <tr><td class="kr">수량<span class="star" data-kr="수량" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="quantity">數量</td></tr>
+    <tr><td class="kr">잠깐만<span class="star" data-kr="잠깐만" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="just a moment">稍等一下</td></tr>
+    <tr><td class="kr">손님<span class="star" data-kr="손님" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="customer, guest">客人、顧客</td></tr>
+    <tr><td class="kr">직원<span class="star" data-kr="직원" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="employee, staff">（店）職員、服務人員</td></tr>
+    <tr><td class="kr">좀<span class="star" data-kr="좀" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="please, a bit (softens a request)">請、麻煩（讓請求更客氣）</td></tr>
+    <tr><td class="kr">더<span class="star" data-kr="더" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="more">再、更多</td></tr>
+  </table></div>
+
+  <h3 data-en="② Counting Numbers (하나・둘・셋・넷)">② 數量數字（하나・둘・셋・넷）</h3>
+  <div class="letters">
+    <div class="letter">하나<small>1</small></div>
+    <div class="letter">둘<small>2</small></div>
+    <div class="letter">셋<small>3</small></div>
+    <div class="letter">넷<small>4</small></div>
+    <div class="letter">몇<small>幾、多少</small></div>
+  </div>
+  <div class="note">📌 數人或物品時用「하나, 둘, 셋, 넷」，且數字放在<b>名詞後面</b>：빵 <b>둘</b>（兩個麵包）、아메리카노 <b>둘</b> 주세요.（請給我兩杯美式咖啡。）</div>
+
+  <h3 data-en="③ Unit Nouns (Counters)">③ 單位名詞（단위 명사）</h3>
+  <div class="letters">
+    <div class="letter">개<small>個</small></div>
+    <div class="letter">병<small>瓶</small></div>
+    <div class="letter">잔<small>杯</small></div>
+    <div class="letter">그릇<small>碗</small></div>
+    <div class="letter">명<small>名（人）</small></div>
+    <div class="letter">마리<small>隻（動物）</small></div>
+    <div class="letter">인분<small>份（人份）</small></div>
+    <div class="letter">캔<small>罐</small></div>
+  </div>
+  <div class="note">📌 語序＝<b>名詞 → 數詞 → 單位名詞</b>：빵 한 개、커피 세 잔、비빔밥 두 그릇、맥주 한 병。<br>
+  📌 詢問數量用「<b>몇＋單位名詞</b>」：사과 <b>몇 개</b> 있어요?（○）／사과 몇 있어요?（×）</div>
+
+  <h3 data-en="④ Key Expressions">④ 核心句式</h3>
+  <div class="pattern">
+    <div class="kp">N <span class="g">주세요</span>.</div>
+    <div class="cn">請給我～。向別人要東西時使用（주다「給」＋세요）。</div>
+    <div class="ex">A: <b>커피 주세요.</b> <span class="cn2">請給我咖啡。</span>　B: <b>네, 잠깐만 기다리세요.</b> <span class="cn2">好的，請稍等。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">V－<span class="g">(으)세요</span>.</div>
+    <div class="cn">請做～。禮貌地請求或吩咐別人做某動作。動詞無收音→세요（앉다→앉으세요 為으不規則，잠깐만 기다리세요）。</div>
+    <div class="ex"><b>여기 앉으세요.</b> <span class="cn2">請坐這裡。</span>／<b>잠깐만 기다리세요.</b> <span class="cn2">請稍等一下。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp"><span class="g">뭐 드릴까요?</span></div>
+    <div class="cn">您要點什麼？店員詢問顧客需要什麼時使用。</div>
+    <div class="ex">A: <b>뭐 드릴까요?</b>　B: <b>아메리카노 둘 주세요.</b> <span class="cn2">請給我兩杯美式咖啡。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N＋수량（單位名詞）<span class="g"> 주세요</span>.</div>
+    <div class="cn">請給我（數量）的～。「N 개/병/잔/그릇」用來數物品，名詞在前、數詞居中、單位名詞在最後。</div>
+    <div class="ex">A: <b>뭐 드릴까요?</b>　B: <b>비빔밥 두 그릇 주세요.</b> <span class="cn2">請給我們兩碗拌飯。</span><br><b>사이다가 두 병 있어요.</b> <span class="cn2">有兩瓶雪碧。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N<span class="g">하고</span> N 주세요.</div>
+    <div class="cn">請給我～和～。「하고」用來連接兩個以上的名詞（注意：只連名詞，不連句子）。</div>
+    <div class="ex">A: <b>뭐 드릴까요?</b>　B: <b>햄버거 한 개 하고 콜라 한 잔 주세요.</b> <span class="cn2">請給我一個漢堡和一杯可樂。</span><br><b>지우개하고 연필이 있어요.</b> <span class="cn2">有橡皮擦和鉛筆。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp" data-en="Useful Restaurant Phrases">餐廳實用句</div>
+    <div class="ex">
+      <b>어서 오세요.</b> <span class="cn2">歡迎光臨。</span><br>
+      <b>여기 앉으세요.</b> <span class="cn2">請坐這裡。</span><br>
+      <b>메뉴 좀 주세요.</b> <span class="cn2">請給我菜單。（좀＝請、麻煩，加上更客氣）</span><br>
+      <b>여기요.</b> <span class="cn2">服務生！（在餐廳叫人時用，字面意思是「這裡」）</span><br>
+      <b>반찬 좀 더 주세요.</b> <span class="cn2">請再給我一點小菜。（더＝再、更多）</span><br>
+      <b>네, 여기 있어요.</b> <span class="cn2">好的，在這裡。</span><br>
+      <b>불고기 피자 하나 더 주세요.</b> <span class="cn2">請再給我一份烤肉披薩。</span>
+    </div>
+  </div>
+
+  <div class="note">📌 文法要點：<br>
+  1. <b>－(으)세요</b>：動詞有收音加「으세요」、無收音加「세요」，表禮貌的請求／指示。<br>
+  2. <b>하고</b>＝「和」，連接名詞；句中多項並列也可：냉면 둘하고 맥주 한 병 주세요.<br>
+  3. 數量問答：커피가 <b>몇 잔</b> 있어요? → 커피가 <b>세 잔</b> 있어요.</div>
+</section>
+
+<!-- ================= 第 6 課 ================= -->
+<section class="unit" id="u6">
+  <span class="unit-tag" data-en="Unit 6">第 6 課</span>
+  <h2 data-en="6. 일상생활　Daily Life">6. 일상생활　日常生活</h2>
+  <p class="pages" data-en="Textbook p.80–93｜6-1 What are you doing? ＋ 6-2 Where do you go?">對應課本 p.80–93｜6-1 지금 뭐 해요? ＋ 6-2 어디에 가요?</p>
+
+  <h3 data-en="① Vocabulary: Verbs (6-1)">① 詞彙：動詞（6-1）</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">자다<span class="star" data-kr="자다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to sleep">睡覺</td></tr>
+    <tr><td class="kr">일어나다<span class="star" data-kr="일어나다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to get up">起床</td></tr>
+    <tr><td class="kr">먹다<span class="star" data-kr="먹다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to eat">吃</td></tr>
+    <tr><td class="kr">마시다<span class="star" data-kr="마시다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to drink">喝</td></tr>
+    <tr><td class="kr">보다<span class="star" data-kr="보다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to look, to see">看</td></tr>
+    <tr><td class="kr">읽다<span class="star" data-kr="읽다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to read">讀</td></tr>
+    <tr><td class="kr">사다<span class="star" data-kr="사다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to buy">買</td></tr>
+    <tr><td class="kr">배우다<span class="star" data-kr="배우다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to learn">學習</td></tr>
+    <tr><td class="kr">공부하다<span class="star" data-kr="공부하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to study">唸書、學習</td></tr>
+    <tr><td class="kr">일하다<span class="star" data-kr="일하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to work">工作</td></tr>
+    <tr><td class="kr">운동하다<span class="star" data-kr="운동하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to exercise">運動</td></tr>
+    <tr><td class="kr">노래하다<span class="star" data-kr="노래하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to sing">唱歌</td></tr>
+    <tr><td class="kr">좋아하다<span class="star" data-kr="좋아하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to like (something)">喜歡</td></tr>
+    <tr><td class="kr">만나다<span class="star" data-kr="만나다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to meet">見、見面</td></tr>
+    <tr><td class="kr">이야기하다<span class="star" data-kr="이야기하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to talk">說話、聊天</td></tr>
+    <tr><td class="kr">전화하다<span class="star" data-kr="전화하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to call (someone)">打電話</td></tr>
+    <tr><td class="kr">가르치다<span class="star" data-kr="가르치다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to teach">教</td></tr>
+    <tr><td class="kr">요리하다<span class="star" data-kr="요리하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to cook">做菜、烹飪</td></tr>
+    <tr><td class="kr">하다<span class="star" data-kr="하다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to do">做</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">가다<span class="star" data-kr="가다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to go">去</td></tr>
+    <tr><td class="kr">오다<span class="star" data-kr="오다" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="to come">來</td></tr>
+    <tr><td class="kr">여기<span class="star" data-kr="여기" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="here">這裡</td></tr>
+    <tr><td class="kr">저기<span class="star" data-kr="저기" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="over there">那裡（較遠處）</td></tr>
+    <tr><td class="kr">거기<span class="star" data-kr="거기" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="there">那裡（聽話者附近）</td></tr>
+    <tr><td class="kr">어디<span class="star" data-kr="어디" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="where">哪裡</td></tr>
+  </table></div>
+
+  <h3 data-en="② Vocabulary: Places (6-2)">② 詞彙：場所（6-2）</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">학교<span class="star" data-kr="학교" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="school">學校</td></tr>
+    <tr><td class="kr">공원<span class="star" data-kr="공원" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="park">公園</td></tr>
+    <tr><td class="kr">식당<span class="star" data-kr="식당" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="restaurant">餐廳</td></tr>
+    <tr><td class="kr">커피숍<span class="star" data-kr="커피숍" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="coffee shop">咖啡廳</td></tr>
+    <tr><td class="kr">빵집<span class="star" data-kr="빵집" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bakery">麵包店</td></tr>
+    <tr><td class="kr">시장<span class="star" data-kr="시장" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="market">市場</td></tr>
+    <tr><td class="kr">병원<span class="star" data-kr="병원" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="hospital">醫院</td></tr>
+    <tr><td class="kr">서점<span class="star" data-kr="서점" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bookstore">書店</td></tr>
+    <tr><td class="kr">은행<span class="star" data-kr="은행" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="bank">銀行</td></tr>
+    <tr><td class="kr">회사<span class="star" data-kr="회사" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="company">公司</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">공항<span class="star" data-kr="공항" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="airport">機場</td></tr>
+    <tr><td class="kr">도서관<span class="star" data-kr="도서관" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="library">圖書館</td></tr>
+    <tr><td class="kr">극장<span class="star" data-kr="극장" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="theater">電影院、劇場</td></tr>
+    <tr><td class="kr">백화점<span class="star" data-kr="백화점" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="department store">百貨公司</td></tr>
+    <tr><td class="kr">대사관<span class="star" data-kr="대사관" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="embassy">大使館</td></tr>
+    <tr><td class="kr">화장실<span class="star" data-kr="화장실" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="restroom">洗手間</td></tr>
+    <tr><td class="kr">집<span class="star" data-kr="집" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="house, home">家</td></tr>
+  </table></div>
+
+  <h3 data-en="③ Vocabulary: Time, Frequency & Others">③ 詞彙：時間・頻率・其他</h3>
+  <div class="vocab-cols"><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">지금<span class="star" data-kr="지금" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="now, at this moment">現在</td></tr>
+    <tr><td class="kr">오늘<span class="star" data-kr="오늘" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="today">今天</td></tr>
+    <tr><td class="kr">매일<span class="star" data-kr="매일" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="every day">每天</td></tr>
+    <tr><td class="kr">자주<span class="star" data-kr="자주" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="often">常常</td></tr>
+    <tr><td class="kr">같이<span class="star" data-kr="같이" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="together">一起</td></tr>
+    <tr><td class="kr">그래서<span class="star" data-kr="그래서" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="so, therefore">所以</td></tr>
+    <tr><td class="kr">그리고<span class="star" data-kr="그리고" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="and, then">還有、然後</td></tr>
+  </table><table>
+    <tr><th data-en="Korean">韓語</th><th data-en="Meaning">中文</th></tr>
+    <tr><td class="kr">영화<span class="star" data-kr="영화" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="movie">電影</td></tr>
+    <tr><td class="kr">텔레비전<span class="star" data-kr="텔레비전" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="television">電視</td></tr>
+    <tr><td class="kr">영어<span class="star" data-kr="영어" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="English">英語</td></tr>
+    <tr><td class="kr">드라마<span class="star" data-kr="드라마" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="drama (TV series)">電視劇</td></tr>
+    <tr><td class="kr">쇼핑<span class="star" data-kr="쇼핑" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="shopping">購物</td></tr>
+    <tr><td class="kr">수영<span class="star" data-kr="수영" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="swimming">游泳</td></tr>
+    <tr><td class="kr">태권도<span class="star" data-kr="태권도" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="taekwondo">跆拳道</td></tr>
+    <tr><td class="kr">숙제<span class="star" data-kr="숙제" onclick="toggleStar(this)" title="標記／取消標記">☆</span></td><td class="zh" data-en="homework">作業</td></tr>
+  </table></div>
+
+  <h3 data-en="④ Key Expressions">④ 核心句式</h3>
+  <div class="pattern">
+    <div class="kp">V－<span class="g">아요/어요</span>.</div>
+    <div class="cn">現在時（非格式體終結語尾）：動詞詞幹最後一個音節的母音是ㅏ/ㅗ→아요，其他→어요（하다→해요）。用來敘述或詢問正在做的事、日常習慣，也可表示不久的將來。</div>
+    <div class="ex">A: <b>지금 뭐 해요?</b> <span class="cn2">你現在在做什麼？</span>　B: <b>공부해요.</b> <span class="cn2">我在唸書。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N－<span class="g">을/를</span></div>
+    <div class="cn">賓格助詞：標示動作的對象（受詞）。名詞有收音→을（김밥을 먹어요），無收音→를（영화를 봐요）。口語中常省略。뭐＋을→뭘、누구＋를→누굴。</div>
+    <div class="ex">A: <b>오늘 뭐 해요?</b> <span class="cn2">今天做什麼？</span>　B: <b>영화를 봐요.</b> <span class="cn2">看電影。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N <span class="g">하고</span>（같이）</div>
+    <div class="cn">「和～（一起）」。하고連接名詞（第5課已學），後面可加 같이（一起）強調。친구하고（같이）＝和朋友一起。</div>
+    <div class="ex"><b>친구하고 커피를 마셔요.</b> <span class="cn2">和朋友一起喝咖啡。</span>／<b>식당에서 친구하고 밥을 먹어요.</b> <span class="cn2">在餐廳和朋友一起吃飯。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N－<span class="g">에</span> 가다/오다</div>
+    <div class="cn">表示移動的目的地：「去／來某處」。가다＝離說話者而去的動作；오다＝向說話者所在位置而來的動作。</div>
+    <div class="ex">A: <b>어디에 가요?</b> <span class="cn2">你去哪裡？</span>　B: <b>학교에 가요.</b> <span class="cn2">我去學校。</span>／<b>저우 씨는 오늘 한국에 와요.</b> <span class="cn2">周先生今天來韓國。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp">N－<span class="g">에서</span> V</div>
+    <div class="cn">表示動作發生的場所：「在某處做某事」。注意比較：에＝去的「方向・目的地」；에서＝做某事的「地點」。</div>
+    <div class="ex">A: <b>도서관에서 뭐 해요?</b> <span class="cn2">你在圖書館做什麼？</span>　B: <b>도서관에서 숙제를 해요.</b> <span class="cn2">在圖書館寫作業。</span>／<b>어디에서 밥을 먹어요?　식당에서 먹어요.</b> <span class="cn2">在哪裡吃飯？在餐廳吃。</span></div>
+  </div>
+  <div class="pattern">
+    <div class="kp" data-en="Useful Daily-Life Phrases">日常實用句</div>
+    <div class="ex">
+      <b>지금 뭐 해요?</b> <span class="cn2">你現在在做什麼？</span><br>
+      <b>아, 그래요?</b> <span class="cn2">哦，是嗎？（附和用語）</span><br>
+      <b>어디에 가요?</b> <span class="cn2">你去哪裡？</span><br>
+      <b>여기는 백화점이에요.</b> <span class="cn2">這裡是百貨公司。</span><br>
+      <b>저는 집에서 쉬어요.</b> <span class="cn2">我在家休息。</span>
+    </div>
+  </div>
+
+  <div class="note">📌 文法要點：<br>
+  1. <b>아요/어요</b>：母音ㅏ・ㅗ→아요（만나다→만나요、좋아하다→좋아해요），其他→어요（먹다→먹어요、읽다→읽어요）；하다→해요（공부하다→공부해요）。<br>
+  2. <b>을/를</b>：有收音→을、無收音→를；省略也很自然：커피 마셔요.（=커피를 마셔요.）<br>
+  3. <b>에 vs 에서</b>：학교<b>에</b> 가요（去學校・目的地）／학교<b>에서</b> 공부해요（在學校唸書・動作場所）。</div>
+</section>
+
+<!-- ================= 朗讀切塊訓練 ================= -->
+<section class="unit" id="song">
+  <span class="unit-tag" data-en="Read Aloud">朗讀切塊</span>
+  <h2 data-en="🎵 Chunked Reading: 계절범죄">🎵 歌曲切塊朗讀訓練：계절범죄</h2>
+  <p class="pages" data-en="Miiro〈계절범죄 (Seasonal Crime)〉— chunks = breath units, / = pause, faded text = weak beat (particles & endings). Click a chunk for word class, real pronunciation and meaning.">Miiro〈계절범죄 (Seasonal Crime) feat. 새빛〉｜色塊＝一氣呵成的朗讀單元，／＝可換氣的停頓點，色塊內淡色小字＝弱拍（助詞・語尾，黏著前面的字輕輕帶過）。點任何色塊可看詞性、實際發音與中譯。</p>
+
+  <div class="note">📌 切塊三規則：<br>
+  1. <b>助詞永遠黏前面</b>：바람에、눈을、기억이、추억만——空格分開寫，嘴裡是一個字。<br>
+  2. <b>語尾永遠黏後面</b>：잊혀져、불어와、날아가거라——動詞語尾不單獨成字。<br>
+  3. <b>停頓只在意群邊界</b>：主語塊｜狀語塊｜謂語塊之間；一塊一拍，塊首字音高微微上揚。</div>
+
+  <details class="note"><summary>💡 常見困惑四要點（點一下展開／收起）</summary>
+  <div style="margin-top:8px;">
+  <b>① 空格 ≠ 停頓。</b> 띄어쓰기 只標「單詞邊界」，朗讀停頓按「意群」走：助詞黏前面（바람에、눈을）、語尾黏後面（잊혀져、불어와），停頓只出現在主語塊｜狀語塊｜謂語塊之間——像「조용히 / 너를 불어와」中間兩個空格都不停。<br>
+  <b>② 一眼分辨詞性 → 尾音三秒判斷法。</b> 尾巴是 <b>이/가/은/는/을/를/에/에서/도/만</b> → 前面是名詞；句尾是 <b>-아/어요、-져、-라、-거라、-면、-니까</b> → 謂語塊，整塊連讀；<b>-히/-이</b> 結尾或疊字（조용히、매일、고이、하얗고）→ 副詞，單獨一拍。拿不準就先找句尾謂語（韓語謂語永遠在句尾），往前切塊，最前面那塊多半是主語。<br>
+  <b>③ 重音：韓語沒有英語式重音，是「一塊一拍」。</b> 逐字蹦是因為給每個空格一拍。正確節奏＝每個色塊一拍、塊首字音高微微上揚、助詞語尾是弱拍——讀成 [바라메] 而不是 바람／에 兩拍。副歌「내 생에 / 피어라 / 가장 아픈 겨울아」就是三拍一組，跟著原唱數拍子自然連貫。<br>
+  <b>④ 朗讀切塊 vs 語法分詞。</b> 語法分詞是「找助詞、找語尾」的分析動作；朗讀切塊是把分析結果變成肌肉記憶。練法：先照色塊<b>只讀塊</b>（每塊重複 3 遍）→ 兩塊連讀 → 整行連讀；跟唱更快——旋律已把切塊和節奏定死，卡哪句就單獨循環那句。口試朗讀題用「找語尾 → 切塊 → 一塊一拍」三步，連貫感立刻不一樣。
+  </div></details>
+
+  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;">
+    <button id="sngSlash" class="btn-nav">／ 停頓標記：開</button>
+    <button id="sngPron" class="btn-nav">實際發音：關</button>
+    <button id="sngGloss" class="btn-nav">中譯：關</button>
+  </div>
+
+  <div id="sngLyrics"></div>
+  <div style="font-size:12px;color:var(--muted);margin:6px 0;">點任何色塊 → 解釋會浮現在畫面底部（✕ 可關閉），不用捲到歌詞底。</div>
+
+  <div class="note">📌 隨身判斷法：尾巴是 <b>이/가/은/는/을/를/에/에서/도/만/하고/아/야</b> → 前面是名詞；句尾是 <b>-아/어요、-져、-라、-거라、-면、-니까</b> → 那是謂語塊；<b>-히/-이</b> 結尾或疊字多是副詞（조용히、매일、고이）。先找句尾謂語，往前切塊，最前面那塊多半是主語。</div>
+  <div class="note">歌詞版權屬 Miiro（作詞・作曲），此處僅供個人學習朗讀解析，請勿散佈本頁面。</div>
+</section>
+<div id="sngPop"><button class="sng-close" onclick="document.getElementById('sngPop').classList.remove('on')">✕</button><div id="sngDetail" style="display:inline;">點上面的色塊 → 看詞性、實際發音與節奏提示。</div></div>
+
+<script>
+(function(){
+const PAL={n:['#E6F1FB','#0C447C'],mod:['#E1F5EE','#085041'],pred:['#FAEEDA','#633806'],adv:['#EEEDFE','#26215C']};
+const TN={n:'名詞塊',mod:'修飾塊',pred:'謂語塊',adv:'副詞'};
+const TIP={n:'一拍讀完；助詞黏在名詞尾巴上、讀輕短，不要斷開。',mod:'定語動詞和後面的名詞連成一氣；塊尾的助詞仍是弱拍。',pred:'詞幹＋語尾整塊讀，語尾不單獨成字；句尾謂語塊通常落重音。',adv:'副詞單獨一拍，後面可微頓半秒，或直接連進謂語塊。'};
+const L=[
+ {sec:'Verse 1',c:[
+  {t:[['더워지는 바람',0],['에',1]],k:'mod',p:'더워지는 바라메',g:'變熱的風裡／在漸熱的風上'},
+  {t:[['눈',0],['을 스쳐',0]],k:'pred',p:'누늘 스처',g:'擦過眼睛'},
+  {t:[['뜨던 밤처럼',0]],k:'mod',g:'像睜開眼的那晚一樣'}]},
+ {sec:'',c:[
+  {t:[['옅어지는 그날',0],['의',1]],k:'mod',p:'여처지는 그나레',g:'漸漸變淡的那天的'},
+  {t:[['작은 기억',0],['이',1]],k:'n',p:'자근 기어기',g:'小小的記憶'},
+  {t:[['잊혀져',0]],k:'pred',p:'이처져',g:'被遺忘'}]},
+ {sec:'',c:[
+  {t:[['매일',0]],k:'adv',g:'每天'},
+  {t:[['눈',0],['을 뜰 때면',0]],k:'mod',p:'누늘 뜰 떼면',g:'每當睜開眼時'},
+  {t:[['흐려져',0]],k:'pred',g:'變得模糊'}]},
+ {sec:'',c:[
+  {t:[['오늘',0],['도',1]],k:'adv',p:'오늘또',g:'今天也'},
+  {t:[['눈',0],['을 감으면',0]],k:'mod',p:'누늘 가므면',g:'一閉上眼'},
+  {t:[['또 사라져',0]],k:'pred',g:'又消失'}]},
+ {sec:'',c:[
+  {t:[['버릴 듯한',0]],k:'mod',p:'버릴 드탠',g:'彷彿要丟掉似的'},
+  {t:[['어제',0],['를',1]],k:'n',g:'昨天（受詞）'},
+  {t:[['그려가',0]],k:'pred',g:'描畫著（持續）'}]},
+ {sec:'Pre-chorus',c:[
+  {t:[['떨어지는 그림자',0]],k:'mod',g:'落下的影子'},
+  {t:[['사이',0],['에',1]],k:'n',g:'在縫隙之間'},
+  {t:[['맴도는 향기',0],['가',1]],k:'mod',g:'縈繞的香氣'}]},
+ {sec:'',c:[
+  {t:[['조용히',0]],k:'adv',g:'靜靜地'},
+  {t:[['너',0],['를 불어와',0]],k:'pred',p:'부러와',g:'朝你吹過來'}]},
+ {sec:'',c:[
+  {t:[['선명했던 날들',0],['도',1]],k:'mod',p:'선명핸던 날들도',g:'曾經鮮明的日子也'},
+  {t:[['어느새',0]],k:'adv',g:'不知不覺間'},
+  {t:[['다 지워 버린 채',0]],k:'mod',g:'全都抹去了（保持著狀態）'}]},
+ {sec:'',c:[
+  {t:[['차갑게',0]],k:'adv',g:'冷冷地'},
+  {t:[['잊혀져만 가',0]],k:'pred',p:'이처져만 가',g:'漸漸被忘記'}]},
+ {sec:'Chorus',c:[
+  {t:[['흐렸던 날들',0],['만',1]],k:'mod',p:'흐려뗀 날들만',g:'曾經模糊的日子們，只有'},
+  {t:[['바람',0],['에',1]],k:'n',p:'바라메',g:'在風裡'},
+  {t:[['날아가거라',0]],k:'pred',g:'飛走吧（命令形）'}]},
+ {sec:'',c:[
+  {t:[['베어 물은 듯',0]],k:'mod',p:'베어 무른 듣',g:'像被緊咬住一般'},
+  {t:[['추억',0],['만',1]],k:'n',g:'只有回憶'},
+  {t:[['고이 남은 채',0]],k:'mod',g:'完好地留著（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['지샌 하늘 위',0]],k:'mod',g:'徹夜的天空上'},
+  {t:[['피어진 구름처럼',0]],k:'mod',g:'像綻開的雲一樣'}]},
+ {sec:'',c:[
+  {t:[['사라지는 마음',0],['은',1]],k:'mod',p:'사라지는 마으믄',g:'漸漸消失的心'},
+  {t:[['후회',0],['도',1]],k:'n',g:'連後悔也'},
+  {t:[['잊어버린 채',0]],k:'mod',g:'都忘記了（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['내 생',0],['에',1]],k:'n',g:'在我的生命中'},
+  {t:[['피어라',0]],k:'pred',g:'盛開吧（命令形）'},
+  {t:[['가장 아픈 겨울',0],['아',1]],k:'mod',p:'가장 아픈 겨우라',g:'最痛的冬天啊'}]},
+ {sec:'',c:[
+  {t:[['지난날처럼',0]],k:'adv',g:'像過去的日子一樣'},
+  {t:[['길고 멀었던',0]],k:'mod',g:'又長又遙遠的'},
+  {t:[['그리운 계절',0],['을',1]],k:'mod',p:'그리운 계저를',g:'思念的季節（受詞）'},
+  {t:[['불러',0]],k:'pred',g:'呼喚'}]},
+ {sec:'Verse 2',c:[
+  {t:[['봄바람',0],['이',1]],k:'n',g:'春風'},
+  {t:[['스치듯 떠난 밤',0]],k:'mod',g:'像掠過般離去的夜'}]},
+ {sec:'',c:[
+  {t:[['내 안',0],['의',1]],k:'mod',g:'我心中的'},
+  {t:[['계절',0],['을',1]],k:'n',p:'계저를',g:'季節（受詞）'},
+  {t:[['다 팔아 버린 밤',0]],k:'mod',g:'全都賣掉的夜'}]},
+ {sec:'',c:[
+  {t:[['마음',0],['에는',1]],k:'n',p:'마으믜는',g:'心中裡'},
+  {t:[['어떤 소리',0],['가',1]],k:'n',g:'什麼樣的聲音'},
+  {t:[['들려',0]],k:'pred',g:'聽得見'},
+  {t:[['아아',0]],k:'pred',g:'（延音嘆詞）'}]},
+ {sec:'Pre-chorus',c:[
+  {t:[['깊어지는 실루엣',0]],k:'mod',g:'漸漸變深的身影'},
+  {t:[['사이',0],['로',1]],k:'n',g:'穿過縫隙'},
+  {t:[['눈부신 바람',0],['이',1]],k:'mod',g:'耀眼的風'}]},
+ {sec:'',c:[
+  {t:[['또다시',0]],k:'adv',g:'再次'},
+  {t:[['너',0],['를 불어와',0]],k:'pred',p:'부러와',g:'朝你吹過來'}]},
+ {sec:'',c:[
+  {t:[['선명했던 날들',0],['도',1]],k:'mod',p:'선명핸던 날들도',g:'曾經鮮明的日子也'},
+  {t:[['이제는',0]],k:'adv',g:'如今'},
+  {t:[['다 잊어버린 채',0]],k:'mod',g:'全都忘記了（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['조용히',0]],k:'adv',g:'靜靜地'},
+  {t:[['흩어져만 가',0]],k:'pred',g:'漸漸散去'}]},
+ {sec:'Chorus',c:[
+  {t:[['괴로운 날들',0],['만',1]],k:'mod',g:'痛苦的日子們，只有'},
+  {t:[['바람',0],['에',1]],k:'n',p:'바라메',g:'在風裡'},
+  {t:[['날아가거라',0]],k:'pred',g:'飛走吧（命令形）'}]},
+ {sec:'',c:[
+  {t:[['베어 물은 듯',0]],k:'mod',p:'베어 무른 듣',g:'像被緊咬住一般'},
+  {t:[['추억',0],['만',1]],k:'n',g:'只有回憶'},
+  {t:[['고이 남은 채',0]],k:'mod',g:'完好地留著（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['지샌 새벽 끝',0]],k:'mod',g:'徹夜後的黎明盡頭'},
+  {t:[['옅어진 달빛처럼',0]],k:'mod',g:'像變淡的月光一樣'}]},
+ {sec:'',c:[
+  {t:[['흐려지는 기억',0],['은',1]],k:'mod',p:'흐려지는 기어근',g:'漸漸模糊的記憶'},
+  {t:[['슬픔',0],['도',1]],k:'n',g:'連悲傷也'},
+  {t:[['잊어버린 채',0]],k:'mod',g:'都忘記了（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['내 생',0],['에',1]],k:'n',g:'在我的生命中'},
+  {t:[['지어라',0]],k:'pred',g:'綻放吧（命令形）'},
+  {t:[['가장 짙은 여름',0],['아',1]],k:'mod',p:'가장 짙은 여르마',g:'最濃烈的夏天啊'}]},
+ {sec:'',c:[
+  {t:[['지난날처럼',0]],k:'adv',g:'像過去的日子一樣'},
+  {t:[['길고 멀었던',0]],k:'mod',g:'又長又遙遠的'},
+  {t:[['그리운 계절',0],['을',1]],k:'mod',p:'그리운 계저를',g:'思念的季節（受詞）'},
+  {t:[['불러',0]],k:'pred',g:'呼喚'}]},
+ {sec:'Bridge',c:[
+  {t:[['하얗고 하얗던',0]],k:'mod',p:'하야코 하야턴',g:'曾經雪白的'},
+  {t:[['내 계절',0],['아',1]],k:'n',p:'내 계저라',g:'我的季節啊'}]},
+ {sec:'',c:[
+  {t:[['끝이 없고',0]],k:'mod',p:'끄티 업꼬',g:'沒有盡頭'},
+  {t:[['그치지 않는 비',0],['에도',1]],k:'mod',p:'그치지 안는 비에도',g:'在不停歇的雨中也'},
+  {t:[['밝아오니까',0]],k:'pred',p:'발가오니까',g:'因為天會亮起來'}]},
+ {sec:'',c:[
+  {t:[['그 시간',0],['이',1]],k:'n',g:'那段時間'},
+  {t:[['두려워도',0]],k:'mod',g:'即使害怕'},
+  {t:[['난 괜찮아',0]],k:'pred',p:'난 괜차나',g:'我也沒關係'}]},
+ {sec:'',c:[
+  {t:[['잿빛 사이',0]],k:'mod',g:'灰色之間'},
+  {t:[['푸른 이 비',0],['가',1]],k:'mod',g:'這藍色的雨'},
+  {t:[['선명하게',0]],k:'adv',g:'鮮明地'}]},
+ {sec:'',c:[
+  {t:[['모든 계절',0],['을',1]],k:'mod',p:'모든 계저를',g:'所有的季節（受詞）'},
+  {t:[['다시',0]],k:'adv',g:'重新'},
+  {t:[['찾아갈 테니',0]],k:'pred',p:'차자갈 테니',g:'（我）會去一一尋回'}]},
+ {sec:'Last Chorus',c:[
+  {t:[['흐렸던 날들',0],['만',1]],k:'mod',p:'흐려뗀 날들만',g:'曾經模糊的日子們，只有'},
+  {t:[['바람',0],['에',1]],k:'n',p:'바라메',g:'在風裡'},
+  {t:[['날아가거라',0]],k:'pred',g:'飛走吧（命令形）'}]},
+ {sec:'',c:[
+  {t:[['베어 물은 듯',0]],k:'mod',p:'베어 무른 듣',g:'像被緊咬住一般'},
+  {t:[['추억',0],['만',1]],k:'n',g:'只有回憶'},
+  {t:[['고이 남은 채',0]],k:'mod',g:'完好地留著（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['푸른 바람',0],['과',1]],k:'mod',g:'藍色的風，和'},
+  {t:[['스쳐간 계절',0],['마저',1]],k:'mod',p:'스처간 계절마저',g:'連掠過的季節也'}]},
+ {sec:'',c:[
+  {t:[['잊어가는 시간',0],['은',1]],k:'mod',p:'이거가는 시가근',g:'漸漸忘記的時間'},
+  {t:[['어제',0],['도',1]],k:'n',g:'連昨天也'},
+  {t:[['잊어버린 채',0]],k:'mod',g:'都忘記了（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['내게',0],['만',1]],k:'n',g:'只對我'},
+  {t:[['맑아라',0]],k:'pred',p:'마가라',g:'晴朗起來吧（命令形）'},
+  {t:[['슬피 우는 사랑',0],['아',1]],k:'mod',g:'低聲哭泣的愛啊'}]},
+ {sec:'',c:[
+  {t:[['지난날처럼',0]],k:'adv',g:'像過去的日子一樣'},
+  {t:[['길고 멀었던',0]],k:'mod',g:'又長又遙遠的'},
+  {t:[['그리운 계절 아래',0],['로',1]],k:'mod',g:'在思念的季節之下'}]},
+ {sec:'',c:[
+  {t:[['피어가',0]],k:'pred',g:'盛開綿延（注意：主語是下一行的花與天空，歌詞跨行）'},
+  {t:[['꽃잎',0],['과',1]],k:'n',g:'花瓣，和'},
+  {t:[['푸른 하늘',0],['이',1]],k:'mod',g:'藍色的天空'}]},
+ {sec:'',c:[
+  {t:[['베어 물은 듯',0]],k:'mod',p:'베어 무른 듣',g:'像被緊咬住一般'},
+  {t:[['후회',0],['만',1]],k:'n',g:'只有後悔'},
+  {t:[['남아 버린 채',0]],k:'mod',g:'留下了（伴隨狀態）'}]},
+ {sec:'',c:[
+  {t:[['기쁜 마음',0],['도',1]],k:'mod',g:'連開心的心'},
+  {t:[['슬픔',0],['도',1]],k:'n',g:'連悲傷也'},
+  {t:[['이젠',0]],k:'adv',g:'如今'},
+  {t:[['되돌릴 수 없는 날들',0],['로',1]],k:'mod',g:'往無法倒回的日子'}]},
+ {sec:'',c:[
+  {t:[['저 멀리',0]],k:'adv',g:'往遠方'},
+  {t:[['사라져만 가',0]],k:'pred',g:'漸漸消失'}]},
+ {sec:'',c:[
+  {t:[['내 생',0],['에',1]],k:'n',g:'在我的生命中'},
+  {t:[['피었던',0]],k:'mod',p:'피언떤',g:'曾經盛開過的'},
+  {t:[['아름다운 하루',0],['가',1]],k:'mod',g:'美好的一天'}]},
+ {sec:'',c:[
+  {t:[['지난밤처럼',0]],k:'adv',g:'像昨晚一樣'},
+  {t:[['길고 어둡던',0]],k:'mod',p:'길고 어두뜬',g:'又長又黑暗的'},
+  {t:[['그리운 계절',0],['을',1]],k:'mod',p:'그리운 계저를',g:'思念的季節（受詞）'},
+  {t:[['불러',0]],k:'pred',g:'呼喚'}]}
+];
+let slash=true,pron=false,gloss=false;
+const ly=document.getElementById('sngLyrics'),det=document.getElementById('sngDetail');
+function render(){
+ ly.innerHTML='';
+ L.forEach(function(ln){
+  if(ln.sec){const h=document.createElement('div');h.className='song-sec';h.textContent=ln.sec;ly.appendChild(h);}
+  const row=document.createElement('div');row.className='song-line';
+  ln.c.forEach(function(ch,j){
+   const col=PAL[ch.k]||['#f1f3f6','#444'];
+   const sp=document.createElement('span');sp.className='chz chz-'+ch.k;
+   sp.innerHTML=ch.t.map(function(s){return s[1]?'<span class="wk">'+s[0]+'</span>':s[0];}).join('');
+   sp.onclick=function(){det.innerHTML='<b>'+sp.textContent+'</b>　<b style="color:'+col[1]+';">'+TN[ch.k]+'</b>'+(ch.p?'　·　實際唸：<b>['+ch.p+']</b>':'')+'　·　'+ch.g+'<br>'+TIP[ch.k];document.getElementById('sngPop').classList.add('on');};
+   row.appendChild(sp);
+   if(slash&&j<ln.c.length-1){const s2=document.createElement('span');s2.className='chz-slash';s2.textContent='／';row.appendChild(s2);}
+  });
+  ly.appendChild(row);
+  if(pron&&ln.c.some(function(c){return c.p;})){const pr=document.createElement('div');pr.className='chz-pron';pr.textContent='['+ln.c.filter(function(c){return c.p;}).map(function(c){return c.p;}).join(' / ')+']';ly.appendChild(pr);}
+  if(gloss){const gl=document.createElement('div');gl.className='chz-gloss';gl.textContent=ln.c.map(function(c){return c.g;}).join(' · ');ly.appendChild(gl);}
+ });
+}
+document.getElementById('sngSlash').onclick=function(e){slash=!slash;e.target.textContent='／ 停頓標記：'+(slash?'開':'關');render();};
+document.getElementById('sngPron').onclick=function(e){pron=!pron;e.target.textContent='實際發音：'+(pron?'開':'關');render();};
+document.getElementById('sngGloss').onclick=function(e){gloss=!gloss;e.target.textContent='中譯：'+(gloss?'開':'關');render();};
+render();
+})();
+</script>
+
+<!-- ================= 口試模擬段落 ================= -->
+<section class="unit" id="oral">
+  <span class="unit-tag" data-en="Oral Exam">口試練習</span>
+  <h2 data-en="🎤 Simulated Oral-Exam Passages">🎤 口試模擬朗讀段落（8 段・分級）</h2>
+  <p class="pages" data-en="Eight passages on Units 2–6 themes. #1–4 are ~30 sec; #5–8 match textbook p.92 length (~40–45 sec) with more verbs and varied topics. Roughly half uses words &amp; patterns you already know (green); the rest are new words (orange, hover to see the meaning).">八段短文，主題環繞第 2–6 課。<b>第 1–4 段</b>約 30 秒；<b>第 5–8 段</b>比照課本 p.92 短文的篇幅（約 40–45 秒），動詞更多、情境更多元（週末／家事／約會／看病）。<b>綠底＝已學過的字詞／句式（約佔一半篇幅）</b>，<b>橙底＝新詞</b>（滑過看中文）。適合練「看到就讀、不卡頓」。</p>
+
+  <div class="note">📌 朗讀提示：先照綠色塊快速讀過（這些你該認得），橙色塊先默唸一次再連讀；卡住的橙詞單獨重複 3 遍。段落難度按模擬口試設計——熟詞撐節奏、新詞考適應力。</div>
+
+  <div id="oralCards"></div>
+
+  <details class="oral-note"><summary>📖 四段全文與中譯（點一下展開）</summary>
+   <div id="oralFull" class="oral-gloss"></div>
+  </details>
+  <details class="oral-note"><summary>📄 課本 p.92 原文短文（朗讀基準・點一下展開）</summary>
+   <div class="oral-gloss" style="font-size:14px;line-height:2;">
+    케빈 씨는 선생님이에요. 매일 학교에서 영어를 가르쳐요.<br>
+    투이 씨는 한국 드라마를 좋아해요. 매일 집에서 드라마를 봐요.<br>
+    다쿠야 씨는 영화를 좋아해요. 그래서 자주 극장에 가요.<br>
+    에밀리 씨는 오늘 태권도를 배워요. 그리고 수영을 해요. 에밀리 씨는 운동을 좋아해요.<br>
+    팅팅 씨는 지금 커피숍에 가요. 커피숍에서 한국 친구를 만나요. 그 친구하고 커피를 마셔요. 그리고 한국어로 이야기해요.
+    <br><span style="color:var(--muted);">152 音節・13 句｜正常朗讀約 45–50 秒（學習者）／35–40 秒（母語者）</span>
+   </div>
+  </details>
+  <div class="oral-hint">純閱讀練習用：本版塊字詞不計入詞彙表、拼字練習或匯出檔。</div>
+</section>
+
+<script>
+(function(){
+// Each token: [surface, known(1/0), meaning]. known=綠(已學), new=橙(新詞)
+const P=[
+ {id:'口試段落 1',title:'① 自我介紹（자기소개）',meta:'主題：第3課 소개 ＋ 第6課 일상생활　·　131 音節　·　約 35 秒',toks:[
+  ['안녕하세요?',1,'你好'],['저는',1,'我（主題）'],['지우',0,'人名（智友）'],['예요.',1,'是'],['중국',1,'中國'],['사람이고,',1,'人＋이고（而且）'],['지금',1,'現在'],['한국에',1,'在韓國'],['있어요.',1,'在／有'],['대학교',0,'大學'],['학생이에요.',1,'是學生'],['전공은',0,'主修（主題）'],['경제학이에요.',0,'是經濟學'],['취미는',0,'興趣（主題）'],['음악하고',0,'音樂和'],['여행이에요.',0,'是旅行'],['성격이',0,'性格（主語）'],['조용해요.',0,'安靜'],['오늘',1,'今天'],['아침에',0,'早上'],['학교에',1,'到學校'],['갔어요.',1,'去了（가다）'],['한국어',1,'韓語'],['수업이',0,'課（主語）'],['재미있어요.',0,'有趣'],['선생님이',1,'老師（主語）'],['친절하세요.',0,'親切（－하세요）'],['도서관에서',1,'在圖書館'],['숙제를',1,'作業（受詞）'],['했어요.',1,'做了（하다）'],['한국',1,'韓國'],['음식을',1,'食物（受詞）'],['좋아해서',1,'因為喜歡'],['불고기를',1,'烤肉（受詞）'],['자주',1,'常常'],['먹어요.',1,'吃'],['다음',0,'下（個）'],['주에',0,'週'],['시험이',0,'考試（主語）'],['있어요.',1,'有']
+ ]},
+ {id:'口試段落 2',title:'② 在教室（교실에서）',meta:'主題：第2課教室韓語 ＋ 第4課 물건　·　118 音節　·　約 35 秒',toks:[
+  ['오늘',1,'今天'],['교실에',0,'在教室'],['새로운',0,'新的'],['친구가',1,'朋友（主語）'],['있어요.',1,'有'],['이름은',1,'名字（主題）'],['마리아',0,'人名（瑪麗亞）'],['예요.',1,'是'],['브라질',1,'巴西'],['사람이고,',1,'人＋이고'],['한국어를',1,'韓語（受詞）'],['배우고',1,'學（배우다）'],['있어요.',1,'正在（－고 있어요）'],['책상',1,'書桌'],['위에',0,'上面'],['교과서하고',0,'課本和'],['공책이',1,'筆記本（主語）'],['있어요.',1,'有'],['연필은',1,'鉛筆（主題）'],['필통에',1,'在筆袋'],['있고,',1,'有（並列）'],['지우개는',1,'橡皮擦（主題）'],['가방에',1,'在包包'],['있어요.',1,'有'],['색연필하고',0,'色鉛筆和'],['가위도',0,'剪刀也'],['선생님이',1,'老師（主語）'],['칠판에',0,'在黑板'],['글씨를',0,'字（受詞）'],['쓰세요.',1,'請寫（－으세요）'],['먼저',0,'先'],['잘',1,'好好地'],['들으세요.',1,'請聽'],['그리고',1,'然後'],['따라',1,'跟著'],['하세요.',1,'請做（－하세요）'],['교실이',0,'教室（主語）'],['깨끗하고',0,'乾淨＋고'],['밝아요.',0,'明亮']
+ ]},
+ {id:'口試段落 3',title:'③ 在餐廳（식당에서）',meta:'主題：第5課 음식과 주문　·　130 音節　·　約 39 秒',toks:[
+  ['오늘',1,'今天'],['점심에',0,'午餐時'],['친구하고',1,'和朋友'],['식당에',1,'到餐廳'],['갔어요.',1,'去了'],['손님이',1,'客人（主語）'],['많아서',0,'因為多'],['잠깐',1,'稍等一下'],['기다렸어요.',1,'等了（기다리다）'],['직원이',1,'店員（主語）'],['메뉴를',1,'菜單（受詞）'],['가져왔어요.',0,'拿來了'],['저는',1,'我（主題）'],['된장찌개하고',0,'大醬湯和'],['비빔밥을',1,'拌飯（受詞）'],['주문했어요.',1,'點了（주문하다）'],['친구는',1,'朋友（主題）'],['삼겹살하고',0,'五花肉和'],['콜라를',1,'可樂（受詞）'],['시켰어요.',0,'點了（시키다）'],['음식이',1,'食物（主語）'],['맛있었어요.',0,'好吃（맛있다）'],['물이',1,'水（主語）'],['없어서',1,'因為沒有'],['물',1,'水'],['좀',1,'麻煩（客氣）'],['더',1,'再'],['주세요.',1,'請給'],['접시하고',0,'盤子和'],['포크도',0,'叉子也'],['주세요.',1,'請給'],['계산서하고',0,'帳單和'],['영수증도',0,'收據也'],['주세요.',1,'請給'],['한국',1,'韓國'],['음식을',1,'食物（受詞）'],['정말',0,'真的'],['좋아해요.',1,'喜歡（좋아하다）'],['다음에',0,'下次'],['또',1,'再'],['올게요.',0,'會再來']
+ ]},
+ {id:'口試段落 4',title:'④ 我的一天（하루 일과）',meta:'主題：第6課 일상생활 ＋ 數字　·　128 音節　·　約 38 秒',toks:[
+  ['저는',1,'我（主題）'],['매일',1,'每天'],['일곱',1,'七（數字）'],['시에',0,'～點（時）'],['일어나요.',1,'起床'],['세수하고',1,'洗臉＋고'],['아침을',0,'早餐（受詞）'],['먹어요.',1,'吃'],['우유하고',1,'牛奶和'],['빵을',1,'麵包（受詞）'],['자주',1,'常常'],['먹어요.',1,'吃'],['여덟',1,'八（數字）'],['시에',0,'～點'],['등교해요.',0,'上學'],['버스를',0,'公車（受詞）'],['타고',0,'搭（乘）'],['학교에',1,'到學校'],['가요.',1,'去'],['학교에서',1,'在學校'],['한국어를',1,'韓語（受詞）'],['배우고',1,'學'],['도서관에서',1,'在圖書館'],['숙제를',1,'作業（受詞）'],['해요.',1,'做'],['점심에는',0,'午餐時'],['친구하고',1,'和朋友'],['식당에',1,'到餐廳'],['가요.',1,'去'],['오후에는',0,'下午'],['공원에서',1,'在公園'],['산책해요.',0,'散步'],['저녁에는',0,'晚上'],['집에서',1,'在家'],['텔레비전을',1,'電視（受詞）'],['봐요.',1,'看'],['그리고',1,'然後'],['빨래하고',0,'洗衣服＋고'],['설거지해요.',0,'洗碗'],['열',1,'十（數字）'],['시에',0,'～點'],['자요.',1,'睡覺']
+ ]},
+ {id:'口試段落 5',title:'⑤ 週末（주말）',meta:'主題：第6課 일상생활 ＋ 運動・購物　·　138 音節　·　約 41 秒',toks:[
+  ['주말에',0,'週末'],['저는',1,'我（主題）'],['일찍',0,'早'],['일어나요.',1,'起床'],['아침을',0,'早餐'],['먹고',1,'吃＋고'],['공원에',1,'到公園'],['가요.',1,'去'],['공원에서',1,'在公園'],['친구하고',1,'和朋友'],['같이',1,'一起'],['운동해요.',1,'運動'],['우리는',1,'我們'],['축구를',0,'足球'],['하고',1,'做＋고'],['사진도',0,'照片也'],['찍어요.',0,'拍（照）'],['날씨가',0,'天氣'],['좋아서',1,'因為好'],['오래',0,'久'],['걷고',0,'走路＋고'],['이야기했어요.',1,'聊天了'],['점심에는',0,'午餐時'],['식당에서',1,'在餐廳'],['김밥하고',1,'紫菜包飯和'],['라면을',1,'泡麵'],['먹어요.',1,'吃'],['오후에는',0,'下午'],['백화점에',1,'到百貨公司'],['가서',1,'去＋서'],['옷하고',1,'衣服和'],['구두를',1,'皮鞋'],['사요.',1,'買'],['저녁에는',0,'晚上'],['친구',1,'朋友'],['집에',1,'到家'],['가요.',1,'去'],['우리는',1,'我們'],['텔레비전을',1,'電視'],['보고',1,'看＋고'],['함께',0,'一起'],['이야기해요.',1,'聊天'],['정말',0,'真的'],['즐거운',0,'快樂的'],['하루였어요.',0,'是（那樣的）一天']
+ ]},
+ {id:'口試段落 6',title:'⑥ 在家幫忙（집에서）',meta:'主題：第6課 일상생활 ＋ 家事動詞　·　143 音節　·　約 43 秒',toks:[
+  ['오늘은',1,'今天'],['일요일이에요.',0,'是星期日'],['저는',1,'我'],['집에서',1,'在家'],['쉬고',1,'休息＋고'],['싶어서',1,'想要＋어서'],['늦게',0,'晚'],['일어났어요.',1,'起床了'],['아침에',0,'早上'],['일어나서',1,'起床＋서'],['방을',0,'房間'],['청소해요.',0,'打掃'],['그리고',1,'然後'],['빨래하고',0,'洗衣服＋고'],['설거지해요.',0,'洗碗'],['우리',1,'我們'],['가족은',0,'家人（主題）'],['같이',1,'一起'],['점심을',0,'午餐'],['먹어요.',1,'吃'],['오후에는',0,'下午'],['어머니하고',1,'和媽媽'],['같이',1,'一起'],['요리해요.',1,'做菜'],['우리는',1,'我們'],['김치찌개하고',0,'泡菜湯和'],['비빔밥을',1,'拌飯'],['만들어요.',0,'做'],['아버지는',1,'爸爸（主題）'],['신문을',1,'報紙'],['읽고',1,'讀＋고'],['커피를',1,'咖啡'],['마셔요.',1,'喝'],['저는',1,'我'],['동생하고',0,'和弟妹'],['게임을',0,'遊戲'],['하고',1,'做＋고'],['음악을',0,'音樂'],['들어요.',0,'聽'],['저녁에는',0,'晚上'],['가족하고',0,'和家人'],['공원을',1,'公園'],['산책해요.',0,'散步']
+ ]},
+ {id:'口試段落 7',title:'⑦ 看電影約會（영화 약속）',meta:'主題：第6課 ＋ 過去式・約定　·　146 音節　·　約 44 秒',toks:[
+  ['오늘',1,'今天'],['아침에',0,'早上'],['친구한테',1,'給朋友'],['전화했어요.',1,'打電話了'],['우리는',1,'我們'],['이번',0,'這（次）'],['주말에',0,'週末'],['영화를',1,'電影'],['보기로',1,'決定看'],['했어요.',1,'做了'],['오후',0,'下午'],['세',1,'三（點）'],['시에',0,'～點'],['극장',1,'電影院'],['앞에서',0,'在前面'],['만나기로',1,'決定見面'],['했어요.',1,'做了'],['저는',1,'我'],['조금',1,'稍微'],['일찍',0,'早'],['가서',1,'去＋서'],['표를',0,'票'],['사고',1,'買＋고'],['기다렸어요.',1,'等了'],['친구는',1,'朋友（主題）'],['버스를',0,'公車'],['타고',0,'搭＋고'],['오다가',0,'來途中'],['늦었어요.',0,'遲到了'],['우리는',1,'我們'],['영화를',1,'電影'],['보고',1,'看＋고'],['커피숍에',1,'到咖啡廳'],['갔어요.',1,'去了'],['거기에서',1,'在那裡'],['커피를',1,'咖啡'],['마시고',1,'喝＋고'],['오래',0,'很久'],['이야기했어요.',1,'聊了天'],['그리고',1,'然後'],['저녁은',0,'晚餐（主題）'],['김밥을',1,'紫菜包飯'],['먹었어요.',1,'吃了'],['집에',1,'回家'],['돌아오니까',0,'回來後'],['아주',0,'很'],['늦었지만',0,'雖然晚了'],['기분이',0,'心情'],['좋았어요.',1,'很好']
+ ]},
+ {id:'口試段落 8',title:'⑧ 生病看醫生（병원）',meta:'主題：健康・身體不適　·　132 音節　·　約 40 秒',toks:[
+  ['어제부터',0,'從昨天'],['머리가',1,'頭'],['아프고',0,'痛＋고'],['열이',0,'發燒'],['났어요.',0,'起來了'],['그래서',1,'所以'],['오늘',1,'今天'],['병원에',1,'到醫院'],['갔어요.',1,'去了'],['의사',1,'醫生'],['선생님이',1,'老師'],['진찰하고',0,'診察＋고'],['약을',0,'藥'],['주셨어요.',1,'給了'],['약을',0,'藥'],['먹고',1,'吃＋고'],['잠깐',1,'一會兒'],['쉬었어요.',1,'休息了'],['친구가',1,'朋友'],['전화해서',1,'打電話＋서'],['걱정했어요.',0,'擔心了'],['저는',1,'我'],['괜찮다고',0,'說沒事'],['대답했어요.',0,'回答了'],['오늘은',1,'今天'],['집에서',1,'在家'],['푹',0,'好好地'],['쉬고',1,'休息＋고'],['싶어요.',1,'想要'],['따뜻한',0,'溫暖的'],['물을',1,'水'],['마시고',1,'喝＋고'],['과일을',0,'水果'],['먹었어요.',1,'吃了'],['그리고',1,'然後'],['텔레비전을',1,'電視'],['보면서',1,'一邊看'],['일찍',0,'早'],['잘',1,'睡'],['거예요.',1,'將要'],['내일은',1,'明天'],['학교에',1,'到學校'],['갈',1,'去'],['수',1,'能'],['있을',1,'有'],['거예요.',1,'將要']
+ ]},
+];
+const box=document.getElementById('oralCards');
+let showGloss=false, plain=false;
+function render(){
+ box.innerHTML='';
+ P.forEach(function(p){
+  const c=document.createElement('div');c.className='oral-card';
+  const h=document.createElement('div');h.className='oral-h';h.textContent=p.title;c.appendChild(h);
+  const m=document.createElement('div');m.className='oral-meta';m.textContent=p.meta;c.appendChild(m);
+  const t=document.createElement('div');t.className='oral-text';
+  p.toks.forEach(function(k){
+   const s=document.createElement('span');
+   s.className=plain?'oral-k oral-plain':'oral-k '+(k[1]?'oral-known':'oral-new');
+   s.textContent=k[0];
+   if(!plain) s.title=(k[1]?'已學：':'新詞：')+k[2];
+   t.appendChild(s);t.appendChild(document.createTextNode(' '));
+  });
+  c.appendChild(t);
+  if(showGloss){
+   const g=document.createElement('div');g.className='oral-gloss';
+   g.innerHTML='<b>逐詞：</b>'+p.toks.map(function(k){return k[0]+'＝'+k[2];}).join('　·　');
+   c.appendChild(g);
+  }
+  box.appendChild(c);
+ });
+}
+const tools=document.createElement('div');tools.className='oral-tools';
+const btn=document.createElement('button');btn.className='btn-nav';btn.id='oralGlossBtn';
+btn.textContent='逐詞解釋：關';
+btn.onclick=function(){showGloss=!showGloss;btn.textContent='逐詞解釋：'+(showGloss?'開':'關');render();};
+const pbtn=document.createElement('button');pbtn.className='btn-nav';pbtn.id='oralPlainBtn';
+pbtn.textContent='色塊標記：開';
+pbtn.onclick=function(){plain=!plain;pbtn.textContent=plain?'純文字模式：開（無色塊）':'色塊標記：開';render();};
+tools.appendChild(btn);tools.appendChild(pbtn);
+box.parentNode.insertBefore(tools,box);
+// full text + translation (hidden in details)
+const full=document.getElementById('oralFull');
+full.innerHTML=P.map(function(p){
+ return '<div class="oral-card" style="margin:8px 0;box-shadow:none;"><b>'+p.title+'</b><br>'
+ +'<span style="font-size:15px;">'+p.toks.map(function(k){return k[0];}).join(' ')+'</span>'
+ +'<br><span style="color:var(--muted);">中譯：'+p.toks.map(function(k){return k[2].replace(/（[^）]*）/g,'');}).join('')+'</span></div>';
+}).join('');
+render();
+})();
+</script>
+
+<!-- ================= 拼字練習 ================= -->
+<section class="unit" id="practice">
+  <span class="unit-tag" data-en="Spelling">拼字練習</span>
+  <h2 data-en="✍️ Spelling Practice">✍️ 拼字練習（Spelling Practice）</h2>
+  <p class="pages" data-en="See the Chinese meaning → type the Korean → press Enter. Requires a Korean IME (Windows: Win + Space).">看中文 → 打出對應的韓語 → 按 Enter 送出。需切換到韓文輸入法（Windows：Win + 空白鍵）。</p>
+
+  <div class="p-setup" id="pSetup">
+    <span data-en="Scope:">練習範圍：</span>
+    <label><input type="checkbox" class="p-unit" value="u1" checked><span data-en="Unit 1">第1課</span></label>
+    <label><input type="checkbox" class="p-unit" value="u2" checked><span data-en="Unit 2">第2課</span></label>
+    <label><input type="checkbox" class="p-unit" value="u3" checked><span data-en="Unit 3">第3課</span></label>
+    <label><input type="checkbox" class="p-unit" value="u4" checked><span data-en="Unit 4">第4課</span></label>
+    <label><input type="checkbox" class="p-unit" value="u5" checked><span data-en="Unit 5">第5課</span></label>
+    <label><input type="checkbox" class="p-unit" value="u6" checked><span data-en="Unit 6">第6課</span></label>
+    <div class="sep"></div>
+    <label><input type="checkbox" id="pWithSent"><span data-en="Include sentences (classroom phrases and greetings)">包含句子（教室用語・問候語）</span></label>
+    <label><input type="checkbox" id="pOnlyStar"><span data-en="Only starred ★ words">只練已標記（★）</span></label>
+    <button class="btn-next" onclick="startPractice()" data-en="Start">開始練習</button>
+    <span class="p-starinfo" id="pStarCount"></span>
+    <button class="btn-skip" onclick="clearStars()" data-en="Clear all stars">清除標記</button>
+  </div>
+
+  <div class="p-resume" id="pResume" hidden>
+    <span id="pResumeTxt"></span>
+    <button class="btn-next" onclick="resumePractice()" data-en="▶ Resume">▶ 繼續練習</button>
+    <button class="btn-skip" onclick="discardProgress()" data-en="Discard">放棄</button>
+  </div>
+
+  <div id="pPlay" hidden>
+    <div class="p-score" id="pScore"></div>
+    <div class="p-q">
+      <span class="badge" id="pUnit"></span>
+      <span class="zh-big" id="pZh"></span>
+      <span class="star" id="pStar" data-kr="" onclick="toggleStar(this)" title="標記／取消標記">☆</span>
+    </div>
+    <input id="pInput" placeholder="在這裡輸入韓語…" autocomplete="off" spellcheck="false"
+           data-enph="Type Korean here…">
+    <div class="p-hintline" id="pHint"></div>
+    <div class="p-btns">
+      <button class="btn-check" id="pCheckBtn" onclick="checkAnswer()" data-en="Submit (Enter)">送出（Enter）</button>
+      <button class="btn-hint" onclick="showHint()" data-en="💡 Hint (first letter)">💡 提示（首字）</button>
+      <button class="btn-skip" onclick="skipQuestion()" data-en="Skip">跳過</button>
+      <button class="btn-next" id="pNextBtn" hidden onclick="nextQuestion()" data-en="Next →">下一題 →</button>
+      <button class="btn-pause" onclick="pausePractice()" data-en="💾 Save &amp; exit">💾 儲存並離開</button>
+    </div>
+    <div class="p-fb" id="pFb"></div>
+    <div class="p-summary" id="pSummary" hidden>
+      <div class="big">🎉</div>
+      <div class="rate" id="pRate"></div>
+      <div class="sub" id="pRateSub"></div>
+      <button class="btn-restart" onclick="startPractice()" data-en="Play again">再來一輪</button>
+      <button class="btn-skip" onclick="backToSetup()" data-en="Change settings">更改設定</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ★ 已標記清單 / 匯出（彈窗） ================= -->
+<div class="modal" id="starModal" hidden>
+  <div class="modal-card">
+    <div class="modal-head">
+      <h2 data-en="★ My Review List">★ 我的複習清單</h2>
+      <button class="x" onclick="closeStarList()" title="關閉">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab on" id="tabStar" onclick="setStarTab('star')">★ 已標記 (0)</button>
+      <button class="tab" id="tabAll" onclick="setStarTab('all')">全部詞彙 (0)</button>
+    </div>
+    <div class="modal-body" id="starListBody"></div>
+    <div class="manual" id="manualBox" hidden>
+      <div class="manual-head">
+        <span id="manualTitle" class="manual-title"></span>
+        <button class="btn-hint" onclick="copyManual()" data-en="📋 Copy all">📋 全選複製</button>
+        <button class="btn-skip" onclick="closeManual()" data-en="Fold">收起</button>
+      </div>
+      <textarea id="manualText" readonly spellcheck="false"></textarea>
+      <div class="manual-tip" id="manualTip"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn-next" id="expTxt" onclick="exportTXT()" data-en="⬇ Export TXT">⬇ 匯出 TXT</button>
+      <button class="btn-next" id="expCsv" onclick="exportCSV()" data-en="⬇ Export CSV">⬇ 匯出 CSV</button>
+      <button class="btn-hint" id="manualBtn" onclick="showManual('txt')" data-en="📄 Manual save">📄 手動保存</button>
+      <span class="spacer"></span>
+      <button class="btn-skip" onclick="clearStars()" data-en="Clear stars">清除標記</button>
+      <button class="btn-check" onclick="closeStarList()" data-en="Close">關閉</button>
+    </div>
+  </div>
+</div>
+<div id="toast"></div>
+
+<footer>資料來源：I Love Korean 1 Student's Book p.20–93（第6課依完整版課本 PDF p.80–93 視讀整理）。</footer>
+</div>
+
+<script>
+/* ===== 中英界面 ===== */
+const T={
+ zh:{quizHide:'測驗模式：隱藏中文',quizShow:'顯示中文答案',
+     score:(p,t,c,s,b)=>`進度 <b>${p}</b>/${t}　答對 <b>${c}</b>/${t}　🔥 連對 <b>${s}</b>　最佳連對 ${b}`,
+     ok:'정답! ✅ 答對了',okHint:'（用了提示）',
+     wrong:'아쉬워요! ❌ 正確答案是：',skip:'跳過了 ⏭️　正確答案是：',
+     hintAll:'　（就是整個字喔！）',
+     alertScope:'請至少勾選一個單元',alertEmpty:'此範圍沒有可練習的詞彙',
+     alertStar:'所選單元沒有已標記（★）的單詞，先到上面的詞彙表點星星吧',
+     clearConfirm:'確定要清除所有標記嗎？',
+     rate:(r,c,t)=>`答對率 ${r}%（${c}/${t}）`,best:b=>`　最佳連對 ${b}`,
+     m1:'완벽해요! 太完美了，這個單元已經掌握得很紮實！',
+     m2:'잘했어요! 做得不錯，再練一輪鞏固一下！',
+     m3:'괜찮아요! 沒關係，翻回上面的詞彙表複習後再挑戰一次！'},
+ en:{quizHide:'Quiz mode: hide meanings',quizShow:'Show meanings',
+     score:(p,t,c,s,b)=>`Progress <b>${p}</b>/${t}　Correct <b>${c}</b>/${t}　🔥 Streak <b>${s}</b>　Best streak ${b}`,
+     ok:'정답! ✅ Correct!',okHint:' (used a hint)',
+     wrong:'Not quite! ❌ Correct answer: ',skip:'Skipped ⏭️ Correct answer: ',
+     hintAll:' (that is the whole word!)',
+     alertScope:'Please select at least one unit',alertEmpty:'No vocabulary items in this range',
+     alertStar:'No starred ★ words in the selected units. Tap a star in the vocabulary tables first.',
+     clearConfirm:'Clear all starred words?',
+     rate:(r,c,t)=>`Accuracy ${r}% (${c}/${t})`,best:b=>` · Best streak ${b}`,
+     m1:'완벽해요! Perfect — you have really mastered this!',
+     m2:'잘했어요! Well done — one more round to consolidate!',
+     m3:'괜찮아요! No worries — review the tables above and try again!'}
+};
+let LANG='zh';
+
+/* ===== ★ 標記單詞（localStorage 持久化） ===== */
+const STAR_KEY='ilk1-stars';
+let stars=new Set();
+try{stars=new Set(JSON.parse(localStorage.getItem(STAR_KEY)||'[]'));}catch(e){stars=new Set();}
+
+function saveStars(){try{localStorage.setItem(STAR_KEY, JSON.stringify([...stars]));}catch(e){}}
+
+function renderStars(){
+  document.querySelectorAll('.star').forEach(s=>{
+    const k=s.dataset.kr;
+    if(!k) return;
+    const on=stars.has(k);
+    s.classList.toggle('on',on);
+    s.textContent=on?'★':'☆';
+    const tr=s.closest('tr');
+    if(tr) tr.classList.toggle('starred',on);
+  });
+  const c=document.getElementById('pStarCount');
+  if(c) c.innerHTML = LANG==='en' ? `<b>${stars.size}</b> starred` : `已標記 <b>${stars.size}</b> 個`;
+  const nb=document.getElementById('starListBtn');
+  if(nb) nb.innerHTML=(LANG==='en'?'★ Starred ':'★ 已標記 ')+`<span class="navcount">${stars.size}</span>`;
+}
+
+function toggleStar(el){
+  const k=el.dataset.kr;
+  if(!k) return;
+  if(stars.has(k)) stars.delete(k); else stars.add(k);
+  saveStars(); renderStars();
+  const modal=document.getElementById('starModal');
+  if(modal && !modal.hidden) renderStarList();
+}
+
+function clearStars(){
+  if(!stars.size) return;
+  if(!confirm(T[LANG].clearConfirm)) return;
+  stars.clear(); saveStars(); renderStars();
+  const modal=document.getElementById('starModal');
+  if(modal && !modal.hidden) renderStarList();
+}
+
+function initI18n(){
+  document.querySelectorAll('[data-en]').forEach(el=>el.dataset.zh=el.innerHTML);
+  const ph=document.getElementById('pInput');
+  ph.dataset.zhph=ph.placeholder;
+}
+
+function toggleLang(){
+  LANG = LANG==='zh' ? 'en' : 'zh';
+  document.getElementById('langBtn').textContent = LANG==='zh' ? '🌐 EN' : '🌐 中文';
+  document.querySelectorAll('[data-en]').forEach(el=>{
+    el.innerHTML = LANG==='en' ? el.dataset.en : el.dataset.zh;
+  });
+  const ph=document.getElementById('pInput');
+  ph.placeholder = LANG==='en' ? ph.dataset.enph : ph.dataset.zhph;
+  document.getElementById('quizBtn').textContent =
+    document.body.classList.contains('quiz') ? T[LANG].quizShow : T[LANG].quizHide;
+  if(!document.getElementById('pPlay').hidden) updateScore();
+  // 答題中的題目提示、單元徽標也要跟著換語言
+  const summary=document.getElementById('pSummary');
+  if(pCur && !document.getElementById('pPlay').hidden && summary && summary.hidden){
+    document.getElementById('pZh').textContent=curMeaning(pCur);
+    document.getElementById('pUnit').textContent=curUnitLabel(pCur);
+  }
+  document.documentElement.lang = LANG==='en' ? 'en' : 'zh-Hant';
+  renderStars();
+  showResumeBanner();
+  const modal=document.getElementById('starModal');
+  if(modal && !modal.hidden){
+    renderStarList();
+    const mb=document.getElementById('manualBox');
+    if(mb && !mb.hidden) showManual(manualKind);
+  }
+}
+
+function toggleQuiz(){
+  document.body.classList.toggle('quiz');
+  const b = document.getElementById('quizBtn');
+  const on = document.body.classList.contains('quiz');
+  b.classList.toggle('on', on);
+  b.textContent = on ? T[LANG].quizShow : T[LANG].quizHide;
+}
+
+/* ===== 拼字練習 ===== */
+let pPool=[], pQueue=[], pIdx=0, pCorrect=0, pTotal=0, pStreak=0, pBestStreak=0,
+    pAnswered=false, pCur=null, pHintsShown=0;
+
+function shuffle(a){
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+function collectVocab(){
+  const items=[];
+  const plain=s=>String(s||'').replace(/<[^>]*>/g,'').trim();
+  document.querySelectorAll('section.unit').forEach(sec=>{
+    if(sec.id==='practice') return;
+    const tagEl=sec.querySelector('.unit-tag');
+    const unitZh=tagEl? plain(tagEl.dataset.zh||tagEl.textContent) : sec.id;
+    const unitEn=tagEl? plain(tagEl.dataset.en||tagEl.textContent) : sec.id;
+    sec.querySelectorAll('table').forEach(tb=>{
+      tb.querySelectorAll('tr').forEach(tr=>{
+        const krTd=tr.querySelector('td.kr'), zh=tr.querySelector('td.zh');
+        if(!krTd||!zh) return;
+        const clone=krTd.cloneNode(true);
+        const st=clone.querySelector('.star');
+        if(st) st.remove();
+        const kr=clone.textContent.trim();
+        // 中文／英文一律取原始存檔，避免切換語言後 textContent 已被替換
+        const zhText=plain(zh.dataset.zh||zh.textContent);
+        const enText=plain(zh.dataset.en||'');
+        if(kr) items.push({kr:kr, zh:zhText, en:enText, unit:sec.id,
+                           unitName:LANG==='en'?unitEn:unitZh, unitZh:unitZh, unitEn:unitEn});
+      });
+    });
+  });
+  return items;
+}
+
+function norm(s){return s.replace(/[\s.。?？!！、]/g,'');}
+
+function startPractice(){
+  const scope=[...document.querySelectorAll('.p-unit:checked')].map(c=>c.value);
+  if(!scope.length){alert(T[LANG].alertScope);return;}
+  const withSent=document.getElementById('pWithSent').checked;
+  const onlyStar=document.getElementById('pOnlyStar').checked;
+  pPool=collectVocab().filter(it=>{
+    if(!scope.includes(it.unit)) return false;
+    if(onlyStar && !stars.has(it.kr)) return false;
+    const isSentence=/[.。?？]$/.test(it.kr);
+    return withSent || !isSentence;
+  });
+  // 去除重複（同詞同義只出一題；同形不同意如 차（車／茶）分別出題）
+  const seen=new Set();
+  pPool=pPool.filter(it=>{const k=norm(it.kr)+'|'+(it.en||''); if(seen.has(k))return false; seen.add(k); return true;});
+  if(!pPool.length){alert(onlyStar?T[LANG].alertStar:T[LANG].alertEmpty);return;}
+  pQueue=shuffle([...pPool]); pIdx=0; pCorrect=0; pTotal=0; pStreak=0; pBestStreak=0;
+  document.getElementById('pSetup').hidden=true;
+  document.getElementById('pPlay').hidden=false;
+  document.getElementById('pSummary').hidden=true;
+  document.getElementById('pResume').hidden=true;
+  clearProgress();     // 新一輪開始，清掉舊存檔
+  nextQuestion();
+}
+
+function updateScore(){
+  document.getElementById('pScore').innerHTML=
+    T[LANG].score(Math.min(pIdx, pQueue.length), pQueue.length, pCorrect, pStreak, pBestStreak);
+}
+
+// 題目提示依當前界面語言取義（EN → 英文釋義，無英文則退回中文）
+function curMeaning(item){
+  if(!item) return '';
+  return LANG==='en' ? (item.en||item.zh) : item.zh;
+}
+
+// 單元徽標同樣跟著語言（Unit 5 ↔ 第 5 課）
+function curUnitLabel(item){
+  if(!item) return '';
+  const zh=item.unitZh, en=item.unitEn;
+  if(LANG==='en') return en||zh||'';
+  return zh||en||'';
+}
+
+function nextQuestion(){
+  if(pIdx>=pQueue.length){finishPractice();return;}
+  pCur=pQueue[pIdx]; pAnswered=false; pHintsShown=0;
+  const inp=document.getElementById('pInput');
+  inp.hidden=false; inp.value=''; inp.className=''; inp.disabled=false; inp.focus();
+  document.querySelector('.p-btns').hidden=false;
+  document.getElementById('pZh').textContent=curMeaning(pCur);
+  document.getElementById('pStar').dataset.kr=pCur.kr;
+  renderStars();
+  document.getElementById('pUnit').textContent=curUnitLabel(pCur);
+  document.getElementById('pHint').textContent='';
+  const fb=document.getElementById('pFb'); fb.textContent=''; fb.className='p-fb';
+  document.getElementById('pNextBtn').hidden=true;
+  document.getElementById('pCheckBtn').hidden=false;
+  updateScore();
+}
+
+function showResult(ok, skipped=false){
+  pAnswered=true;
+  const inp=document.getElementById('pInput');
+  inp.disabled=true;
+  pTotal++;
+  pIdx++;   // 已作答題數推進，nextQuestion 才會取下一題
+  if(ok){pCorrect++; pStreak++; pBestStreak=Math.max(pBestStreak,pStreak);}
+  else{pStreak=0;}
+  const t=T[LANG], fb=document.getElementById('pFb');
+  if(ok){
+    inp.className='ok';
+    fb.className='p-fb ok';
+    fb.textContent=t.ok+(pHintsShown? t.okHint:'');
+  }else{
+    inp.className='bad';
+    fb.className='p-fb bad';
+    fb.innerHTML=(skipped?t.skip:t.wrong)+`<span class="ans">${pCur.kr}</span><span class="star" data-kr="${pCur.kr}" onclick="toggleStar(this)" title="標記／取消標記">☆</span>`;
+    inp.value=pCur.kr;
+  }
+  document.getElementById('pCheckBtn').hidden=true;
+  document.getElementById('pNextBtn').hidden=false;
+  updateScore();
+  saveProgress();   // 每答完一題自動存檔（idx 已指向下一題）
+  renderStars();
+  document.getElementById('pNextBtn').focus();
+}
+
+function checkAnswer(){
+  if(pAnswered||!pCur) return;
+  const inp=document.getElementById('pInput');
+  if(!inp.value.trim()) return;
+  if(norm(inp.value)===norm(pCur.kr)) showResult(true);
+  else showResult(false);
+}
+
+function skipQuestion(){
+  if(pAnswered||!pCur) return;
+  showResult(false, true);
+}
+
+function showHint(){
+  if(pAnswered||!pCur) return;
+  pHintsShown++;
+  const chars=[...pCur.kr.replace(/\s/g,'')];
+  const reveal=chars.map((c,i)=> i<pHintsShown? c : (i===pHintsShown? '＊':'＿')).join(' ');
+  document.getElementById('pHint').textContent=reveal+(pHintsShown>=chars.length? T[LANG].hintAll:'');
+  document.getElementById('pInput').focus();
+}
+
+function finishPractice(){
+  const t=T[LANG];
+  clearProgress();   // 練完即清除存檔
+  const rate=pTotal? Math.round(pCorrect/pTotal*100):0;
+  document.getElementById('pRate').textContent=t.rate(rate,pCorrect,pTotal);
+  let msg;
+  if(rate>=90) msg=t.m1;
+  else if(rate>=70) msg=t.m2;
+  else msg=t.m3;
+  document.getElementById('pRateSub').textContent=msg+t.best(pBestStreak);
+  document.getElementById('pSummary').hidden=false;
+  document.getElementById('pZh').textContent='';
+  document.getElementById('pUnit').textContent='';
+  const ps=document.getElementById('pStar');
+  ps.dataset.kr=''; ps.textContent='☆'; ps.classList.remove('on');
+  document.getElementById('pInput').hidden=true;
+  document.querySelector('.p-btns').hidden=true;
+  document.getElementById('pHint').textContent='';
+  const fb=document.getElementById('pFb'); fb.textContent=''; fb.className='p-fb';
+}
+
+function backToSetup(){
+  document.getElementById('pPlay').hidden=true;
+  document.getElementById('pSetup').hidden=false;
+}
+
+// Enter 鍵：未作答→送出；已作答→下一題
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Enter') return;
+  const sec=document.getElementById('practice');
+  if(!sec.offsetParent) return; // 區塊不可見時不處理
+  if(document.activeElement && ['INPUT','TEXTAREA'].includes(document.activeElement.tagName)===false
+     && document.activeElement.tagName!=='BUTTON') return;
+  if(document.activeElement && document.activeElement.tagName==='BUTTON') return;
+  if(!pAnswered) checkAnswer(); else nextQuestion();
+});
+
+/* ===== ★ 已標記清單 + 匯出 ===== */
+let starTab='star';
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+
+// 全部詞條（同詞同義只留第一筆；同形不同意如 차（車／茶）分別保留）
+function vocabRows(){
+  const seen=new Set();
+  return collectVocab().filter(r=>{
+    const k=norm(r.kr)+'|'+(r.en||'');
+    if(seen.has(k)) return false;
+    seen.add(k); return true;
+  });
+}
+
+function currentRows(){
+  const all=vocabRows();
+  return starTab==='star' ? all.filter(r=>stars.has(r.kr)) : all;
+}
+
+function openStarList(){
+  document.getElementById('starModal').hidden=false;
+  document.body.style.overflow='hidden';
+  closeManual();
+  renderStarList();
+}
+
+function closeStarList(){
+  document.getElementById('starModal').hidden=true;
+  document.body.style.overflow='';
+  closeManual();
+}
+
+function setStarTab(tab){
+  starTab=tab;
+  closeManual();
+  renderStarList();
+  const b=document.getElementById('starListBody');
+  if(b) b.scrollTop=0;
+}
+
+function renderStarList(){
+  const all=vocabRows();
+  const starred=all.filter(r=>stars.has(r.kr));
+  const show=starTab==='star'? starred : all;
+  const en=LANG==='en';
+
+  const tStar=document.getElementById('tabStar'), tAll=document.getElementById('tabAll');
+  tStar.textContent=(en?'★ Starred':'★ 已標記')+` (${starred.length})`;
+  tAll.textContent=(en?'All words':'全部詞彙')+` (${all.length})`;
+  tStar.classList.toggle('on', starTab==='star');
+  tAll.classList.toggle('on', starTab==='all');
+
+  const body=document.getElementById('starListBody');
+  if(!show.length){
+    body.innerHTML=`<div class="sempty">${en
+      ? 'No starred words yet.<br>Tap the ☆ next to any Korean word above to add it here.'
+      : '還沒有標記任何單詞。<br>在上方詞彙表點一下單詞旁的 ☆，就會收集到這裡。'}</div>`;
+  }else{
+    const groups=new Map();
+    show.forEach(r=>{
+      if(!groups.has(r.unit)) groups.set(r.unit, []);
+      groups.get(r.unit).push(r);
+    });
+    let html='';
+    groups.forEach(rows=>{
+      html+=`<div class="sgroup"><h4>${esc(rows[0].unitName)}</h4>`;
+      rows.forEach(r=>{
+        const on=stars.has(r.kr);
+        html+=`<div class="srow">`+
+          `<span class="star${on?' on':''}" data-kr="${esc(r.kr)}" onclick="toggleStar(this)" title="${en?'Mark / unmark':'標記／取消標記'}">${on?'★':'☆'}</span>`+
+          `<span class="skr">${esc(r.kr)}</span>`+
+          `<span class="szh">${esc(en? (r.en||r.zh) : r.zh)}</span></div>`;
+      });
+      html+='</div>';
+    });
+    body.innerHTML=html;
+  }
+  const empty=!show.length;
+  ['expTxt','expCsv','manualBtn'].forEach(id=>{document.getElementById(id).disabled=empty;});
+}
+
+/* ---- 匯出文字 / CSV ---- */
+function today(){
+  const d=new Date();
+  const p=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+}
+
+function buildText(){
+  const rows=currentRows(), en=LANG==='en';
+  const head = starTab==='star'
+    ? (en?'I Love Korean 1 · Units 1–6 — Starred Vocabulary':'I Love Korean 1 · 第1–6課 — 已標記單詞')
+    : (en?'I Love Korean 1 · Units 1–6 — Full Vocabulary':'I Love Korean 1 · 第1–6課 — 全部詞彙');
+  const out=[head, (en?`Exported ${today()} · ${rows.length} words`:`匯出日期 ${today()} · 共 ${rows.length} 個詞`), ''];
+  const groups=new Map();
+  rows.forEach(r=>{ if(!groups.has(r.unit)) groups.set(r.unit,[]); groups.get(r.unit).push(r); });
+  let n=0;
+  groups.forEach(rs=>{
+    out.push(`[${rs[0].unitName}]`);
+    rs.forEach(r=>{
+      n++;
+      out.push(`${n}. ${r.kr}  —  ${r.zh}${r.en? '  /  '+r.en : ''}`);
+    });
+    out.push('');
+  });
+  return out.join('\n');
+}
+
+function csvCell(v){return '"'+String(v==null?'':v).replace(/"/g,'""')+'"';}
+
+function buildCSV(){
+  const rows=currentRows(), en=LANG==='en';
+  const head = en? ['Korean','Chinese','English','Unit'] : ['韓語','中文','English','單元'];
+  const lines=[head.map(csvCell).join(',')];
+  rows.forEach(r=>lines.push([r.kr, r.zh, r.en||'', r.unitName].map(csvCell).join(',')));
+  return '\ufeff'+lines.join('\r\n');
+}
+
+function fileName(ext){
+  const tag = starTab==='star' ? (LANG==='en'?'starred':'已標記單詞') : (LANG==='en'?'all-words':'全部詞彙');
+  return `I-Love-Korean-1_${tag}_${today()}.${ext}`;
+}
+
+/* ---- 存檔：三段式保險（另存對話框 → 傳統下載 → 手動複製面板） ---- */
+async function saveText(text, name, mime){
+  // 1) File System Access API：可直接選資料夾存檔（Chrome/Edge，localhost 或 file:// 可用）
+  if(typeof window.showSaveFilePicker==='function'){
+    try{
+      const ext='.'+name.split('.').pop();
+      const handle=await window.showSaveFilePicker({
+        suggestedName:name,
+        types:[{description:ext.toUpperCase().slice(1)+' file', accept:{[mime.split(';')[0]]:[ext]}}]
+      });
+      const w=await handle.createWritable();
+      await w.write(new Blob([text],{type:mime}));
+      await w.close();
+      return 'picker';
+    }catch(e){
+      if(e && e.name==='AbortError') return 'cancel';   // 使用者自己取消
+      // 其他錯誤（不支援、被 iframe 限制）→ 往下走
+    }
+  }
+  // 2) 傳統 a[download] 下載
+  try{
+    const blob=new Blob([text],{type:mime});
+    const url=URL.createObjectURL(blob);
+    const a=document.createElement('a');
+    a.href=url; a.download=name; a.rel='noopener';
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(()=>{URL.revokeObjectURL(url); a.remove();},1500);
+    return 'download';
+  }catch(e){ return 'failed'; }
+}
+
+async function exportTXT(){
+  if(!currentRows().length) return;
+  const text=buildText(), name=fileName('txt');
+  const r=await saveText(text, name, 'text/plain;charset=utf-8');
+  if(r==='cancel') return;
+  if(r==='failed'){
+    showManual('txt');
+    toast(LANG==='en'?'Download blocked — copy the text below':'瀏覽器攔截了下載，已顯示文字，請手動複製保存');
+    return;
+  }
+  toast(LANG==='en'?`Saved ${name} — check your Downloads folder`
+                   :`已存檔：${name}（在「下載」資料夾，若沒看到請點「📄 手動保存」）`);
+}
+
+async function exportCSV(){
+  if(!currentRows().length) return;
+  const text=buildCSV(), name=fileName('csv');
+  const r=await saveText(text, name, 'text/csv;charset=utf-8');
+  if(r==='cancel') return;
+  if(r==='failed'){
+    showManual('csv');
+    toast(LANG==='en'?'Download blocked — copy the text below':'瀏覽器攔截了下載，已顯示文字，請手動複製保存');
+    return;
+  }
+  toast(LANG==='en'?`Saved ${name} — opens in Excel`
+                   :`已存檔：${name}（可用 Excel 開啟；若沒看到請點「📄 手動保存」）`);
+}
+
+/* ---- 手動保存面板（下載被攔截時的保底方案） ---- */
+let manualKind='txt';
+
+function showManual(kind){
+  if(!currentRows().length) return;
+  manualKind=kind||'txt';
+  const en=LANG==='en';
+  const isCsv = manualKind==='csv';
+  const text = isCsv ? buildCSV().replace(/^\ufeff/,'') : buildText();
+  document.getElementById('manualTitle').textContent = isCsv
+    ? (en?'CSV content (paste into Excel, save as UTF-8 CSV)':'CSV 內容（貼到 Excel／記事本，存成 UTF-8 CSV）')
+    : (en?'TXT content (copy & save as .txt)':'TXT 內容（複製後存成 .txt 檔）');
+  const ta=document.getElementById('manualText');
+  ta.value=text;
+  document.getElementById('manualTip').innerHTML = en
+    ? '1) Click “Copy all” (or press Ctrl+C) 2) Paste into Notepad / Excel 3) Save as <b>'+fileName(isCsv?'csv':'txt')+'</b>'
+    : '① 點「📋 全選複製」（或按 Ctrl+C）② 貼到記事本／Excel ③ 另存為 <b>'+fileName(isCsv?'csv':'txt')+'</b>（CSV 請選 UTF-8 編碼）';
+  document.getElementById('manualBox').hidden=false;
+  ta.focus(); ta.select();
+}
+
+function closeManual(){
+  document.getElementById('manualBox').hidden=true;
+}
+
+function copyManual(){
+  const ta=document.getElementById('manualText');
+  if(!ta.value) return;
+  ta.focus(); ta.select();
+  let ok=false;
+  try{ ok=document.execCommand && document.execCommand('copy'); }catch(e){ ok=false; }
+  if(ok){ toast(LANG==='en'?'Copied ✅':'已複製 ✅'); return; }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value)
+      .then(()=>toast(LANG==='en'?'Copied ✅':'已複製 ✅'))
+      .catch(()=>toast(LANG==='en'?'Text selected — press Ctrl+C':'已全選，請直接按 Ctrl+C'));
+    return;
+  }
+  toast(LANG==='en'?'Text selected — press Ctrl+C':'已全選，請直接按 Ctrl+C');
+}
+
+function copyList(){
+  if(!currentRows().length) return;
+  const txt=buildText();
+  const done=()=>toast(LANG==='en'?'Copied to clipboard ✅':'已複製到剪貼簿 ✅');
+  const fallback=()=>{
+    try{
+      const ta=document.createElement('textarea');
+      ta.value=txt;
+      ta.style.cssText='position:fixed;top:-1000px;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      const ok=document.execCommand && document.execCommand('copy');
+      ta.remove();
+      if(ok) done();
+      else toast(LANG==='en'?'Copy not supported — use Export TXT':'此瀏覽器不支援複製，請用「匯出 TXT」');
+    }catch(e){ toast(LANG==='en'?'Copy not supported — use Export TXT':'此瀏覽器不支援複製，請用「匯出 TXT」'); }
+  };
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(done).catch(fallback);
+  }else fallback();
+}
+
+let toastTimer=null;
+function toast(msg){
+  const t=document.getElementById('toast');
+  if(!t) return;
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'), 1900);
+}
+
+// 點背景 / ESC 關閉彈窗
+document.addEventListener('click', e=>{
+  const m=document.getElementById('starModal');
+  if(m && !m.hidden && e.target===m) closeStarList();
+});
+document.addEventListener('keydown', e=>{
+  if(e.key!=='Escape') return;
+  const m=document.getElementById('starModal');
+  if(m && !m.hidden){ e.preventDefault(); closeStarList(); }
+});
+
+/* ===== 💾 答題進度保存 ===== */
+const PROG_KEY='ilk1-progress';
+
+function loadProgress(){
+  try{
+    const raw=localStorage.getItem(PROG_KEY);
+    if(!raw) return null;
+    const d=JSON.parse(raw);
+    if(!d||!Array.isArray(d.q)||!d.q.length) return null;
+    if(typeof d.idx!=='number'||d.idx>=d.q.length) return null;
+    return d;
+  }catch(e){ return null; }
+}
+
+function saveProgress(){
+  // 一題都還沒答就不存檔，避免留下空進度
+  if(!pQueue.length||pIdx===0||pIdx>=pQueue.length) return;
+  const data={
+    q:pQueue.map(it=>it.kr),
+    idx:pIdx, correct:pCorrect, total:pTotal, streak:pStreak, best:pBestStreak,
+    scope:[...document.querySelectorAll('.p-unit:checked')].map(c=>c.value),
+    withSent:document.getElementById('pWithSent').checked,
+    onlyStar:document.getElementById('pOnlyStar').checked,
+    ts:Date.now()
+  };
+  try{localStorage.setItem(PROG_KEY, JSON.stringify(data));}catch(e){}
+}
+
+function clearProgress(){
+  try{localStorage.removeItem(PROG_KEY);}catch(e){}
+  const el=document.getElementById('pResume');
+  if(el) el.hidden=true;
+}
+
+function showResumeBanner(){
+  const d=loadProgress(), el=document.getElementById('pResume');
+  if(!el) return;
+  if(!d){ el.hidden=true; return; }
+  document.getElementById('pResumeTxt').innerHTML = LANG==='en'
+    ? `💾 Saved session — <b>${d.idx}</b>/${d.q.length} answered · ${d.correct} correct`
+    : `💾 上次練習進度：已完成 <b>${d.idx}</b>/${d.q.length} 題 · 答對 ${d.correct} 題`;
+  el.hidden=false;
+}
+
+function resumePractice(){
+  const d=loadProgress();
+  if(!d){ showResumeBanner(); return; }
+  document.querySelectorAll('.p-unit').forEach(c=>{ c.checked=d.scope.includes(c.value); });
+  document.getElementById('pWithSent').checked=!!d.withSent;
+  document.getElementById('pOnlyStar').checked=!!d.onlyStar;
+  const map=new Map(vocabRows().map(r=>[r.kr,r]));
+  pQueue=d.q.map(k=>map.get(k)).filter(Boolean);
+  if(!pQueue.length){ clearProgress(); alert(T[LANG].alertEmpty); return; }
+  pIdx=Math.min(d.idx, pQueue.length-1);
+  pCorrect=d.correct||0; pTotal=d.total||0; pStreak=d.streak||0; pBestStreak=d.best||0;
+  document.getElementById('pSetup').hidden=true;
+  document.getElementById('pPlay').hidden=false;
+  document.getElementById('pSummary').hidden=true;
+  document.getElementById('pResume').hidden=true;
+  nextQuestion();
+}
+
+function discardProgress(){
+  clearProgress();
+  toast(LANG==='en'?'Saved session discarded':'已清除上次進度');
+}
+
+function pausePractice(){
+  saveProgress();
+  backToSetup();
+  showResumeBanner();
+  toast(loadProgress()
+    ? (LANG==='en'?'Progress saved — you can resume anytime':'進度已儲存，隨時可以繼續')
+    : (LANG==='en'?'Nothing to save yet':'還沒有進度可儲存'));
+}
+
+initI18n();
+renderStars();
+showResumeBanner();
+</script>
+</body>
+</html>
