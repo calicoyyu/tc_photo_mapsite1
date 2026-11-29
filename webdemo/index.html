@@ -198,6 +198,63 @@
   #lightbox .lbprev { left:16px; } #lightbox .lbnext { right:16px; }
   #lightbox .lbclose:hover, #lightbox .lbnav:hover { background:rgba(255,255,255,.28); }
   #lightbox .lbcount { position:absolute; bottom:16px; left:0; right:0; text-align:center; color:#cdbfa4; font-size:13px; }
+  /* ---- 雙軌時間線（index_c）---- */
+  #timeline { max-width:1080px; margin:0 auto; padding:56px 16px 26px; }
+  .tl-wrap { padding:14px 14px 10px; }
+  .tl-scroll { overflow-x:auto; }
+  .tl-inner { min-width:1000px; padding:0 8px 6px 0; }
+  .tl-axis { position:relative; height:24px; margin-left:118px; }
+  .tl-axis span { position:absolute; transform:translateX(-50%); font-size:10.5px; color:var(--muted); top:0; }
+  .tl-row { display:flex; }
+  .tl-gutter { flex:none; width:118px; position:sticky; left:0; z-index:2; background:var(--card);
+    display:flex; align-items:center; justify-content:flex-end; gap:6px; padding-right:10px;
+    font-size:12.5px; font-weight:700; color:var(--ink); letter-spacing:.5px; }
+  .tl-gutter i { flex:none; width:9px; height:9px; border-radius:50%; }
+  .tl-chart { flex:1; position:relative;
+    background-image:repeating-linear-gradient(to right, rgba(90,81,71,.13) 0 1px, transparent 1px 10%); }
+  .tl-chart.lane { height:52px; border-bottom:1px dashed var(--line); }
+  .tl-chart.era { height:104px; }
+  .tl-era-row .tl-chart { border-bottom:1px solid var(--line); }
+  .tl-era-ev { position:absolute; top:0; bottom:0; width:0; }
+  .tl-era-ev .stem { position:absolute; left:-0.5px; width:1px; background:#8a8070; }
+  .tl-era-ev.up .stem { top:40px; height:12px; }
+  .tl-era-ev.down .stem { top:52px; height:12px; }
+  .tl-era-ev .pt { position:absolute; left:-3.5px; top:48.5px; width:7px; height:7px; border-radius:50%;
+    background:#8a5a2b; border:1px solid #fffdf8; }
+  .tl-era-ev .cap { position:absolute; transform:translateX(-50%); white-space:nowrap;
+    font-size:10.5px; line-height:1.35; color:#5a5147; background:rgba(255,253,248,.92);
+    padding:1px 7px; border-radius:6px; border:1px solid var(--line); }
+  .tl-era-ev.up .cap { top:6px; }
+  .tl-era-ev.down .cap { top:66px; }
+  .tl-era-ev .cap b { color:#8a5a2b; }
+  .tl-ev { position:absolute; top:50%; width:0; cursor:help; }
+  .tl-ev .dot { position:absolute; left:-5px; top:-5px; width:10px; height:10px; border-radius:50%;
+    border:1.5px solid #fffdf8; box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .15s; }
+  .tl-ev:hover .dot { transform:scale(1.6); }
+  .tl-range { position:absolute; top:50%; height:5px; transform:translateY(-50%);
+    border-radius:3px; opacity:.4; }
+  .tl-ev .ylab { position:absolute; transform:translateX(-50%); font-size:9.5px; color:#6b6157;
+    white-space:nowrap; }
+  .tl-ev.above .ylab { top:-21px; }
+  .tl-ev.below .ylab { top:9px; }
+  .tl-note { font-size:11.5px; color:var(--muted); line-height:1.6; margin-top:10px; }
+  #tltip { position:fixed; z-index:4000; max-width:290px; background:#2e3a34; color:#f5f1e8;
+    border-radius:8px; padding:9px 12px; font-size:11.5px; line-height:1.55; pointer-events:none;
+    display:none; box-shadow:0 4px 14px rgba(0,0,0,.3); }
+  #tltip b { color:#fff; }
+  #tltip .tb { color:#cdbfa4; margin-top:4px; }
+  #tltip .tn { color:#b8cabd; margin-top:2px; }
+  /* ---- T5 物件檔案＋娛樂場所清單 ---- */
+  .t5lead { font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.6; }
+  .objlist { display:flex; flex-direction:column; gap:10px; }
+  .obj { border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+  .obj b { display:block; font-size:13px; color:var(--ink); }
+  .obj p { margin:2px 0 0; font-size:12px; line-height:1.55; color:#5a5147; }
+  .obj .who { font-size:11px; color:var(--muted); }
+  .t5table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
+  .t5table th, .t5table td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
+  .t5table th { background:#faf6ef; font-size:11.5px; letter-spacing:.04em; }
+  .t5note { font-size:11.5px; color:var(--muted); margin-top:9px; line-height:1.6; }
   footer { border-top:1px solid var(--line); color:var(--muted); font-size:12px; text-align:center; padding:26px 16px 40px; }
   .credits { max-width:860px; margin:18px auto 0; text-align:left; background:#faf6ef; border:1px solid var(--line);
     border-radius:10px; padding:10px 16px; }
@@ -243,7 +300,7 @@
   <span class="brand">媽姐口述歷史</span>
   <a href="#heroStep">首頁</a><a href="#mapwrap">地圖</a><a href="#t1">T1 離鄉</a><a href="#t2">T2 打住家工</a>
   <a href="#t3">T3 梳起不嫁</a><a href="#t4">T4 老有所居</a><a href="#t5">T5 衫褲與大戲</a>
-  <a href="#money">暗線・錢</a><a href="#method">方法</a>
+  <a href="#money">暗線・錢</a><a href="#timeline">時間線</a><a href="#method">方法</a>
 </nav>
 
 <!-- 首頁：全螢幕 Hero（透明底簡介）＋ 階段故事地圖（scrollytelling） -->
@@ -353,13 +410,38 @@
   <h2>黑白衫褲與大戲</h2>
   <div class="thesis">白衣黑褲、長辮子是制服也是身份證；大戲是娛樂也是社交——六十位媽姐送殯「好威呀」，娛樂場所是她們的公共空間。</div>
   <div class="cols">
-    <div class="col placeholder"><b>視覺化嵌入位</b><br>實物照片集＋娛樂場所地圖（已拆戲院用 Gwulo 定位）<br>（組員產出後以 iframe／截圖嵌入）</div>
+    <div class="col card">
+      <div class="chph-title">物件檔案——以口述代實物</div>
+      <p class="t5lead">訪談沒有拍下實物；她們的「物」以原話存在。日後取得實物照（衫褲、辮子原件）可升級為圖文版。</p>
+      <div class="objlist">
+        <div class="obj"><b>黑白衫褲（制服）</b><p>「六十多人白衣黑褲送殯——一班媽姐，好威呀。」</p><span class="who">—— 張婆婆・媽姐王的葬禮</span></div>
+        <div class="obj"><b>長辮子</b><p>自出生未剪、垂到腳踝；因僱仔扯辮被少奶勸剪，剪後改梳 S 髻。</p><span class="who">—— 張婆婆・何婆婆同款</span></div>
+        <div class="obj"><b>剪下的辮子</b><p>留了十年，最後因「水坑口都沒有人整頭了」而丟掉。</p><span class="who">—— 張婆婆</span></div>
+        <div class="obj"><b>梳起的衣服</b><p>「七十歲也有了！『梳起』的衣服還在這裏。」</p><span class="who">—— 何婆婆・約七十歲拜神梳起</span></div>
+        <div class="obj"><b>越南咖啡</b><p>堤岸三十年養成的口味：「沒咖啡喝就糟了。」</p><span class="who">—— 黃婆婆</span></div>
+        <div class="obj"><b>工資的階梯</b><p>15 → 50 → 100 → 200 元：「好像別人上樓梯一樣，逐層逐層上。」</p><span class="who">—— 劉婆婆</span></div>
+      </div>
+    </div>
     <div class="col" style="display:flex;flex-direction:column;gap:12px">
       <div class="col card quote"><p>「一班媽姐，好威呀」——媽姐王葬禮，六十多人白衣黑褲掃桿埔送殯。</p><span class="who">—— 張婆婆</span></div>
       <div class="col card quote"><p>下班步行去普慶戲院看任劍輝；黃婆婆最記得越南大叻，乘車七小時也要去。</p><span class="who">—— 郭婆婆</span></div>
     </div>
   </div>
   <div class="card interp" style="margin-top:16px">對外，衣飾讓她們一眼可辨；對內，戲院、照片、旅行記錄了她們難得屬於自己的時間。T5 建議以實物照片＋引文呈現，不需 Voyant 圖表。</div>
+  <div class="card t5wrap" style="margin-top:16px">
+    <div class="chph-title">娛樂場所座標清單（已拆戲院以 Gwulo＋口述定位）</div>
+    <table class="t5table">
+      <tr><th>場所</th><th>受訪者</th><th>現況</th><th>定位</th></tr>
+      <tr><td>西環高陞戲院</td><td>張婆婆</td><td>已拆，原址皇后大道西 117 號（現僑發大廈）；散場沒車，走路回來</td><td>門牌級（Gwulo）</td></tr>
+      <tr><td>西環太平戲院</td><td>張婆婆</td><td>已拆（專做大戲；1909 年觀眾席影像存檔）</td><td>門牌級</td></tr>
+      <tr><td>普慶戲院</td><td>郭婆婆</td><td>已拆，彌敦道 380–382 號，現存舊址紀念牌</td><td>門牌級（Gwulo）</td></tr>
+      <tr><td>利舞臺</td><td>何婆婆</td><td>已拆（老爺買票帶看）</td><td>地標級</td></tr>
+      <tr><td>九龍城戲院一帶</td><td>何婆婆</td><td>現況待查</td><td>地區級</td></tr>
+      <tr><td>容龍別墅</td><td>黃婆婆</td><td>青山公路 19 咪半（僱主帶小孩度假）</td><td>門牌級</td></tr>
+      <tr><td>美孚小茶樓</td><td>桃姐（李先生憶述）</td><td>已消失</td><td>模糊級</td></tr>
+    </table>
+    <div class="t5note">互動版＝本站故事地圖（T5 階段／單人模式可看這些點與彈窗照片）；影像版＝下方「本章實景」縮圖牆（太平戲院 1909、利舞臺 1930s 舊照、普慶紀念牌等）。組員的 QGIS 出版級靜態圖到位後，可替換本卡。</div>
+  </div>
   <div class="card chphotos-wrap" style="margin-top:16px"><div class="chph-title">本章實景（6）</div><div class="chphotos"><figure class="chph"><a class="chph-link" href="photos/IMG036.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="0"><img src="photos/IMG036.jpg" alt="西環太平戲院觀眾席（1909 年）" loading="lazy"></a><figcaption><b>IMG036</b> 西環太平戲院觀眾席（1909 年）<span class="chloc">西環太平戲院觀眾席（1909 年）・張婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG038.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="1"><img src="photos/IMG038.jpg" alt="高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈" loading="lazy"></a><figcaption><b>IMG038</b> 高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈<span class="chloc">高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈・張婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG039.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="2"><img src="photos/IMG039.jpg" alt="利舞臺（利舞台戲院）1930 年代舊照" loading="lazy"></a><figcaption><b>IMG039</b> 利舞臺（利舞台戲院）1930 年代舊照<span class="chloc">利舞臺（利舞台戲院）1930 年代舊照・何婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG040.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="3"><img src="photos/IMG040.jpg" alt="利舞臺圓頂：1926 年《香港工程建設有限公司》廣告" loading="lazy"></a><figcaption><b>IMG040</b> 利舞臺圓頂：1926 年《香港工程建設有限公司》廣告<span class="chloc">利舞臺圓頂：1926 年《香港工程建設有限公司》廣告・何婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG037.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="4"><img src="photos/IMG037.jpg" alt="普慶戲院舊址紀念牌（油麻地彌敦道 382 號）" loading="lazy"></a><figcaption><b>IMG037</b> 普慶戲院舊址紀念牌（油麻地彌敦道 382 號）<span class="chloc">普慶戲院舊址紀念牌・郭婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG026.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="5"><img src="photos/IMG026.jpg" alt="大叻春香湖" loading="lazy"></a><figcaption><b>IMG026</b> 大叻春香湖<span class="chloc">大叻（Da Lat）・黃婆婆</span></figcaption></figure></div></div>
 </section>
 
@@ -377,6 +459,40 @@
   <div class="card interp" style="margin-top:16px">T0 子語料（67 片段）已就緒：金錢詞在 VOSviewer 網絡橫跨四群（寄錢→C1、工資→C2、做會→C3、買樓→C4），正是「暗線串起全站」的網絡證據。</div>
 </section>
 
+
+<!-- 雙軌時間線：年份推算表（以 2018–19 訪問年反推）→ 泳道圖。上＝香港時代軌，下＝八位婆婆生命軌 -->
+<section id="timeline">
+  <div class="kicker">時間・雙軌</div>
+  <h2>雙軌時間線：她們的一生，撞上香港的年代</h2>
+  <div class="thesis">口述裡沒有年份——只有「日本人來時」「我十五歲」。以訪問年份 2018–19 反推後，八位婆婆的人生放上同一條時間軸：上面是香港的大年代，下面是她們各自的腳步。年份皆為推算區間，非精確史實。</div>
+  <div class="card tl-wrap">
+    <div class="tl-scroll"><div class="tl-inner">
+      <div class="tl-axis"><span style="left:0.00%">1920</span><span style="left:10.00%">1930</span><span style="left:20.00%">1940</span><span style="left:30.00%">1950</span><span style="left:40.00%">1960</span><span style="left:50.00%">1970</span><span style="left:60.00%">1980</span><span style="left:70.00%">1990</span><span style="left:80.00%">2000</span><span style="left:90.00%">2010</span><span style="left:100.00%">2020</span></div>
+      <div class="tl-row tl-era-row"><div class="tl-gutter">香港時代</div><div class="tl-chart era"><div class="tl-era-ev up" style="left:5.50%"><span class="cap"><b>1925–1926</b> 省港大罷工</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev down" style="left:19.00%"><span class="cap"><b>1937–1941</b> 抗戰爆發・難民南來</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev up" style="left:23.00%"><span class="cap"><b>1941–1945</b> 日軍佔領香港</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev down" style="left:26.50%"><span class="cap"><b>1945–1948</b> 香港重光・復甦</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev up" style="left:30.00%"><span class="cap"><b>1949–1951</b> 新中國成立・移民潮</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev down" style="left:31.50%"><span class="cap"><b>1950–1953</b> 韓戰禁運・轉口轉工業</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev up" style="left:33.50%"><span class="cap"><b>1953–1954</b> 石硤尾大火・公屋誕生</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev down" style="left:57.00%"><span class="cap"><b>1972–1982</b> 十年建屋計劃</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev up" style="left:66.00%"><span class="cap"><b>1982–1990</b> 外傭政策開放・媽姐式微</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev down" style="left:77.00%"><span class="cap"><b>1997</b> 香港回歸</span><span class="stem"></span><span class="pt"></span></div><div class="tl-era-ev up" style="left:98.50%"><span class="cap"><b>2018–2019</b> 本專案訪問展開</span><span class="stem"></span><span class="pt"></span></div></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#8a6d3b"></i>凌婆婆</div><div class="tl-chart lane"><span class="tl-range" style="left:8.00%;width:2.00%;background:#8a6d3b"></span><span class="tl-ev above" style="left:9.00%" data-t="凌婆婆・出生（1928–1930）" data-b="推算依據：2018 訪問自稱九十歲＋十九歲來港（1949）＋日軍來時七八歲" data-n="三條線索交叉；妹妹七十八歲"><span class="dot" style="background:#8a6d3b"></span><span class="ylab">≈1928–1930</span></span><span class="tl-ev below" style="left:29.00%" data-t="凌婆婆・來港（1949）" data-b="推算依據：來港一個月後「大陸就解放了」" data-n="已確認；住堂姓叔處一年多學裁縫"><span class="dot" style="background:#8a6d3b"></span><span class="ylab">≈1949</span></span><span class="tl-ev above" style="left:35.00%" data-t="凌婆婆・回鄉（1955）" data-b="推算依據：「我來了六年才回去」" data-n="需寫紙申請"><span class="dot" style="background:#8a6d3b"></span><span class="ylab">≈1955</span></span><span class="tl-ev below" style="left:88.00%" data-t="凌婆婆・退休（2008）" data-b="推算依據：八十歲退休＋「退休十年了」" data-n="與劉婆婆同校同退"><span class="dot" style="background:#8a6d3b"></span><span class="ylab">≈2008</span></span></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#a05a1c"></i>劉婆婆</div><div class="tl-chart lane"><span class="tl-range" style="left:9.00%;width:1.20%;background:#a05a1c"></span><span class="tl-ev above" style="left:9.50%" data-t="劉婆婆・出生（1929–1930）" data-b="推算依據：凌婆婆稱她 88 歲（2018）＋十八歲來港＋約兩年後共產黨來" data-n="真名劉五女"><span class="dot" style="background:#a05a1c"></span><span class="ylab">≈1929–1930</span></span><span class="tl-ev below" style="left:27.00%" data-t="劉婆婆・來港（1947）" data-b="推算依據：「差不多兩年後共產黨就來了」" data-n="十八歲來港"><span class="dot" style="background:#a05a1c"></span><span class="ylab">≈1947</span></span><span class="tl-range" style="left:50.00%;width:2.00%;background:#a05a1c"></span><span class="tl-ev above" style="left:51.00%" data-t="劉婆婆・入日本人學校（1970–1972）" data-b="推算依據：做三十八年、七十八歲退休反推" data-n="此前工資 15→50→100→200 元階梯"><span class="dot" style="background:#a05a1c"></span><span class="ylab">≈1970–1972</span></span><span class="tl-ev below" style="left:88.00%" data-t="劉婆婆・退休（2008）" data-b="推算依據：七十八歲退休＋出生≈1929-30" data-n="與凌婆婆同退"><span class="dot" style="background:#a05a1c"></span><span class="ylab">≈2008</span></span></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#4e79a7"></i>吳婆婆</div><div class="tl-chart lane"><span class="tl-ev above" style="left:4.00%" data-t="吳婆婆・出生（1924）" data-b="推算依據：2018 訪問自稱九十四歲" data-n="已確認"><span class="dot" style="background:#4e79a7"></span><span class="ylab">≈1924</span></span><span class="tl-ev below" style="left:24.00%" data-t="吳婆婆・來港（1944）" data-b="推算依據：社工當場計算「20 歲出來即 1944」＋「還未解放」" data-n="日治期間來港！最初工資 20 元/月＋米票"><span class="dot" style="background:#4e79a7"></span><span class="ylab">≈1944</span></span><span class="tl-range" style="left:26.00%;width:4.00%;background:#4e79a7"></span><span class="tl-ev above" style="left:28.00%" data-t="吳婆婆・梳起（1946–1950）" data-b="推算依據：二十多歲在香港梳起（非正式「馬馬虎虎」）" data-n=""><span class="dot" style="background:#4e79a7"></span><span class="ylab">≈1946–1950</span></span><span class="tl-range" style="left:73.00%;width:6.00%;background:#4e79a7"></span><span class="tl-ev below" style="left:76.00%" data-t="吳婆婆・退休（1993–1999）" data-b="推算依據：七十至七十五歲退休＋「退休二十多年」" data-n=""><span class="dot" style="background:#4e79a7"></span><span class="ylab">≈1993–1999</span></span></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#6a958a"></i>何婆婆</div><div class="tl-chart lane"><span class="tl-ev above" style="left:6.00%" data-t="何婆婆・出生（1926）" data-b="推算依據：社工提供身份證年份（葉教授確認 1926/92 歲）" data-n="已確認"><span class="dot" style="background:#6a958a"></span><span class="ylab">≈1926</span></span><span class="tl-range" style="left:28.00%;width:4.00%;background:#6a958a"></span><span class="tl-ev below" style="left:30.00%" data-t="何婆婆・來港（1948–1952）" data-b="推算依據：「二十幾歲來港」＋無日佔香港經歷" data-n="先去廣州做工；又一村從二十多歲做到七十多歲"><span class="dot" style="background:#6a958a"></span><span class="ylab">≈1948–1952</span></span><span class="tl-range" style="left:73.00%;width:7.00%;background:#6a958a"></span><span class="tl-ev above" style="left:76.50%" data-t="何婆婆・梳起（1993–2000）" data-b="推算依據：約七十歲拜神梳起（無隆重儀式）" data-n="「梳起的衣服還在這裏」；與妹妹一起"><span class="dot" style="background:#6a958a"></span><span class="ylab">≈1993–2000</span></span><span class="tl-range" style="left:83.00%;width:3.00%;background:#6a958a"></span><span class="tl-ev below" style="left:84.50%" data-t="何婆婆・退休（2003–2006）" data-b="推算依據：八十大壽之前退休；又一村五十年反推" data-n=""><span class="dot" style="background:#6a958a"></span><span class="ylab">≈2003–2006</span></span></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#9b6b9e"></i>張婆婆</div><div class="tl-chart lane"><span class="tl-range" style="left:3.00%;width:1.20%;background:#9b6b9e"></span><span class="tl-ev above" style="left:3.50%" data-t="張婆婆・出生（1923–1924）" data-b="推算依據：葉教授稱「做了九十五年」＋五歲撿蠶；十二歲做住年妹（≈1935）" data-n=""><span class="dot" style="background:#9b6b9e"></span><span class="ylab">≈1923–1924</span></span><span class="tl-ev below" style="left:29.00%" data-t="張婆婆・來港（1949）" data-b="推算依據：「我一九四九下來的嘛，下來七十年了」" data-n="已確認；一人從廣州沙面下來"><span class="dot" style="background:#9b6b9e"></span><span class="ylab">≈1949</span></span><span class="tl-range" style="left:38.00%;width:10.00%;background:#9b6b9e"></span><span class="tl-ev above" style="left:43.00%" data-t="張婆婆・埋會買黃大仙磚屋（1958–1968）" data-b="推算依據：「買了那時六十年在黃大仙的那些屋」約數" data-n="六十多人埋會"><span class="dot" style="background:#9b6b9e"></span><span class="ylab">≈1958–1968</span></span><span class="tl-range" style="left:30.00%;width:42.00%;background:#9b6b9e"></span><span class="tl-ev below" style="left:51.00%" data-t="張婆婆・四十二年一份工（1950–1992）" data-b="推算依據：做到八十歲退休、事頭移民加拿大反推" data-n="初工資 10 元/月（1949）"><span class="dot" style="background:#9b6b9e"></span><span class="ylab">≈1950–1992</span></span><span class="tl-range" style="left:65.00%;width:10.00%;background:#9b6b9e"></span><span class="tl-ev above" style="left:70.00%" data-t="張婆婆・轉買青山「淨苑」（1985–1995）" data-b="推算依據：「下來八九年就搞了，那就差不多五十年啦」——語焉不詳" data-n="地契遺失；年份待核"><span class="dot" style="background:#9b6b9e"></span><span class="ylab">≈1985–1995</span></span></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#b5563f"></i>郭婆婆</div><div class="tl-chart lane"><span class="tl-ev above" style="left:11.00%" data-t="郭婆婆・出生（1931）" data-b="推算依據：2019 訪問自稱八十八歲" data-n="香港出生（上環藥材舖父親）；祖籍番禺大同"><span class="dot" style="background:#b5563f"></span><span class="ylab">≈1931</span></span><span class="tl-range" style="left:21.00%;width:4.00%;background:#b5563f"></span><span class="tl-ev below" style="left:23.00%" data-t="郭婆婆・沙頭角看牛（1941–1945）" data-b="推算依據：日佔時十五歲" data-n="與「1931 生」吻合"><span class="dot" style="background:#b5563f"></span><span class="ylab">≈1941–1945</span></span><span class="tl-range" style="left:33.00%;width:3.00%;background:#b5563f"></span><span class="tl-ev above" style="left:34.50%" data-t="郭婆婆・來港工作（1953–1956）" data-b="推算依據：二十多歲出來做工" data-n="淺水灣→金馬倫道→黃泥涌峽道→嘉慧園"><span class="dot" style="background:#b5563f"></span><span class="ylab">≈1953–1956</span></span><span class="tl-range" style="left:45.00%;width:7.00%;background:#b5563f"></span><span class="tl-ev below" style="left:48.50%" data-t="郭婆婆・買灣仔蘭杜街樓（1965–1972）" data-b="推算依據：「五十多年前」連律師費四萬元" data-n="事頭婆借錢不收息、每月扣工資；放租十四年"><span class="dot" style="background:#b5563f"></span><span class="ylab">≈1965–1972</span></span><span class="tl-range" style="left:53.00%;width:10.00%;background:#b5563f"></span><span class="tl-ev above" style="left:58.00%" data-t="郭婆婆・梳起（1973–1983）" data-b="推算依據：四十多、五十歲才梳起" data-n="上頭＋拜廟＋造新底衫＋請三數圍（中環鑽石酒家）"><span class="dot" style="background:#b5563f"></span><span class="ylab">≈1973–1983</span></span></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#4a7c59"></i>黃婆婆</div><div class="tl-chart lane"><span class="tl-ev above" style="left:8.00%" data-t="黃婆婆・出生（1928）" data-b="推算依據：2018-12 訪問自稱「過了九十歲兩個月」" data-n="已確認≈1928"><span class="dot" style="background:#4a7c59"></span><span class="ylab">≈1928</span></span><span class="tl-range" style="left:25.00%;width:1.20%;background:#4a7c59"></span><span class="tl-ev below" style="left:25.50%" data-t="黃婆婆・去越南（1945–1946）" data-b="推算依據：「十七歲去越南」＋出生≈1928" data-n="番禺人介紹「包水腳」；堤岸潮州人僱主三十多年"><span class="dot" style="background:#4a7c59"></span><span class="ylab">≈1945–1946</span></span><span class="tl-range" style="left:49.00%;width:9.00%;background:#4a7c59"></span><span class="tl-ev above" style="left:53.50%" data-t="黃婆婆・回港（1969–1978）" data-b="推算依據：「回來香港時都四十幾歲」＋做了三十多年" data-n="先受僱於山頂富戶"><span class="dot" style="background:#4a7c59"></span><span class="ylab">≈1969–1978</span></span><span class="tl-ev below" style="left:88.00%" data-t="黃婆婆・入住先天道安老院（2008）" data-b="推算依據：「進來這邊十年了」" data-n="先入齋堂（沙田排頭村山上）再入安老院"><span class="dot" style="background:#4a7c59"></span><span class="ylab">≈2008</span></span></div></div><div class="tl-row"><div class="tl-gutter"><i style="background:#708090"></i>鄭婆婆</div><div class="tl-chart lane"><span class="tl-range" style="left:10.00%;width:2.00%;background:#708090"></span><span class="tl-ev above" style="left:11.00%" data-t="鄭婆婆・出生（1930–1932）" data-b="推算依據：「日本人來時六、七歲」（佛山淪陷≈1938）＋「快九十」（2018 訪問）" data-n="兩條線索交叉"><span class="dot" style="background:#708090"></span><span class="ylab">≈1930–1932</span></span><span class="tl-range" style="left:22.00%;width:2.00%;background:#708090"></span><span class="tl-ev below" style="left:23.00%" data-t="鄭婆婆・離鄉做工（1942–1944）" data-b="推算依據：「十一、二歲」跟人做住年妹（廣州／佛山）" data-n="未出過省城"><span class="dot" style="background:#708090"></span><span class="ylab">≈1942–1944</span></span><span class="tl-range" style="left:22.00%;width:3.00%;background:#708090"></span><span class="tl-ev above" style="left:23.50%" data-t="鄭婆婆・來港（1942–1945）" data-b="推算依據：「日本人來時……一路走了去香港；來港十一、二歲」" data-n="日佔期間走難"><span class="dot" style="background:#708090"></span><span class="ylab">≈1942–1945</span></span><span class="tl-range" style="left:96.00%;width:1.20%;background:#708090"></span><span class="tl-ev below" style="left:96.50%" data-t="鄭婆婆・入住先天道安老院（2016–2017）" data-b="推算依據：2018-12 訪問稱「住了有一年多」" data-n="老人津貼由院方協助申請"><span class="dot" style="background:#708090"></span><span class="ylab">≈2016–2017</span></span></div></div>
+    </div></div>
+    <div class="tl-note">上軌＝香港時代大事（通行年份）；下軌各點＝年份推算表事件，圓點為推算中點、橫帶為推算區間，「≈」表示反推估值；虛線格＝每十年。懸停事件點可看口述線索與推算依據。桃姐（李先生訪談）兩項年份待核、黃婆婆梳起時間與「四十幾歲回港」矛盾待回聽原音，均暫不上軸。</div>
+  </div>
+</section>
+<script>
+// 時間線 tooltip：懸停事件點顯示事件、推算依據、備註
+(function(){
+  const tip = document.createElement('div'); tip.id = 'tltip'; document.body.appendChild(tip);
+  document.addEventListener('mousemove', e => {
+    const ev = e.target.closest ? e.target.closest('.tl-ev') : null;
+    if (!ev){ tip.style.display = 'none'; return; }
+    tip.innerHTML = '<b>' + ev.dataset.t + '</b>' +
+      (ev.dataset.b ? '<div class="tb">' + ev.dataset.b + '</div>' : '') +
+      (ev.dataset.n ? '<div class="tn">' + ev.dataset.n + '</div>' : '');
+    tip.style.display = 'block';
+    const r = tip.getBoundingClientRect();
+    let x = e.clientX + 14, y = e.clientY + 14;
+    if (x + r.width > innerWidth - 8) x = e.clientX - r.width - 14;
+    if (y + r.height > innerHeight - 8) y = e.clientY - r.height - 14;
+    tip.style.left = x + 'px'; tip.style.top = y + 'px';
+  });
+})();
+</script>
+
 <!-- 方法 -->
 <section id="method">
   <div class="kicker">方法</div>
@@ -389,7 +505,7 @@
       <b>空間</b><br>地點表（72 地點，精確度四級＋「座標代表」聲明）→ QGIS 出版級靜態圖 ＋ Leaflet 互動地圖（本站）＋ StoryMaps 個人軌跡。
     </div>
     <div class="col card interp">
-      <b>時間</b><br>年份推算表（以訪問年份 2018–19 為基準反推）→ TimelineJS 雙軌時間線。
+      <b>時間</b><br>年份推算表（以訪問年份 2018–19 為基準反推）→ 雙軌時間線（泳道式，功能對標 TimelineJS）（<a href="#timeline">已建成，見「時間線」章</a>）。
     </div>
     <div class="col card interp">
       <b>私隱</b><br>受訪者一律以代稱呈現；僱主地址只到地區級；上傳任何第三方平台前先匿名化。
@@ -400,9 +516,34 @@
 <!-- 結論 -->
 <section id="coda">
   <div class="kicker">結論</div>
-  <h2>（待寫）</h2>
-  <p class="sub">預留：主線收結——依附如何長出獨立；桃姐「契媽」的尊嚴作結；對「從媽姐到外傭」的當下回望。</p>
-  <div class="placeholder"><b>嵌入位</b>：結論段＋全站地圖回顧（四階段疊加）</div>
+  <h2>依附中長出獨立</h2>
+  <div class="thesis">地圖回答她們在哪裡流動，時間線回答她們被哪個年代推著走，錢回答獨立如何可能，物與儀式回答身份如何穿上又脫下——合起來，是一群沒有家庭後盾的女性，用網絡、儲蓄與儀式，把依附的結構活成了獨立的一生。</div>
+  <div class="cols">
+    <div class="col card interp">
+      <b>空間：遷移是鏈，地址是階層</b><br>原鄉→香港不是兩點一線：番禺網絡一路接到越南堤岸與日本人學校，同鄉＋姊妹介紹本身就是勞動中介制度。淺水灣、山頂與彩園邨公屋、齋堂之間，一位媽姐一生搬過的地址就是香港的階層地圖；而她們對勞動空間的記憶遠精於居所（麥當勞道 94 號至今記得）——空間銘刻跟著勞動走。
+    </div>
+    <div class="col card interp">
+      <b>時間：被大年代排程的生命</b><br>來港事件密集落在 1944–1953：個人的一生被戰爭與建國推著走，生命歷程不是個人選擇的結果。四十年職涯、七八十歲退休——住家工沒有「退休」這個制度，是工資階梯（15→50→100→200 元）與僱主更替把勞動生命一路延長。
+    </div>
+    <div class="col card interp">
+      <b>錢：獨立的物質基礎</b><br>工資階梯、匯款（米票制、水客）、六十人埋會買磚屋、事頭婆借四萬不收息——姊妹網絡同時是金融機構（標會）、匯款通道與保險機制。置業（蘭杜街放租十四年、青山淨苑）是把傭工勞動轉換為資產的唯一路徑；「幸好我沒結婚，結婚的話就完蛋了」——經濟自主是算出來的。
+    </div>
+    <div class="col card interp">
+      <b>物與儀式：身份的穿上與脫下</b><br>黑白衫褲、長辮是制服也是身份證；張婆婆垂到腳踝的辮子剪下留十年，最後因「水坑口都沒有人整頭了」而丟掉——一件物的報廢日期，就是一個行業的死亡日期。自梳亦然：有人四十多歲補辦（郭）、七十歲才拜神（何）、有人「馬馬虎虎」、有人無儀式而一生不婚——自梳是過程而非事件，不嫁的核心是經濟計算，儀式反而可省略。
+    </div>
+  </div>
+  <div class="cols">
+    <div class="col card interp">
+      <b>合起來：一個總體社會事實</b><br>媽姐制度同時是遷移、勞動、金融、儀式與養老制度。晚年照顧者不是血親，而是姊妹（借身份證合資申請公屋）、前僱主（太古樓、免租屋）與宗教群體（齋堂→先天道安老院、庵堂出家）——親屬的替代品，是一整套非家戶的社會基礎設施。「依附中長出獨立」不是修辭：獨立是網絡、儲蓄與儀式一塊塊砌出來的後果。
+    </div>
+    <div class="col card interp">
+      <b>與當下對讀：從媽姐到外傭</b><br>1980 年代外傭政策開放之後，同樣的性別化遷移家務勞動換了國籍繼續運作：今天的匯款、仲介鏈與教會群體，與當年的番禺網絡、水客、庵堂幾乎同構。這套檔案因此不只是歷史，而是比較的基準線——太古城落成時這批媽姐恰好退休、「很多僱主會買層樓給她們住」，時代的接力看得見。
+    </div>
+    <div class="col card interp">
+      <b>方法即倫理</b><br>引文入彈窗、年份標「≈」、推算依據可懸停查閱、受訪者一律代稱、僱主地址只到地區級——這些介面決定不是裝飾，而是把口述史的多聲與不確定寫進展示層：讓民族誌的倫理變成技術設計。桃姐在老人院要人叫她「契媽」，不願暴露傭人身份——尊嚴的管理，正是這條主線最後的迴聲。
+    </div>
+  </div>
+  <div class="placeholder" style="margin-top:16px"><b>嵌入位</b>：全站地圖回顧（四階段疊加）</div>
 </section>
 
 <footer>媽姐口述歷史 DH 專題・網站雛形 v0.3（全螢幕 scrollytelling 故事地圖）・資料由 資料/*.csv 生成，重跑 build_site.py 即更新・文案在 CHAPTERS 直接修改
