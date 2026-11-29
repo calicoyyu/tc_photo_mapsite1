@@ -96,9 +96,14 @@
     font-size:13.5px; white-space:nowrap; color:var(--muted); transition:.3s; font-family:inherit; }
   .stagebtn .no { font-family:"Noto Serif TC",serif; font-weight:900; margin-right:6px; }
   .stagebtn:hover { background:#efe7d8; }
-  .stagebtn.active { background:var(--accent); color:#fff; box-shadow:0 2px 10px rgba(138,90,43,.45); }
+  .stagebtn.active { color:#fff; }
+  /* active 底色＝該階段軌跡站的 STAGE_COLORS，與地圖上的點線同色呼應 */
+  .stagebtn[data-s="1"].active { background:#8a6d3b; box-shadow:0 2px 10px rgba(138,109,59,.45); }
+  .stagebtn[data-s="2"].active { background:#c26b3a; box-shadow:0 2px 10px rgba(194,107,58,.45); }
+  .stagebtn[data-s="3"].active { background:#4e79a7; box-shadow:0 2px 10px rgba(78,121,167,.45); }
+  .stagebtn[data-s="4"].active { background:#6a958a; box-shadow:0 2px 10px rgba(106,149,138,.45); }
   .stagebtn.active .no { color:#f3e6d0; }
-  /* 人名篩選列：單獨看某人的軌跡（藍色區分階段條的棕） */
+  /* 人名篩選列：單獨看某人的軌跡（紫紅色——四個階段色為棕/橙/藍/青，取紫紅避開撞色） */
   .personbar { position:absolute; top:96px; left:50%; transform:translateX(-50%); z-index:900;
     display:flex; gap:3px; padding:4px; background:rgba(255,253,249,.9); backdrop-filter:blur(10px);
     border:1px solid var(--line); border-radius:999px; max-width:min(92vw,680px); overflow-x:auto; scrollbar-width:none; }
@@ -106,7 +111,7 @@
   .personbar button { border:none; background:transparent; border-radius:999px; padding:5px 12px; cursor:pointer;
     font-size:12.5px; white-space:nowrap; color:var(--muted); transition:.3s; font-family:inherit; }
   .personbar button:hover { background:#efe7d8; }
-  .personbar button.active { background:#4e79a7; color:#fff; }
+  .personbar button.active { background:#8e5572; color:#fff; }
   /* 階段敘事卡：依方向左右滑入 */
   .stage-panel { position:absolute; z-index:880; left:max(4vw,20px); bottom:11vh; width:min(410px,88vw);
     background:rgba(255,253,249,.93); backdrop-filter:blur(10px); border:1px solid var(--line);
