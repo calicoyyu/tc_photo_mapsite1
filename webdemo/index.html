@@ -247,10 +247,15 @@
   /* ---- T5 物件檔案＋娛樂場所清單 ---- */
   .t5lead { font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.6; }
   .objlist { display:flex; flex-direction:column; gap:10px; }
-  .obj { border-left:3px solid var(--accent); padding:2px 0 2px 10px; }
+  .obj { border-left:3px solid var(--accent); padding:2px 0 2px 10px; display:flex; gap:10px; align-items:flex-start; }
+  .obj .obtxt { flex:1; min-width:0; }
   .obj b { display:block; font-size:13px; color:var(--ink); }
   .obj p { margin:2px 0 0; font-size:12px; line-height:1.55; color:#5a5147; }
   .obj .who { font-size:11px; color:var(--muted); }
+  .obimgs { display:flex; gap:6px; flex-shrink:0; }
+  .obimgs a { display:block; }
+  .obimgs img { height:76px; width:auto; max-width:120px; object-fit:cover; border:1px solid var(--line); border-radius:4px; background:#fff; display:block; }
+  .obcredit { font-size:11px; color:var(--muted); margin-top:10px; line-height:1.6; border-top:1px dashed var(--line); padding-top:8px; }
   .t5table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
   .t5table th, .t5table td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
   .t5table th { background:#faf6ef; font-size:11.5px; letter-spacing:.04em; }
@@ -411,24 +416,26 @@
   <div class="thesis">白衣黑褲、長辮子是制服也是身份證；大戲是娛樂也是社交。六十位媽姐送殯「好威呀」，娛樂場所是她們的公共空間。</div>
   <div class="cols">
     <div class="col card">
-      <div class="chph-title">物件檔案：以口述代實物</div>
-      <p class="t5lead">訪談沒有拍下實物；她們的「物」以原話存在。日後取得實物照（衫褲、辮子原件）可升級為圖文版。</p>
+      <div class="chph-title">物件檔案：口述與實物互證</div>
+      <p class="t5lead">口述原話配以香港中文大學數碼典藏「媽姐」口述歷史資料庫的實物照，物與話互相印證。點小圖可放大原檔。</p>
       <div class="objlist">
-        <div class="obj"><b>黑白衫褲（制服）</b><p>「六十多人白衣黑褲送殯，一班媽姐，好威呀。」</p><span class="who">—— 張婆婆・媽姐王的葬禮</span></div>
-        <div class="obj"><b>長辮子</b><p>自出生未剪、垂到腳踝；因僱仔扯辮被少奶勸剪，剪後改梳 S 髻。</p><span class="who">—— 張婆婆・何婆婆同款</span></div>
-        <div class="obj"><b>剪下的辮子</b><p>留了十年，最後因「水坑口都沒有人整頭了」而丟掉。</p><span class="who">—— 張婆婆</span></div>
-        <div class="obj"><b>梳起的衣服</b><p>「七十歲也有了！『梳起』的衣服還在這裏。」</p><span class="who">—— 何婆婆・約七十歲拜神梳起</span></div>
-        <div class="obj"><b>越南咖啡</b><p>堤岸三十年養成的口味：「沒咖啡喝就糟了。」</p><span class="who">—— 黃婆婆</span></div>
-        <div class="obj"><b>工資的階梯</b><p>15 → 50 → 100 → 200 元：「好像別人上樓梯一樣，逐層逐層上。」</p><span class="who">—— 劉婆婆</span></div>
+<div class="obj"><span class="obtxt"><b>黑白衫褲（制服）</b><p>「六十多人白衣黑褲送殯，一班媽姐，好威呀。」</p><span class="who">—— 張婆婆・媽姐王的葬禮</span></span><span class="obimgs"><a href="photos/cuhk/cuhk_photo2.gif" target="_blank" rel="noopener"><img src="photos/cuhk/cuhk_photo2.gif" alt="黑白衫褲（制服）" loading="lazy"></a><a href="photos/cuhk/cuhk_photo1.gif" target="_blank" rel="noopener"><img src="photos/cuhk/cuhk_photo1.gif" alt="黑白衫褲（制服）" loading="lazy"></a></span></div>
+<div class="obj"><span class="obtxt"><b>長辮子</b><p>自出生未剪、垂到腳踝；因僱仔扯辮被少奶勸剪，剪後改梳 S 髻。</p><span class="who">—— 張婆婆・何婆婆同款</span></span><span class="obimgs"><a href="photos/cuhk/cuhk_singtao1.jpg" target="_blank" rel="noopener"><img src="photos/cuhk/cuhk_singtao1.jpg" alt="長辮子" loading="lazy"></a><a href="photos/cuhk/cuhk_photo3.gif" target="_blank" rel="noopener"><img src="photos/cuhk/cuhk_photo3.gif" alt="長辮子" loading="lazy"></a></span></div>
+<div class="obj"><span class="obtxt"><b>剪下的辮子</b><p>留了十年，最後因「水坑口都沒有人整頭了」而丟掉。</p><span class="who">—— 張婆婆</span></span></div>
+<div class="obj"><span class="obtxt"><b>髮飾與整頭</b><p>蓄長辮之外，髮髻上的髮飾也有講究；報章所載媽姐常見髮飾與各式髮飾可為佐證。</p><span class="who">—— 星島日報剪報（中大資料庫）</span></span><span class="obimgs"><a href="photos/cuhk/cuhk_singtao2.jpg" target="_blank" rel="noopener"><img src="photos/cuhk/cuhk_singtao2.jpg" alt="髮飾與整頭" loading="lazy"></a><a href="photos/cuhk/cuhk_singtao3.jpg" target="_blank" rel="noopener"><img src="photos/cuhk/cuhk_singtao3.jpg" alt="髮飾與整頭" loading="lazy"></a></span></div>
+<div class="obj"><span class="obtxt"><b>梳起的衣服</b><p>「七十歲也有了！『梳起』的衣服還在這裏。」</p><span class="who">—— 何婆婆・約七十歲拜神梳起</span></span></div>
+<div class="obj"><span class="obtxt"><b>越南咖啡</b><p>堤岸三十年養成的口味：「沒咖啡喝就糟了。」</p><span class="who">—— 黃婆婆</span></span></div>
+<div class="obj"><span class="obtxt"><b>工資的階梯</b><p>15 → 50 → 100 → 200 元：「好像別人上樓梯一樣，逐層逐層上。」</p><span class="who">—— 劉婆婆</span></span></div>
+<div class="obj"><span class="obtxt"><b>單車與側車（出行）</b><p>資料庫另收單車與側車照片；接送少主、買菜送飯，出行也是勞動的一部分。</p><span class="who">—— 中大資料庫歷史照片</span></span><span class="obimgs"><a href="photos/cuhk/cuhk_photo4.gif" target="_blank" rel="noopener"><img src="photos/cuhk/cuhk_photo4.gif" alt="單車與側車（出行）" loading="lazy"></a></span></div>
       </div>
+      <div class="obcredit">實物照來源：香港中文大學圖書館數碼典藏「媽姐」口述歷史資料庫
+        （repository.lib.cuhk.edu.hk，2018–2020 訪談計劃；星島日報剪報由該庫收錄）。僅作校內課業展示之用。</div>
     </div>
     <div class="col" style="display:flex;flex-direction:column;gap:12px">
       <div class="col card quote"><p>「一班媽姐，好威呀」：媽姐王葬禮，六十多人白衣黑褲掃桿埔送殯。</p><span class="who">—— 張婆婆</span></div>
       <div class="col card quote"><p>下班步行去普慶戲院看任劍輝；黃婆婆最記得越南大叻，乘車七小時也要去。</p><span class="who">—— 郭婆婆</span></div>
-    </div>
-  </div>
-  <div class="card interp" style="margin-top:16px">對外，衣飾讓她們一眼可辨；對內，戲院、照片、旅行記錄了她們難得屬於自己的時間。T5 建議以實物照片＋引文呈現，不需 Voyant 圖表。</div>
-  <div class="card t5wrap" style="margin-top:16px">
+
+  <div class="card t5wrap">
     <div class="chph-title">娛樂場所座標清單（已拆戲院以 Gwulo＋口述定位）</div>
     <table class="t5table">
       <tr><th>場所</th><th>受訪者</th><th>現況</th><th>定位</th></tr>
@@ -442,6 +449,9 @@
     </table>
     <div class="t5note">互動版＝本站故事地圖（T5 階段／單人模式可看這些點與彈窗照片）；影像版＝下方「本章實景」縮圖牆（太平戲院 1909、利舞臺 1930s 舊照、普慶紀念牌等）。組員的 QGIS 出版級靜態圖到位後，可替換本卡。</div>
   </div>
+    </div>
+  </div>
+  <div class="card interp" style="margin-top:16px">對外，衣飾讓她們一眼可辨；對內，戲院、照片、旅行記錄了她們難得屬於自己的時間。T5 建議以實物照片＋引文呈現，不需 Voyant 圖表。</div>
   <div class="card chphotos-wrap" style="margin-top:16px"><div class="chph-title">本章實景（6）</div><div class="chphotos"><figure class="chph"><a class="chph-link" href="photos/IMG036.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="0"><img src="photos/IMG036.jpg" alt="西環太平戲院觀眾席（1909 年）" loading="lazy"></a><figcaption><b>IMG036</b> 西環太平戲院觀眾席（1909 年）<span class="chloc">西環太平戲院觀眾席（1909 年）・張婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG038.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="1"><img src="photos/IMG038.jpg" alt="高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈" loading="lazy"></a><figcaption><b>IMG038</b> 高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈<span class="chloc">高陞戲院原址：西環皇后大道西 117 號，現為僑發大廈・張婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG039.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="2"><img src="photos/IMG039.jpg" alt="利舞臺（利舞台戲院）1930 年代舊照" loading="lazy"></a><figcaption><b>IMG039</b> 利舞臺（利舞台戲院）1930 年代舊照<span class="chloc">利舞臺（利舞台戲院）1930 年代舊照・何婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG040.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="3"><img src="photos/IMG040.jpg" alt="利舞臺圓頂：1926 年《香港工程建設有限公司》廣告" loading="lazy"></a><figcaption><b>IMG040</b> 利舞臺圓頂：1926 年《香港工程建設有限公司》廣告<span class="chloc">利舞臺圓頂：1926 年《香港工程建設有限公司》廣告・何婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG037.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="4"><img src="photos/IMG037.jpg" alt="普慶戲院舊址紀念牌（油麻地彌敦道 382 號）" loading="lazy"></a><figcaption><b>IMG037</b> 普慶戲院舊址紀念牌（油麻地彌敦道 382 號）<span class="chloc">普慶戲院舊址紀念牌・郭婆婆</span></figcaption></figure><figure class="chph"><a class="chph-link" href="photos/IMG026.jpg" target="_blank" rel="noopener" data-ch="t5" data-i="5"><img src="photos/IMG026.jpg" alt="大叻春香湖" loading="lazy"></a><figcaption><b>IMG026</b> 大叻春香湖<span class="chloc">大叻（Da Lat）・黃婆婆</span></figcaption></figure></div></div>
 </section>
 
