@@ -71,7 +71,7 @@
     "village_id": "SLP",
     "village_name": "石榴埔村",
     "top_terms": "石榴埔村（13）；東涌（10）；妖精（8）；美國（6）；丈夫（6）",
-    "collocates": "丈夫——妖精（8）；移民——美國（7）；伯公——石榴埔村（3）；東涌——石榴埔村（3）；回來——子女（2）",
+    "collocates": "丈夫——妖精（8）；移民——美國（7）；伯公——石榴埔村（3）；東涌——石榴埔村（3）",
     "vos_url": "https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1iV8JDcpA3W5f5HMmChzWSfmXd55Mdp8r",
     "location_note": "座標沿用 week5 圖層「石榴埔（Shek Lau Po）」代表點。座標來源：https://www.geonames.org/search.html?q=HK.&startRow=1500。村落代表點僅為近似位置，不代表每筆田野記錄的實際採集地點。",
     "source_files": "T03D06.txt（頁 1–10）"
@@ -109,7 +109,7 @@
     "village_id": "SMK",
     "village_name": "石門甲村",
     "top_terms": "石門甲村（5）；侯王爺（4）；東涌（3）；村民（3）；居住（3）",
-    "collocates": "居住——結婚（4）；村——石門甲村（4）；石門甲村——祠堂（3）；玄壇古廟——侯王爺（2）；東涌——石門甲村（2）",
+    "collocates": "居住——結婚（4）；村——石門甲村（4）；石門甲村——祠堂（3）",
     "vos_url": "https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1aoKe1lsT2rro-6x0VNCzL-_gbE5ZBh3h",
     "location_note": "座標：Geonames 石門甲（Shek Mun Kap）村中心",
     "source_files": "T03D09.txt（頁 1–5）"
