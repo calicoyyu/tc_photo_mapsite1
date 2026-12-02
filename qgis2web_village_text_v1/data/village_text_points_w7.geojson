@@ -14,7 +14,7 @@
     "village_id": "ULP",
     "village_name": "上嶺皮村",
     "top_terms": "神位（46）；兒子（29）；祖先（21）；過繼（19）",
-    "collocates": "祖先——神位（22）；大王爺——神位（15）；居住——東涌（10）；兒子——回來（6）；地主——神位（13）",
+    "collocates": "祖先——神位（22）；侯王爺——神位（15）；居住——東涌（10）；兒子——回來（6）；地主——神位（13）",
     "vos_url": "https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D17Vj6mEIVpMcyODL10-BxN7t6uXaVyd-d",
     "location_note": "座標沿用 week5 圖層「上嶺皮（Sheung Ling Pei）」代表點。座標來源：https://mapcarta.com/15983376。村落代表點僅為近似位置，不代表每筆田野記錄的實際採集地點。",
     "source_files": "T03D02.txt（頁 2–29）"
@@ -32,8 +32,8 @@
    "properties": {
     "village_id": "HLP",
     "village_name": "下嶺皮村",
-    "top_terms": "大王爺（19）；神位（16）；拜（15）；工作（15）",
-    "collocates": "大王爺——神位（3）；木箱——村口（5）；保佑——大王爺（5）；侯王廟——初一（7）；女兒——居住（4）",
+    "top_terms": "侯王爺（19）；神位（16）；拜（15）；工作（15）",
+    "collocates": "侯王*——神位（11）；侯王*——木箱（11）；侯王*——拜（10）；侯王*——初一（7）；木箱——村口（5）",
     "vos_url": "https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1qaNzRNJmZIH2CHL30vDNcnugdYBLw_39",
     "location_note": "座標沿用 week5 圖層「下嶺皮＋沙咀頭」約略中點，非下嶺皮村中心。座標來源：https://www.geonames.org/search.html?q=HK.&startRow=1500。村落代表點僅為近似位置，不代表每筆田野記錄的實際採集地點。",
     "source_files": "T03D03_segmented_clean_UTF8.txt（原檔無頁碼）"
@@ -109,7 +109,7 @@
     "village_id": "SMK",
     "village_name": "石門甲村",
     "top_terms": "侯王爺（4）；村民（3）；居住（3）",
-    "collocates": "居住——結婚（4）；村——石門甲村（4）；石門甲村——祠堂（3）",
+    "collocates": "居住——結婚（4）；石門甲村——祠堂（3）；玄壇古廟——侯王*（2）",
     "vos_url": "https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1aoKe1lsT2rro-6x0VNCzL-_gbE5ZBh3h",
     "location_note": "座標：Geonames 石門甲（Shek Mun Kap）村中心",
     "source_files": "T03D09.txt（頁 1–5）"
