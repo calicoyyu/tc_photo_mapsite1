@@ -1,0 +1,987 @@
+{
+ "network": {
+  "items": [
+   {
+    "id": 1,
+    "label": "丈夫",
+    "x": -561.2649,
+    "y": -113.4443,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 2,
+    "label": "上香",
+    "x": 392.8969,
+    "y": -415.2452,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 3,
+    "label": "下嶺皮",
+    "x": -104.7008,
+    "y": -302.6921,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 10
+    }
+   },
+   {
+    "id": 4,
+    "label": "下嶺皮村",
+    "x": -545.0903,
+    "y": -331.4484,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 5,
+    "label": "今年",
+    "x": -891.0678,
+    "y": 376.4156,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 6,
+    "label": "住",
+    "x": -865.6507,
+    "y": 192.0058,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 10
+    }
+   },
+   {
+    "id": 7,
+    "label": "侯王",
+    "x": 344.55,
+    "y": -244.9555,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 8,
+    "label": "侯王廟",
+    "x": 239.262,
+    "y": 25.7168,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 14
+    }
+   },
+   {
+    "id": 9,
+    "label": "侯王爺",
+    "x": 828.8999,
+    "y": -467.9896,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 10,
+    "label": "保佑",
+    "x": 1086.4923,
+    "y": -182.9221,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 11,
+    "label": "兒子",
+    "x": -375.3356,
+    "y": 379.0833,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 12
+    }
+   },
+   {
+    "id": 12,
+    "label": "原居民",
+    "x": -269.733,
+    "y": -134.3116,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 13,
+    "label": "吃飯",
+    "x": -213.6113,
+    "y": 800.0,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 5
+    }
+   },
+   {
+    "id": 14,
+    "label": "回來",
+    "x": -530.406,
+    "y": 421.4425,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 12
+    }
+   },
+   {
+    "id": 15,
+    "label": "大王爺",
+    "x": 554.9391,
+    "y": -220.8959,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 19
+    }
+   },
+   {
+    "id": 16,
+    "label": "女兒",
+    "x": -722.2123,
+    "y": 154.6738,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 14
+    }
+   },
+   {
+    "id": 17,
+    "label": "居住",
+    "x": -546.237,
+    "y": 78.912,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 14
+    }
+   },
+   {
+    "id": 18,
+    "label": "工作",
+    "x": -700.6886,
+    "y": 296.2229,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 15
+    }
+   },
+   {
+    "id": 19,
+    "label": "平安",
+    "x": 1060.151,
+    "y": -441.1832,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 20,
+    "label": "拜",
+    "x": 89.6754,
+    "y": 4.3862,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 15
+    }
+   },
+   {
+    "id": 21,
+    "label": "拜祭",
+    "x": 364.3844,
+    "y": 168.6761,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 22,
+    "label": "新年",
+    "x": -66.6939,
+    "y": 519.3259,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 23,
+    "label": "木箱",
+    "x": 850.3151,
+    "y": -282.5382,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 24,
+    "label": "村口",
+    "x": 795.9792,
+    "y": -158.7877,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 10
+    }
+   },
+   {
+    "id": 25,
+    "label": "村民",
+    "x": 1200.0,
+    "y": -284.7922,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 26,
+    "label": "東涌",
+    "x": -369.8379,
+    "y": 142.3086,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 20
+    }
+   },
+   {
+    "id": 27,
+    "label": "獨居",
+    "x": -1121.8937,
+    "y": -149.1684,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 5
+    }
+   },
+   {
+    "id": 28,
+    "label": "神位",
+    "x": 206.1172,
+    "y": -386.5216,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 16
+    }
+   },
+   {
+    "id": 29,
+    "label": "過時過節",
+    "x": 252.6132,
+    "y": 292.6177,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 30,
+    "label": "香港",
+    "x": -381.8517,
+    "y": 265.1087,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 9
+    }
+   }
+  ],
+  "links": [
+   {
+    "source_id": 4,
+    "target_id": 27,
+    "strength": 6
+   },
+   {
+    "source_id": 4,
+    "target_id": 17,
+    "strength": 10
+   },
+   {
+    "source_id": 4,
+    "target_id": 12,
+    "strength": 4
+   },
+   {
+    "source_id": 4,
+    "target_id": 26,
+    "strength": 4
+   },
+   {
+    "source_id": 4,
+    "target_id": 28,
+    "strength": 8
+   },
+   {
+    "source_id": 4,
+    "target_id": 7,
+    "strength": 4
+   },
+   {
+    "source_id": 17,
+    "target_id": 27,
+    "strength": 6
+   },
+   {
+    "source_id": 3,
+    "target_id": 27,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 27,
+    "strength": 6
+   },
+   {
+    "source_id": 11,
+    "target_id": 17,
+    "strength": 16
+   },
+   {
+    "source_id": 6,
+    "target_id": 17,
+    "strength": 12
+   },
+   {
+    "source_id": 17,
+    "target_id": 18,
+    "strength": 10
+   },
+   {
+    "source_id": 16,
+    "target_id": 17,
+    "strength": 12
+   },
+   {
+    "source_id": 17,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 17,
+    "target_id": 26,
+    "strength": 16
+   },
+   {
+    "source_id": 8,
+    "target_id": 17,
+    "strength": 4
+   },
+   {
+    "source_id": 17,
+    "target_id": 30,
+    "strength": 8
+   },
+   {
+    "source_id": 14,
+    "target_id": 17,
+    "strength": 6
+   },
+   {
+    "source_id": 1,
+    "target_id": 17,
+    "strength": 6
+   },
+   {
+    "source_id": 17,
+    "target_id": 20,
+    "strength": 6
+   },
+   {
+    "source_id": 6,
+    "target_id": 11,
+    "strength": 8
+   },
+   {
+    "source_id": 11,
+    "target_id": 30,
+    "strength": 4
+   },
+   {
+    "source_id": 11,
+    "target_id": 13,
+    "strength": 6
+   },
+   {
+    "source_id": 11,
+    "target_id": 14,
+    "strength": 6
+   },
+   {
+    "source_id": 11,
+    "target_id": 18,
+    "strength": 6
+   },
+   {
+    "source_id": 11,
+    "target_id": 16,
+    "strength": 8
+   },
+   {
+    "source_id": 11,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 11,
+    "target_id": 26,
+    "strength": 16
+   },
+   {
+    "source_id": 8,
+    "target_id": 11,
+    "strength": 4
+   },
+   {
+    "source_id": 6,
+    "target_id": 30,
+    "strength": 6
+   },
+   {
+    "source_id": 6,
+    "target_id": 18,
+    "strength": 12
+   },
+   {
+    "source_id": 6,
+    "target_id": 16,
+    "strength": 18
+   },
+   {
+    "source_id": 6,
+    "target_id": 26,
+    "strength": 8
+   },
+   {
+    "source_id": 6,
+    "target_id": 14,
+    "strength": 8
+   },
+   {
+    "source_id": 6,
+    "target_id": 20,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 6,
+    "strength": 8
+   },
+   {
+    "source_id": 18,
+    "target_id": 30,
+    "strength": 8
+   },
+   {
+    "source_id": 16,
+    "target_id": 30,
+    "strength": 4
+   },
+   {
+    "source_id": 26,
+    "target_id": 30,
+    "strength": 6
+   },
+   {
+    "source_id": 5,
+    "target_id": 30,
+    "strength": 4
+   },
+   {
+    "source_id": 14,
+    "target_id": 30,
+    "strength": 10
+   },
+   {
+    "source_id": 21,
+    "target_id": 30,
+    "strength": 4
+   },
+   {
+    "source_id": 20,
+    "target_id": 30,
+    "strength": 8
+   },
+   {
+    "source_id": 1,
+    "target_id": 30,
+    "strength": 4
+   },
+   {
+    "source_id": 16,
+    "target_id": 18,
+    "strength": 8
+   },
+   {
+    "source_id": 3,
+    "target_id": 18,
+    "strength": 4
+   },
+   {
+    "source_id": 18,
+    "target_id": 26,
+    "strength": 10
+   },
+   {
+    "source_id": 5,
+    "target_id": 18,
+    "strength": 4
+   },
+   {
+    "source_id": 18,
+    "target_id": 22,
+    "strength": 4
+   },
+   {
+    "source_id": 14,
+    "target_id": 18,
+    "strength": 6
+   },
+   {
+    "source_id": 13,
+    "target_id": 14,
+    "strength": 6
+   },
+   {
+    "source_id": 13,
+    "target_id": 22,
+    "strength": 4
+   },
+   {
+    "source_id": 13,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 14,
+    "strength": 4
+   },
+   {
+    "source_id": 14,
+    "target_id": 26,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 14,
+    "strength": 8
+   },
+   {
+    "source_id": 14,
+    "target_id": 22,
+    "strength": 8
+   },
+   {
+    "source_id": 14,
+    "target_id": 20,
+    "strength": 8
+   },
+   {
+    "source_id": 14,
+    "target_id": 16,
+    "strength": 6
+   },
+   {
+    "source_id": 16,
+    "target_id": 26,
+    "strength": 8
+   },
+   {
+    "source_id": 16,
+    "target_id": 20,
+    "strength": 6
+   },
+   {
+    "source_id": 1,
+    "target_id": 16,
+    "strength": 6
+   },
+   {
+    "source_id": 26,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 22,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 29,
+    "strength": 8
+   },
+   {
+    "source_id": 21,
+    "target_id": 29,
+    "strength": 8
+   },
+   {
+    "source_id": 20,
+    "target_id": 29,
+    "strength": 6
+   },
+   {
+    "source_id": 15,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 23,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 26,
+    "strength": 6
+   },
+   {
+    "source_id": 12,
+    "target_id": 26,
+    "strength": 18
+   },
+   {
+    "source_id": 21,
+    "target_id": 26,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 26,
+    "strength": 6
+   },
+   {
+    "source_id": 8,
+    "target_id": 22,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 8,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 21,
+    "strength": 6
+   },
+   {
+    "source_id": 8,
+    "target_id": 20,
+    "strength": 16
+   },
+   {
+    "source_id": 8,
+    "target_id": 9,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 23,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 24,
+    "strength": 6
+   },
+   {
+    "source_id": 8,
+    "target_id": 28,
+    "strength": 4
+   },
+   {
+    "source_id": 7,
+    "target_id": 8,
+    "strength": 6
+   },
+   {
+    "source_id": 2,
+    "target_id": 8,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 15,
+    "strength": 4
+   },
+   {
+    "source_id": 7,
+    "target_id": 12,
+    "strength": 4
+   },
+   {
+    "source_id": 12,
+    "target_id": 21,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 28,
+    "strength": 10
+   },
+   {
+    "source_id": 15,
+    "target_id": 28,
+    "strength": 22
+   },
+   {
+    "source_id": 3,
+    "target_id": 28,
+    "strength": 8
+   },
+   {
+    "source_id": 9,
+    "target_id": 28,
+    "strength": 10
+   },
+   {
+    "source_id": 19,
+    "target_id": 28,
+    "strength": 6
+   },
+   {
+    "source_id": 2,
+    "target_id": 28,
+    "strength": 6
+   },
+   {
+    "source_id": 23,
+    "target_id": 28,
+    "strength": 6
+   },
+   {
+    "source_id": 7,
+    "target_id": 28,
+    "strength": 6
+   },
+   {
+    "source_id": 1,
+    "target_id": 20,
+    "strength": 4
+   },
+   {
+    "source_id": 3,
+    "target_id": 15,
+    "strength": 16
+   },
+   {
+    "source_id": 2,
+    "target_id": 15,
+    "strength": 12
+   },
+   {
+    "source_id": 15,
+    "target_id": 20,
+    "strength": 8
+   },
+   {
+    "source_id": 15,
+    "target_id": 24,
+    "strength": 22
+   },
+   {
+    "source_id": 10,
+    "target_id": 15,
+    "strength": 16
+   },
+   {
+    "source_id": 15,
+    "target_id": 19,
+    "strength": 10
+   },
+   {
+    "source_id": 15,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 15,
+    "target_id": 21,
+    "strength": 6
+   },
+   {
+    "source_id": 15,
+    "target_id": 23,
+    "strength": 4
+   },
+   {
+    "source_id": 2,
+    "target_id": 3,
+    "strength": 6
+   },
+   {
+    "source_id": 3,
+    "target_id": 20,
+    "strength": 6
+   },
+   {
+    "source_id": 2,
+    "target_id": 20,
+    "strength": 10
+   },
+   {
+    "source_id": 2,
+    "target_id": 24,
+    "strength": 4
+   },
+   {
+    "source_id": 20,
+    "target_id": 24,
+    "strength": 6
+   },
+   {
+    "source_id": 20,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 20,
+    "strength": 4
+   },
+   {
+    "source_id": 20,
+    "target_id": 21,
+    "strength": 14
+   },
+   {
+    "source_id": 7,
+    "target_id": 20,
+    "strength": 10
+   },
+   {
+    "source_id": 20,
+    "target_id": 22,
+    "strength": 4
+   },
+   {
+    "source_id": 9,
+    "target_id": 24,
+    "strength": 8
+   },
+   {
+    "source_id": 23,
+    "target_id": 24,
+    "strength": 20
+   },
+   {
+    "source_id": 10,
+    "target_id": 24,
+    "strength": 10
+   },
+   {
+    "source_id": 24,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 19,
+    "target_id": 24,
+    "strength": 8
+   },
+   {
+    "source_id": 7,
+    "target_id": 24,
+    "strength": 6
+   },
+   {
+    "source_id": 21,
+    "target_id": 24,
+    "strength": 4
+   },
+   {
+    "source_id": 7,
+    "target_id": 23,
+    "strength": 6
+   },
+   {
+    "source_id": 7,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 21,
+    "target_id": 22,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 25,
+    "strength": 14
+   },
+   {
+    "source_id": 19,
+    "target_id": 25,
+    "strength": 6
+   },
+   {
+    "source_id": 23,
+    "target_id": 25,
+    "strength": 6
+   },
+   {
+    "source_id": 9,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 22,
+    "strength": 4
+   },
+   {
+    "source_id": 9,
+    "target_id": 23,
+    "strength": 20
+   },
+   {
+    "source_id": 9,
+    "target_id": 19,
+    "strength": 10
+   },
+   {
+    "source_id": 9,
+    "target_id": 10,
+    "strength": 4
+   },
+   {
+    "source_id": 19,
+    "target_id": 23,
+    "strength": 12
+   },
+   {
+    "source_id": 10,
+    "target_id": 23,
+    "strength": 12
+   },
+   {
+    "source_id": 10,
+    "target_id": 19,
+    "strength": 10
+   }
+  ]
+ },
+ "info": {
+  "title": "下嶺皮村 詞語共現網絡（±10）",
+  "description": "v3 清理版（移除虛詞與人名，地名保留）；節點=前30高頻詞（頻次≥3，權重=Voyant原始頻次）；邊=±10詞窗口共現≥3（強度=共現次數）；Louvain分群/force-directed佈局（seed=42）。資料來源：T03田野筆記（Voyant Collocates 分析）。"
+ }
+}

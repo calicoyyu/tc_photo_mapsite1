@@ -1,0 +1,2427 @@
+{
+ "network": {
+  "items": [
+   {
+    "id": 1,
+    "label": "一次",
+    "x": 221.7679,
+    "y": 348.8833,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 2,
+    "label": "丈夫",
+    "x": 521.9222,
+    "y": 48.1151,
+    "cluster": 5,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 3,
+    "label": "上嶺皮",
+    "x": -54.4822,
+    "y": 34.5702,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 4,
+    "label": "上嶺皮村",
+    "x": 550.1358,
+    "y": -186.1053,
+    "cluster": 5,
+    "weights": {
+     "Occurrences": 10
+    }
+   },
+   {
+    "id": 5,
+    "label": "不知",
+    "x": 582.3664,
+    "y": -63.6991,
+    "cluster": 5,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 6,
+    "label": "住",
+    "x": 180.4023,
+    "y": -481.6038,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 7,
+    "label": "侯王廟",
+    "x": -657.5324,
+    "y": 385.0661,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 14
+    }
+   },
+   {
+    "id": 8,
+    "label": "儀式",
+    "x": 343.8067,
+    "y": 518.1537,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 9,
+    "label": "兒",
+    "x": -5.2293,
+    "y": -218.7345,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 10,
+    "label": "兒子",
+    "x": 121.5412,
+    "y": 12.0412,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 29
+    }
+   },
+   {
+    "id": 11,
+    "label": "其他",
+    "x": 330.4039,
+    "y": 254.49,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 12,
+    "label": "出嫁",
+    "x": -286.9756,
+    "y": -482.4997,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 13,
+    "label": "分家",
+    "x": 295.8741,
+    "y": 81.9623,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 10
+    }
+   },
+   {
+    "id": 14,
+    "label": "原",
+    "x": 926.8532,
+    "y": -58.7627,
+    "cluster": 5,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 15,
+    "label": "喫",
+    "x": -477.2278,
+    "y": -22.2067,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 16,
+    "label": "回來",
+    "x": 350.6596,
+    "y": -126.5223,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 16
+    }
+   },
+   {
+    "id": 17,
+    "label": "地主",
+    "x": -85.1492,
+    "y": 470.8435,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 18,
+    "label": "太公",
+    "x": 400.246,
+    "y": 386.1396,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 19,
+    "label": "女兒",
+    "x": -143.7381,
+    "y": -344.1563,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 11
+    }
+   },
+   {
+    "id": 20,
+    "label": "好",
+    "x": -614.7172,
+    "y": -482.7218,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 21,
+    "label": "孫女",
+    "x": 503.963,
+    "y": -492.9598,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 22,
+    "label": "家中",
+    "x": -312.693,
+    "y": 146.5169,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 17
+    }
+   },
+   {
+    "id": 23,
+    "label": "家庭",
+    "x": -364.3691,
+    "y": -152.9383,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 24,
+    "label": "居",
+    "x": 2.2737,
+    "y": -372.479,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 25,
+    "label": "居住",
+    "x": 285.7248,
+    "y": -208.9623,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 11
+    }
+   },
+   {
+    "id": 26,
+    "label": "居民",
+    "x": 715.2251,
+    "y": 61.8871,
+    "cluster": 5,
+    "weights": {
+     "Occurrences": 12
+    }
+   },
+   {
+    "id": 27,
+    "label": "屋",
+    "x": 698.4581,
+    "y": 280.7935,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 28,
+    "label": "工作",
+    "x": -52.917,
+    "y": -129.3838,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 12
+    }
+   },
+   {
+    "id": 29,
+    "label": "年初",
+    "x": -57.9019,
+    "y": -484.1194,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 30,
+    "label": "拜",
+    "x": -186.6196,
+    "y": 346.9099,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 14
+    }
+   },
+   {
+    "id": 31,
+    "label": "拜神",
+    "x": -575.4323,
+    "y": 282.051,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 32,
+    "label": "擺酒",
+    "x": -478.85,
+    "y": -300.577,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 33,
+    "label": "新娘",
+    "x": -687.0664,
+    "y": -800.0,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 6
+    }
+   },
+   {
+    "id": 34,
+    "label": "新年",
+    "x": -641.5631,
+    "y": 152.5503,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 35,
+    "label": "新抱",
+    "x": -235.185,
+    "y": -170.9783,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 14
+    }
+   },
+   {
+    "id": 36,
+    "label": "曆",
+    "x": -627.0861,
+    "y": -15.5319,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 37,
+    "label": "村",
+    "x": 49.0188,
+    "y": 220.0028,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 38,
+    "label": "村民",
+    "x": -271.8788,
+    "y": 435.0814,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 39,
+    "label": "東涌",
+    "x": 131.2859,
+    "y": -176.959,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 31
+    }
+   },
+   {
+    "id": 40,
+    "label": "炮",
+    "x": 1200.0,
+    "y": 401.8933,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 8
+    }
+   },
+   {
+    "id": 41,
+    "label": "祖先",
+    "x": -114.1361,
+    "y": 170.2514,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 21
+    }
+   },
+   {
+    "id": 42,
+    "label": "神位",
+    "x": -94.8328,
+    "y": 275.1604,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 46
+    }
+   },
+   {
+    "id": 43,
+    "label": "結婚",
+    "x": -318.8418,
+    "y": -303.2477,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 11
+    }
+   },
+   {
+    "id": 44,
+    "label": "負責",
+    "x": -501.0277,
+    "y": 145.9962,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 45,
+    "label": "買",
+    "x": 491.2092,
+    "y": 203.5765,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 9
+    }
+   },
+   {
+    "id": 46,
+    "label": "賣",
+    "x": -1014.6067,
+    "y": 122.7817,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 47,
+    "label": "農",
+    "x": -626.3047,
+    "y": -114.0332,
+    "cluster": 4,
+    "weights": {
+     "Occurrences": 7
+    }
+   },
+   {
+    "id": 48,
+    "label": "過繼",
+    "x": 151.6696,
+    "y": 117.5677,
+    "cluster": 3,
+    "weights": {
+     "Occurrences": 19
+    }
+   },
+   {
+    "id": 49,
+    "label": "香港",
+    "x": 317.7256,
+    "y": -326.3052,
+    "cluster": 1,
+    "weights": {
+     "Occurrences": 10
+    }
+   },
+   {
+    "id": 50,
+    "label": "香爐",
+    "x": 113.8306,
+    "y": 612.2018,
+    "cluster": 2,
+    "weights": {
+     "Occurrences": 7
+    }
+   }
+  ],
+  "links": [
+   {
+    "source_id": 2,
+    "target_id": 4,
+    "strength": 6
+   },
+   {
+    "source_id": 4,
+    "target_id": 9,
+    "strength": 2
+   },
+   {
+    "source_id": 4,
+    "target_id": 49,
+    "strength": 2
+   },
+   {
+    "source_id": 4,
+    "target_id": 28,
+    "strength": 2
+   },
+   {
+    "source_id": 4,
+    "target_id": 10,
+    "strength": 4
+   },
+   {
+    "source_id": 4,
+    "target_id": 5,
+    "strength": 4
+   },
+   {
+    "source_id": 4,
+    "target_id": 21,
+    "strength": 2
+   },
+   {
+    "source_id": 4,
+    "target_id": 24,
+    "strength": 6
+   },
+   {
+    "source_id": 4,
+    "target_id": 29,
+    "strength": 2
+   },
+   {
+    "source_id": 4,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 4,
+    "target_id": 23,
+    "strength": 4
+   },
+   {
+    "source_id": 4,
+    "target_id": 18,
+    "strength": 4
+   },
+   {
+    "source_id": 4,
+    "target_id": 30,
+    "strength": 2
+   },
+   {
+    "source_id": 4,
+    "target_id": 26,
+    "strength": 6
+   },
+   {
+    "source_id": 4,
+    "target_id": 14,
+    "strength": 4
+   },
+   {
+    "source_id": 3,
+    "target_id": 4,
+    "strength": 2
+   },
+   {
+    "source_id": 2,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 2,
+    "target_id": 28,
+    "strength": 2
+   },
+   {
+    "source_id": 2,
+    "target_id": 24,
+    "strength": 2
+   },
+   {
+    "source_id": 2,
+    "target_id": 3,
+    "strength": 4
+   },
+   {
+    "source_id": 2,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 2,
+    "target_id": 25,
+    "strength": 2
+   },
+   {
+    "source_id": 2,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 1,
+    "target_id": 2,
+    "strength": 8
+   },
+   {
+    "source_id": 2,
+    "target_id": 16,
+    "strength": 4
+   },
+   {
+    "source_id": 2,
+    "target_id": 10,
+    "strength": 8
+   },
+   {
+    "source_id": 37,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 39,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 28,
+    "target_id": 44,
+    "strength": 4
+   },
+   {
+    "source_id": 3,
+    "target_id": 44,
+    "strength": 4
+   },
+   {
+    "source_id": 34,
+    "target_id": 44,
+    "strength": 4
+   },
+   {
+    "source_id": 38,
+    "target_id": 44,
+    "strength": 4
+   },
+   {
+    "source_id": 32,
+    "target_id": 44,
+    "strength": 4
+   },
+   {
+    "source_id": 42,
+    "target_id": 44,
+    "strength": 4
+   },
+   {
+    "source_id": 41,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 44,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 36,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 7,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 13,
+    "target_id": 44,
+    "strength": 2
+   },
+   {
+    "source_id": 37,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 25,
+    "target_id": 37,
+    "strength": 2
+   },
+   {
+    "source_id": 37,
+    "target_id": 39,
+    "strength": 4
+   },
+   {
+    "source_id": 3,
+    "target_id": 37,
+    "strength": 4
+   },
+   {
+    "source_id": 15,
+    "target_id": 37,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 37,
+    "strength": 10
+   },
+   {
+    "source_id": 37,
+    "target_id": 48,
+    "strength": 12
+   },
+   {
+    "source_id": 35,
+    "target_id": 37,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 37,
+    "strength": 2
+   },
+   {
+    "source_id": 8,
+    "target_id": 37,
+    "strength": 2
+   },
+   {
+    "source_id": 26,
+    "target_id": 37,
+    "strength": 2
+   },
+   {
+    "source_id": 37,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 1,
+    "target_id": 37,
+    "strength": 2
+   },
+   {
+    "source_id": 37,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 7,
+    "target_id": 37,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 49,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 28,
+    "strength": 4
+   },
+   {
+    "source_id": 9,
+    "target_id": 21,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 29,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 39,
+    "strength": 6
+   },
+   {
+    "source_id": 9,
+    "target_id": 16,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 30,
+    "strength": 4
+   },
+   {
+    "source_id": 9,
+    "target_id": 10,
+    "strength": 10
+   },
+   {
+    "source_id": 9,
+    "target_id": 15,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 35,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 9,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 48,
+    "strength": 8
+   },
+   {
+    "source_id": 9,
+    "target_id": 19,
+    "strength": 10
+   },
+   {
+    "source_id": 9,
+    "target_id": 32,
+    "strength": 6
+   },
+   {
+    "source_id": 9,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 9,
+    "target_id": 25,
+    "strength": 2
+   },
+   {
+    "source_id": 28,
+    "target_id": 49,
+    "strength": 8
+   },
+   {
+    "source_id": 29,
+    "target_id": 49,
+    "strength": 4
+   },
+   {
+    "source_id": 25,
+    "target_id": 49,
+    "strength": 4
+   },
+   {
+    "source_id": 16,
+    "target_id": 49,
+    "strength": 12
+   },
+   {
+    "source_id": 19,
+    "target_id": 49,
+    "strength": 2
+   },
+   {
+    "source_id": 11,
+    "target_id": 49,
+    "strength": 4
+   },
+   {
+    "source_id": 23,
+    "target_id": 49,
+    "strength": 2
+   },
+   {
+    "source_id": 39,
+    "target_id": 49,
+    "strength": 16
+   },
+   {
+    "source_id": 43,
+    "target_id": 49,
+    "strength": 2
+   },
+   {
+    "source_id": 35,
+    "target_id": 49,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 49,
+    "strength": 6
+   },
+   {
+    "source_id": 10,
+    "target_id": 28,
+    "strength": 4
+   },
+   {
+    "source_id": 28,
+    "target_id": 29,
+    "strength": 2
+   },
+   {
+    "source_id": 25,
+    "target_id": 28,
+    "strength": 8
+   },
+   {
+    "source_id": 16,
+    "target_id": 28,
+    "strength": 4
+   },
+   {
+    "source_id": 19,
+    "target_id": 28,
+    "strength": 2
+   },
+   {
+    "source_id": 23,
+    "target_id": 28,
+    "strength": 6
+   },
+   {
+    "source_id": 28,
+    "target_id": 39,
+    "strength": 10
+   },
+   {
+    "source_id": 28,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 6,
+    "target_id": 28,
+    "strength": 2
+   },
+   {
+    "source_id": 21,
+    "target_id": 28,
+    "strength": 2
+   },
+   {
+    "source_id": 24,
+    "target_id": 28,
+    "strength": 4
+   },
+   {
+    "source_id": 28,
+    "target_id": 35,
+    "strength": 4
+   },
+   {
+    "source_id": 28,
+    "target_id": 34,
+    "strength": 4
+   },
+   {
+    "source_id": 28,
+    "target_id": 31,
+    "strength": 2
+   },
+   {
+    "source_id": 13,
+    "target_id": 28,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 28,
+    "strength": 4
+   },
+   {
+    "source_id": 28,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 28,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 23,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 19,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 35,
+    "strength": 8
+   },
+   {
+    "source_id": 6,
+    "target_id": 10,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 21,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 24,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 16,
+    "strength": 12
+   },
+   {
+    "source_id": 10,
+    "target_id": 48,
+    "strength": 44
+   },
+   {
+    "source_id": 10,
+    "target_id": 11,
+    "strength": 16
+   },
+   {
+    "source_id": 10,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 36,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 34,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 15,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 39,
+    "strength": 10
+   },
+   {
+    "source_id": 10,
+    "target_id": 45,
+    "strength": 6
+   },
+   {
+    "source_id": 10,
+    "target_id": 27,
+    "strength": 10
+   },
+   {
+    "source_id": 10,
+    "target_id": 41,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 30,
+    "strength": 6
+   },
+   {
+    "source_id": 5,
+    "target_id": 10,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 12,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 8,
+    "target_id": 10,
+    "strength": 4
+   },
+   {
+    "source_id": 10,
+    "target_id": 26,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 46,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 18,
+    "strength": 6
+   },
+   {
+    "source_id": 10,
+    "target_id": 13,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 32,
+    "strength": 2
+   },
+   {
+    "source_id": 10,
+    "target_id": 20,
+    "strength": 2
+   },
+   {
+    "source_id": 19,
+    "target_id": 23,
+    "strength": 2
+   },
+   {
+    "source_id": 23,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 23,
+    "target_id": 39,
+    "strength": 4
+   },
+   {
+    "source_id": 23,
+    "target_id": 25,
+    "strength": 2
+   },
+   {
+    "source_id": 23,
+    "target_id": 35,
+    "strength": 6
+   },
+   {
+    "source_id": 23,
+    "target_id": 34,
+    "strength": 4
+   },
+   {
+    "source_id": 23,
+    "target_id": 31,
+    "strength": 4
+   },
+   {
+    "source_id": 13,
+    "target_id": 23,
+    "strength": 2
+   },
+   {
+    "source_id": 23,
+    "target_id": 24,
+    "strength": 2
+   },
+   {
+    "source_id": 19,
+    "target_id": 43,
+    "strength": 4
+   },
+   {
+    "source_id": 19,
+    "target_id": 20,
+    "strength": 2
+   },
+   {
+    "source_id": 19,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 19,
+    "target_id": 36,
+    "strength": 2
+   },
+   {
+    "source_id": 19,
+    "target_id": 29,
+    "strength": 4
+   },
+   {
+    "source_id": 19,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 16,
+    "target_id": 19,
+    "strength": 4
+   },
+   {
+    "source_id": 12,
+    "target_id": 19,
+    "strength": 4
+   },
+   {
+    "source_id": 19,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 5,
+    "target_id": 19,
+    "strength": 2
+   },
+   {
+    "source_id": 19,
+    "target_id": 41,
+    "strength": 6
+   },
+   {
+    "source_id": 39,
+    "target_id": 43,
+    "strength": 8
+   },
+   {
+    "source_id": 25,
+    "target_id": 43,
+    "strength": 4
+   },
+   {
+    "source_id": 32,
+    "target_id": 43,
+    "strength": 10
+   },
+   {
+    "source_id": 35,
+    "target_id": 43,
+    "strength": 6
+   },
+   {
+    "source_id": 20,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 12,
+    "target_id": 43,
+    "strength": 4
+   },
+   {
+    "source_id": 24,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 22,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 42,
+    "target_id": 43,
+    "strength": 2
+   },
+   {
+    "source_id": 41,
+    "target_id": 43,
+    "strength": 6
+   },
+   {
+    "source_id": 20,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 20,
+    "target_id": 35,
+    "strength": 4
+   },
+   {
+    "source_id": 12,
+    "target_id": 20,
+    "strength": 2
+   },
+   {
+    "source_id": 20,
+    "target_id": 24,
+    "strength": 2
+   },
+   {
+    "source_id": 13,
+    "target_id": 20,
+    "strength": 2
+   },
+   {
+    "source_id": 20,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 36,
+    "target_id": 47,
+    "strength": 14
+   },
+   {
+    "source_id": 29,
+    "target_id": 47,
+    "strength": 6
+   },
+   {
+    "source_id": 7,
+    "target_id": 47,
+    "strength": 4
+   },
+   {
+    "source_id": 31,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 34,
+    "target_id": 47,
+    "strength": 8
+   },
+   {
+    "source_id": 24,
+    "target_id": 47,
+    "strength": 4
+   },
+   {
+    "source_id": 39,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 47,
+    "target_id": 48,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 47,
+    "strength": 6
+   },
+   {
+    "source_id": 41,
+    "target_id": 47,
+    "strength": 4
+   },
+   {
+    "source_id": 22,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 42,
+    "target_id": 47,
+    "strength": 2
+   },
+   {
+    "source_id": 29,
+    "target_id": 36,
+    "strength": 6
+   },
+   {
+    "source_id": 7,
+    "target_id": 36,
+    "strength": 4
+   },
+   {
+    "source_id": 31,
+    "target_id": 36,
+    "strength": 4
+   },
+   {
+    "source_id": 34,
+    "target_id": 36,
+    "strength": 10
+   },
+   {
+    "source_id": 24,
+    "target_id": 36,
+    "strength": 2
+   },
+   {
+    "source_id": 36,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 36,
+    "strength": 2
+   },
+   {
+    "source_id": 36,
+    "target_id": 48,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 36,
+    "strength": 6
+   },
+   {
+    "source_id": 36,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 22,
+    "target_id": 36,
+    "strength": 6
+   },
+   {
+    "source_id": 36,
+    "target_id": 41,
+    "strength": 4
+   },
+   {
+    "source_id": 25,
+    "target_id": 29,
+    "strength": 2
+   },
+   {
+    "source_id": 29,
+    "target_id": 39,
+    "strength": 6
+   },
+   {
+    "source_id": 16,
+    "target_id": 29,
+    "strength": 2
+   },
+   {
+    "source_id": 5,
+    "target_id": 29,
+    "strength": 2
+   },
+   {
+    "source_id": 21,
+    "target_id": 29,
+    "strength": 6
+   },
+   {
+    "source_id": 16,
+    "target_id": 25,
+    "strength": 2
+   },
+   {
+    "source_id": 25,
+    "target_id": 39,
+    "strength": 28
+   },
+   {
+    "source_id": 24,
+    "target_id": 25,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 25,
+    "strength": 4
+   },
+   {
+    "source_id": 25,
+    "target_id": 41,
+    "strength": 4
+   },
+   {
+    "source_id": 12,
+    "target_id": 25,
+    "strength": 2
+   },
+   {
+    "source_id": 14,
+    "target_id": 25,
+    "strength": 8
+   },
+   {
+    "source_id": 25,
+    "target_id": 26,
+    "strength": 6
+   },
+   {
+    "source_id": 25,
+    "target_id": 42,
+    "strength": 2
+   },
+   {
+    "source_id": 13,
+    "target_id": 25,
+    "strength": 2
+   },
+   {
+    "source_id": 25,
+    "target_id": 32,
+    "strength": 4
+   },
+   {
+    "source_id": 16,
+    "target_id": 35,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 16,
+    "strength": 6
+   },
+   {
+    "source_id": 15,
+    "target_id": 16,
+    "strength": 2
+   },
+   {
+    "source_id": 16,
+    "target_id": 21,
+    "strength": 8
+   },
+   {
+    "source_id": 16,
+    "target_id": 24,
+    "strength": 8
+   },
+   {
+    "source_id": 5,
+    "target_id": 16,
+    "strength": 6
+   },
+   {
+    "source_id": 6,
+    "target_id": 16,
+    "strength": 4
+   },
+   {
+    "source_id": 16,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 16,
+    "target_id": 39,
+    "strength": 10
+   },
+   {
+    "source_id": 16,
+    "target_id": 45,
+    "strength": 6
+   },
+   {
+    "source_id": 16,
+    "target_id": 26,
+    "strength": 2
+   },
+   {
+    "source_id": 16,
+    "target_id": 40,
+    "strength": 2
+   },
+   {
+    "source_id": 16,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 11,
+    "target_id": 41,
+    "strength": 10
+   },
+   {
+    "source_id": 11,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 11,
+    "target_id": 22,
+    "strength": 4
+   },
+   {
+    "source_id": 11,
+    "target_id": 48,
+    "strength": 6
+   },
+   {
+    "source_id": 11,
+    "target_id": 27,
+    "strength": 12
+   },
+   {
+    "source_id": 11,
+    "target_id": 30,
+    "strength": 2
+   },
+   {
+    "source_id": 11,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 11,
+    "target_id": 13,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 11,
+    "strength": 2
+   },
+   {
+    "source_id": 11,
+    "target_id": 18,
+    "strength": 4
+   },
+   {
+    "source_id": 21,
+    "target_id": 39,
+    "strength": 4
+   },
+   {
+    "source_id": 6,
+    "target_id": 39,
+    "strength": 4
+   },
+   {
+    "source_id": 13,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 24,
+    "target_id": 39,
+    "strength": 4
+   },
+   {
+    "source_id": 3,
+    "target_id": 39,
+    "strength": 4
+   },
+   {
+    "source_id": 39,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 12,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 35,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 14,
+    "target_id": 39,
+    "strength": 6
+   },
+   {
+    "source_id": 26,
+    "target_id": 39,
+    "strength": 8
+   },
+   {
+    "source_id": 39,
+    "target_id": 48,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 39,
+    "strength": 4
+   },
+   {
+    "source_id": 22,
+    "target_id": 39,
+    "strength": 2
+   },
+   {
+    "source_id": 32,
+    "target_id": 39,
+    "strength": 10
+   },
+   {
+    "source_id": 7,
+    "target_id": 46,
+    "strength": 4
+   },
+   {
+    "source_id": 31,
+    "target_id": 46,
+    "strength": 2
+   },
+   {
+    "source_id": 6,
+    "target_id": 46,
+    "strength": 2
+   },
+   {
+    "source_id": 45,
+    "target_id": 46,
+    "strength": 2
+   },
+   {
+    "source_id": 7,
+    "target_id": 31,
+    "strength": 10
+   },
+   {
+    "source_id": 7,
+    "target_id": 34,
+    "strength": 10
+   },
+   {
+    "source_id": 7,
+    "target_id": 42,
+    "strength": 2
+   },
+   {
+    "source_id": 7,
+    "target_id": 22,
+    "strength": 8
+   },
+   {
+    "source_id": 1,
+    "target_id": 7,
+    "strength": 4
+   },
+   {
+    "source_id": 7,
+    "target_id": 38,
+    "strength": 8
+   },
+   {
+    "source_id": 7,
+    "target_id": 30,
+    "strength": 12
+   },
+   {
+    "source_id": 31,
+    "target_id": 34,
+    "strength": 10
+   },
+   {
+    "source_id": 31,
+    "target_id": 35,
+    "strength": 4
+   },
+   {
+    "source_id": 22,
+    "target_id": 31,
+    "strength": 4
+   },
+   {
+    "source_id": 31,
+    "target_id": 41,
+    "strength": 8
+   },
+   {
+    "source_id": 17,
+    "target_id": 31,
+    "strength": 4
+   },
+   {
+    "source_id": 31,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 31,
+    "strength": 2
+   },
+   {
+    "source_id": 31,
+    "target_id": 38,
+    "strength": 4
+   },
+   {
+    "source_id": 30,
+    "target_id": 31,
+    "strength": 6
+   },
+   {
+    "source_id": 3,
+    "target_id": 31,
+    "strength": 2
+   },
+   {
+    "source_id": 34,
+    "target_id": 35,
+    "strength": 4
+   },
+   {
+    "source_id": 34,
+    "target_id": 48,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 34,
+    "strength": 8
+   },
+   {
+    "source_id": 34,
+    "target_id": 42,
+    "strength": 2
+   },
+   {
+    "source_id": 22,
+    "target_id": 34,
+    "strength": 6
+   },
+   {
+    "source_id": 3,
+    "target_id": 34,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 34,
+    "strength": 2
+   },
+   {
+    "source_id": 34,
+    "target_id": 38,
+    "strength": 4
+   },
+   {
+    "source_id": 30,
+    "target_id": 34,
+    "strength": 2
+   },
+   {
+    "source_id": 34,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 5,
+    "target_id": 21,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 42,
+    "strength": 6
+   },
+   {
+    "source_id": 5,
+    "target_id": 45,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 17,
+    "strength": 2
+   },
+   {
+    "source_id": 5,
+    "target_id": 50,
+    "strength": 2
+   },
+   {
+    "source_id": 5,
+    "target_id": 13,
+    "strength": 2
+   },
+   {
+    "source_id": 5,
+    "target_id": 12,
+    "strength": 2
+   },
+   {
+    "source_id": 5,
+    "target_id": 14,
+    "strength": 4
+   },
+   {
+    "source_id": 5,
+    "target_id": 26,
+    "strength": 4
+   },
+   {
+    "source_id": 21,
+    "target_id": 24,
+    "strength": 6
+   },
+   {
+    "source_id": 6,
+    "target_id": 21,
+    "strength": 6
+   },
+   {
+    "source_id": 24,
+    "target_id": 35,
+    "strength": 6
+   },
+   {
+    "source_id": 3,
+    "target_id": 24,
+    "strength": 4
+   },
+   {
+    "source_id": 24,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 24,
+    "target_id": 33,
+    "strength": 4
+   },
+   {
+    "source_id": 12,
+    "target_id": 24,
+    "strength": 4
+   },
+   {
+    "source_id": 24,
+    "target_id": 32,
+    "strength": 2
+   },
+   {
+    "source_id": 24,
+    "target_id": 48,
+    "strength": 2
+   },
+   {
+    "source_id": 6,
+    "target_id": 35,
+    "strength": 2
+   },
+   {
+    "source_id": 35,
+    "target_id": 45,
+    "strength": 2
+   },
+   {
+    "source_id": 12,
+    "target_id": 35,
+    "strength": 4
+   },
+   {
+    "source_id": 32,
+    "target_id": 35,
+    "strength": 4
+   },
+   {
+    "source_id": 35,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 6,
+    "target_id": 45,
+    "strength": 2
+   },
+   {
+    "source_id": 6,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 6,
+    "target_id": 12,
+    "strength": 2
+   },
+   {
+    "source_id": 18,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 22,
+    "target_id": 41,
+    "strength": 12
+   },
+   {
+    "source_id": 22,
+    "target_id": 42,
+    "strength": 28
+   },
+   {
+    "source_id": 12,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 22,
+    "target_id": 30,
+    "strength": 6
+   },
+   {
+    "source_id": 1,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 22,
+    "strength": 12
+   },
+   {
+    "source_id": 13,
+    "target_id": 22,
+    "strength": 2
+   },
+   {
+    "source_id": 17,
+    "target_id": 22,
+    "strength": 6
+   },
+   {
+    "source_id": 17,
+    "target_id": 45,
+    "strength": 2
+   },
+   {
+    "source_id": 45,
+    "target_id": 50,
+    "strength": 4
+   },
+   {
+    "source_id": 42,
+    "target_id": 45,
+    "strength": 2
+   },
+   {
+    "source_id": 27,
+    "target_id": 45,
+    "strength": 8
+   },
+   {
+    "source_id": 14,
+    "target_id": 45,
+    "strength": 2
+   },
+   {
+    "source_id": 13,
+    "target_id": 27,
+    "strength": 10
+   },
+   {
+    "source_id": 13,
+    "target_id": 15,
+    "strength": 2
+   },
+   {
+    "source_id": 13,
+    "target_id": 18,
+    "strength": 4
+   },
+   {
+    "source_id": 13,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 13,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 13,
+    "strength": 2
+   },
+   {
+    "source_id": 12,
+    "target_id": 13,
+    "strength": 2
+   },
+   {
+    "source_id": 18,
+    "target_id": 41,
+    "strength": 8
+   },
+   {
+    "source_id": 18,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 18,
+    "target_id": 30,
+    "strength": 8
+   },
+   {
+    "source_id": 18,
+    "target_id": 27,
+    "strength": 6
+   },
+   {
+    "source_id": 8,
+    "target_id": 18,
+    "strength": 2
+   },
+   {
+    "source_id": 41,
+    "target_id": 42,
+    "strength": 48
+   },
+   {
+    "source_id": 3,
+    "target_id": 41,
+    "strength": 6
+   },
+   {
+    "source_id": 17,
+    "target_id": 41,
+    "strength": 16
+   },
+   {
+    "source_id": 1,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 41,
+    "target_id": 50,
+    "strength": 6
+   },
+   {
+    "source_id": 8,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 30,
+    "target_id": 41,
+    "strength": 16
+   },
+   {
+    "source_id": 38,
+    "target_id": 41,
+    "strength": 4
+   },
+   {
+    "source_id": 32,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 27,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 12,
+    "target_id": 41,
+    "strength": 2
+   },
+   {
+    "source_id": 17,
+    "target_id": 42,
+    "strength": 30
+   },
+   {
+    "source_id": 1,
+    "target_id": 42,
+    "strength": 14
+   },
+   {
+    "source_id": 42,
+    "target_id": 50,
+    "strength": 14
+   },
+   {
+    "source_id": 8,
+    "target_id": 42,
+    "strength": 2
+   },
+   {
+    "source_id": 38,
+    "target_id": 42,
+    "strength": 6
+   },
+   {
+    "source_id": 30,
+    "target_id": 42,
+    "strength": 18
+   },
+   {
+    "source_id": 32,
+    "target_id": 42,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 42,
+    "strength": 4
+   },
+   {
+    "source_id": 27,
+    "target_id": 42,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 48,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 14,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 26,
+    "strength": 2
+   },
+   {
+    "source_id": 3,
+    "target_id": 8,
+    "strength": 2
+   },
+   {
+    "source_id": 1,
+    "target_id": 17,
+    "strength": 4
+   },
+   {
+    "source_id": 1,
+    "target_id": 30,
+    "strength": 8
+   },
+   {
+    "source_id": 1,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 1,
+    "target_id": 26,
+    "strength": 2
+   },
+   {
+    "source_id": 1,
+    "target_id": 40,
+    "strength": 6
+   },
+   {
+    "source_id": 12,
+    "target_id": 33,
+    "strength": 4
+   },
+   {
+    "source_id": 15,
+    "target_id": 33,
+    "strength": 2
+   },
+   {
+    "source_id": 32,
+    "target_id": 33,
+    "strength": 2
+   },
+   {
+    "source_id": 12,
+    "target_id": 32,
+    "strength": 2
+   },
+   {
+    "source_id": 12,
+    "target_id": 15,
+    "strength": 2
+   },
+   {
+    "source_id": 8,
+    "target_id": 50,
+    "strength": 2
+   },
+   {
+    "source_id": 8,
+    "target_id": 17,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 48,
+    "strength": 6
+   },
+   {
+    "source_id": 8,
+    "target_id": 26,
+    "strength": 2
+   },
+   {
+    "source_id": 8,
+    "target_id": 38,
+    "strength": 4
+   },
+   {
+    "source_id": 8,
+    "target_id": 27,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 32,
+    "strength": 4
+   },
+   {
+    "source_id": 15,
+    "target_id": 48,
+    "strength": 2
+   },
+   {
+    "source_id": 15,
+    "target_id": 17,
+    "strength": 2
+   },
+   {
+    "source_id": 26,
+    "target_id": 48,
+    "strength": 10
+   },
+   {
+    "source_id": 38,
+    "target_id": 48,
+    "strength": 2
+   },
+   {
+    "source_id": 17,
+    "target_id": 50,
+    "strength": 10
+   },
+   {
+    "source_id": 17,
+    "target_id": 30,
+    "strength": 4
+   },
+   {
+    "source_id": 30,
+    "target_id": 38,
+    "strength": 4
+   },
+   {
+    "source_id": 26,
+    "target_id": 38,
+    "strength": 2
+   },
+   {
+    "source_id": 14,
+    "target_id": 27,
+    "strength": 4
+   },
+   {
+    "source_id": 26,
+    "target_id": 27,
+    "strength": 4
+   },
+   {
+    "source_id": 14,
+    "target_id": 26,
+    "strength": 26
+   },
+   {
+    "source_id": 14,
+    "target_id": 40,
+    "strength": 2
+   },
+   {
+    "source_id": 26,
+    "target_id": 40,
+    "strength": 2
+   }
+  ]
+ },
+ "info": {
+  "title": "上嶺皮村 詞語共現網絡（±7・放寬版）",
+  "description": "v3 清理版（移除虛詞與人名，地名保留）；節點=前50高頻詞（頻次≥2，權重=原始頻次）；邊=±7詞窗口共現≥2（強度=共現次數）；Louvain分群/force-directed佈局（seed=42）。資料來源：T03田野筆記（Voyant Collocates 分析）。"
+ }
+}
