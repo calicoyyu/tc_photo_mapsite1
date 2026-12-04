@@ -150,6 +150,10 @@
                 transform: translateY(32px);
             }
         }
+        /* 小遊戲視窗畫布在大螢幕下限制顯示寬度：降低每幀合成面積 (內部解析度不變) */
+        .z-50 canvas {
+            max-width: 560px;
+        }
     </style>
 </head>
 <body class="w-screen h-screen overflow-hidden">
@@ -270,6 +274,13 @@
                 <!-- 2 欄場景網格 -->
                 <div class="grid grid-cols-2 gap-2" id="scenes-container">
                     <!-- 由 JS 渲染 -->
+                </div>
+
+                <!-- 圖形加速小提示 (可關閉，關一次全部記住) -->
+                <div class="hw-tip mt-2 flex items-start gap-1.5 bg-amber-400/10 border border-amber-300/40 px-2 py-1.5 text-[10px] text-amber-200/90 leading-snug">
+                    <span class="shrink-0">💡</span>
+                    <span class="flex-1">溫馨提示：在瀏覽器「設定 → 系統」開啟<b class="text-amber-200">使用圖形加速</b>（硬體加速）並重新啟動瀏覽器，場景與小遊戲會更流暢喔～</span>
+                    <button class="hw-tip-close shrink-0 text-amber-300/70 hover:text-amber-200 cursor-pointer">✕</button>
                 </div>
             </section>
 
@@ -3027,8 +3038,29 @@
                 this.drawStrawberry(px + 10, py - 2);
             }
 
-            animate() {
-                this.tick++;
+            animate(now) {
+                const ts = (now === undefined) ? performance.now() : now;
+                // 有小遊戲 modal 開啟時暫停主場景重繪 (省下雙 canvas 每幀同時重繪的效能；白噪音不受影響)
+                if (document.querySelector('.z-50.flex:not(.hidden)')) {
+                    this.lastFrame = ts;   // 凍結時鐘，恢復時不追幀
+                    requestAnimationFrame((t2) => this.animate(t2));
+                    return;
+                }
+                // 時間補償：fps 低時 tick 每幀多走幾步，動畫速度維持恆定 (以 60fps 為基準)
+                if (this.lastFrame === undefined) {
+                    this.lastFrame = ts;
+                    this.frameAcc = (this.frameAcc || 0) + 1;   // 首幀必畫
+                } else {
+                    this.frameAcc += Math.min(50, ts - this.lastFrame) / 16.67;
+                }
+                this.lastFrame = ts;
+                const steps = Math.floor(this.frameAcc);
+                if (steps > 0) this.frameAcc -= steps;
+                if (steps <= 0) {
+                    requestAnimationFrame((t2) => this.animate(t2));
+                    return;
+                }
+                this.tick += steps;
                 this.hitSpots = [];
                 const id = this.sceneObj.id;
                 const fnMap = {
@@ -3090,7 +3122,7 @@
                     this.rect(sp.x, sp.y + sp.h - 1, 5, 1, c); this.rect(sp.x, sp.y + sp.h - 5, 1, 5, c);
                     this.rect(sp.x + sp.w - 5, sp.y + sp.h - 1, 5, 1, c); this.rect(sp.x + sp.w - 1, sp.y + sp.h - 5, 1, 5, c);
                 }
-                requestAnimationFrame(() => this.animate());
+                requestAnimationFrame((ts2) => this.animate(ts2));
             }
 
             /* --- 27 個動態像素場景繪製函式 --- */
@@ -7022,11 +7054,10 @@
                 this.cv = canvas;
                 this.ctx = canvas.getContext('2d');
                 this.w = 320; this.h = 180;
-                // 內部分辨率 x2 (邏輯座標不變)：文字與細節更清晰
-                canvas.width = this.w * 2;
-                canvas.height = this.h * 2;
+                // 內部分辨率 1x (與邏輯座標 1:1)：光柵化面積最小、瀏覽器最順
+                canvas.width = this.w;
+                canvas.height = this.h;
                 this.ctx.imageSmoothingEnabled = false;
-                this.ctx.scale(2, 2);
                 this.running = false;
                 this.keys = {};
                 this.pointerX = null;
@@ -7390,11 +7421,10 @@
                 this.cv = canvas;
                 this.ctx = canvas.getContext('2d');
                 this.w = 320; this.h = 180;
-                // 內部分辨率 x2：像素方塊照樣一格卡到底，但文字與細節以雙倍密度渲染不再糊
-                canvas.width = this.w * 2;
-                canvas.height = this.h * 2;
+                // 內部分辨率 1x (與邏輯座標 1:1)：光柵化面積最小、瀏覽器最順
+                canvas.width = this.w;
+                canvas.height = this.h;
                 this.ctx.imageSmoothingEnabled = false;
-                this.ctx.scale(2, 2);
                 this.running = false;
                 this.zones = [];
                 this.heartP = [];
@@ -7422,12 +7452,25 @@
             }
             loop() {
                 if (!this.running) return;
-                this.t++;
-                this.update();
-                this.draw();
+                // 時間補償：fps 低時 t 每幀多走幾步，動畫速度維持恆定 (60fps 為基準)
+                const now = performance.now();
+                if (this.last === undefined) {
+                    this.last = now;
+                    this.acc = (this.acc || 0) + 1;   // 首幀必畫
+                } else {
+                    this.acc += Math.min(50, now - this.last) / 16.67;
+                }
+                this.last = now;
+                const steps = Math.floor(this.acc);
+                if (steps > 0) {
+                    this.acc -= steps;
+                    this.t += steps;
+                    this.update();
+                    this.draw();
+                }
                 this.raf = requestAnimationFrame(() => this.loop());
             }
-            start() { this.reset(); this.running = true; this.t = 0; this.loop(); }
+            start() { this.reset(); this.running = true; this.t = 0; this.last = undefined; this.loop(); }
             stop() { this.running = false; cancelAnimationFrame(this.raf); }
             addHearts(x, y, n = 5) {
                 for (let i = 0; i < n; i++) this.heartP.push({ x, y, vx: (Math.random() - 0.5) * 0.8, vy: -0.7 - Math.random() * 0.6, life: 34 });
@@ -10502,6 +10545,26 @@
             if (zenInstances.ink.running) document.getElementById('ink-score').textContent = zenInstances.ink.totalDots;
             if (zenInstances.garden.running) document.getElementById('garden-score').textContent = zenInstances.garden.watered;
         }, 200);
+
+        // 圖形加速小提示：注入各小遊戲視窗 (場景頁的直接寫在 HTML)；關一次全部收起並記住
+        const HW_TIP_KEY = 'pixelHwTipDismissed';
+        const hwTipClass = 'hw-tip mt-1.5 flex items-start gap-1.5 bg-amber-400/10 border border-amber-300/40 px-2 py-1.5 text-[10px] text-amber-200/90 leading-snug';
+        const hwTipHTML = `<span class="shrink-0">💡</span><span class="flex-1">溫馨提示：在瀏覽器「設定 → 系統」開啟<b class="text-amber-200">使用圖形加速</b>（硬體加速）並重新啟動瀏覽器，小遊戲會更流暢喔～</span><button class="hw-tip-close shrink-0 text-amber-300/70 hover:text-amber-200 cursor-pointer">✕</button>`;
+        const dismissHwTip = () => {
+            try { localStorage.setItem(HW_TIP_KEY, '1'); } catch (e) {}
+            document.querySelectorAll('.hw-tip').forEach(t => t.remove());
+        };
+        ['surf', 'cook', 'brew', 'bubble', 'fog', 'firefly', 'coin', 'soda', 'const', 'vacuum', 'sand', 'boat', 'chick', 'catcafe', 'ink', 'garden'].forEach(id => {
+            const modal = document.getElementById(id + '-modal');
+            const panel = modal && modal.firstElementChild;
+            if (!panel) return;
+            const tip = document.createElement('div');
+            tip.className = hwTipClass;
+            tip.innerHTML = hwTipHTML;
+            panel.appendChild(tip);
+        });
+        document.querySelectorAll('.hw-tip-close').forEach(btn => btn.addEventListener('click', (e) => { e.stopPropagation(); dismissHwTip(); }));
+        try { if (localStorage.getItem(HW_TIP_KEY)) dismissHwTip(); } catch (e) {}
 
         // 初始化
         selectScene('rainy_window', false);
