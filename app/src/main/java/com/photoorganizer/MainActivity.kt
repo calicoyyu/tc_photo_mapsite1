@@ -9,8 +9,11 @@ import android.os.Build
 import android.os.Bundle
 import android.provider.MediaStore
 import android.util.Size
+import android.view.GestureDetector
 import android.view.MotionEvent
+import android.view.ScaleGestureDetector
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.TextView
@@ -46,8 +49,18 @@ class MainActivity : AppCompatActivity() {
     private val history = mutableListOf<Pair<PhotoItem, Decision>>()
     private var currentIndex = 0
 
+    // 滑動與縮放狀態
     private var downX = 0f
     private var downY = 0f
+    private var lastTouchX = 0f
+    private var lastTouchY = 0f
+    private var scaleFactor = 1f
+    private var panX = 0f
+    private var panY = 0f
+    private var wasMultiTouch = false
+
+    private lateinit var scaleDetector: ScaleGestureDetector
+    private lateinit var gestureDetector: GestureDetector
 
     private val permissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestPermission()
@@ -71,6 +84,9 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // 限制放大時不超出卡片區域
+        findViewById<ViewGroup>(R.id.cardContainer).clipChildren = true
+
         ivPhoto = findViewById(R.id.ivPhoto)
         tvProgress = findViewById(R.id.tvProgress)
         tvFreedSpace = findViewById(R.id.tvFreedSpace)
@@ -84,7 +100,7 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btnUndo).setOnClickListener { undoLast() }
         btnTrashAll.setOnClickListener { executeTrashRequest() }
 
-        setupSwipeGesture()
+        setupTouchAndZoom()
         checkPermissionAndLoad()
     }
 
@@ -140,6 +156,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showCurrentPhoto() {
+        resetZoom(animate = false)
         updateStats()
         if (currentIndex >= photos.size) {
             ivPhoto.setImageDrawable(null)
@@ -215,57 +232,151 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun applyZoomTransform() {
+        val maxPanX = (ivPhoto.width * (scaleFactor - 1f)) / 2f
+        val maxPanY = (ivPhoto.height * (scaleFactor - 1f)) / 2f
+        panX = panX.coerceIn(-maxPanX, maxPanX)
+        panY = panY.coerceIn(-maxPanY, maxPanY)
+
+        ivPhoto.scaleX = scaleFactor
+        ivPhoto.scaleY = scaleFactor
+        ivPhoto.translationX = panX
+        ivPhoto.translationY = panY
+        ivPhoto.rotation = 0f
+    }
+
+    private fun resetZoom(animate: Boolean) {
+        scaleFactor = 1f
+        panX = 0f
+        panY = 0f
+        tvSwipeHint.visibility = View.GONE
+        if (animate) {
+            ivPhoto.animate()
+                .scaleX(1f).scaleY(1f)
+                .translationX(0f).translationY(0f)
+                .rotation(0f)
+                .setDuration(150)
+                .start()
+        } else {
+            ivPhoto.scaleX = 1f
+            ivPhoto.scaleY = 1f
+            ivPhoto.translationX = 0f
+            ivPhoto.translationY = 0f
+            ivPhoto.rotation = 0f
+        }
+    }
+
     @SuppressLint("ClickableViewAccessibility")
-    private fun setupSwipeGesture() {
+    private fun setupTouchAndZoom() {
+        scaleDetector = ScaleGestureDetector(
+            this,
+            object : ScaleGestureDetector.SimpleOnScaleGestureListener() {
+                override fun onScale(detector: ScaleGestureDetector): Boolean {
+                    scaleFactor = (scaleFactor * detector.scaleFactor).coerceIn(1f, 4f)
+                    tvSwipeHint.visibility = View.GONE
+                    applyZoomTransform()
+                    return true
+                }
+            }
+        )
+
+        gestureDetector = GestureDetector(
+            this,
+            object : GestureDetector.SimpleOnGestureListener() {
+                override fun onDoubleTap(e: MotionEvent): Boolean {
+                    if (scaleFactor > 1.05f) {
+                        resetZoom(animate = true)
+                    } else {
+                        scaleFactor = 2.5f
+                        panX = 0f
+                        panY = 0f
+                        ivPhoto.animate()
+                            .scaleX(scaleFactor).scaleY(scaleFactor)
+                            .translationX(0f).translationY(0f)
+                            .rotation(0f)
+                            .setDuration(180)
+                            .start()
+                    }
+                    return true
+                }
+            }
+        )
+
         ivPhoto.setOnTouchListener { view, event ->
-            when (event.action) {
+            scaleDetector.onTouchEvent(event)
+            gestureDetector.onTouchEvent(event)
+
+            if (event.pointerCount > 1) {
+                wasMultiTouch = true
+                tvSwipeHint.visibility = View.GONE
+                return@setOnTouchListener true
+            }
+
+            when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
                     downX = event.rawX
                     downY = event.rawY
-                    true
+                    lastTouchX = event.rawX
+                    lastTouchY = event.rawY
+                    wasMultiTouch = false
                 }
                 MotionEvent.ACTION_MOVE -> {
-                    val dx = event.rawX - downX
-                    val dy = event.rawY - downY
-                    view.translationX = dx
-                    view.translationY = dy * 0.3f
-                    view.rotation = dx * 0.03f
+                    if (wasMultiTouch || scaleDetector.isInProgress) return@setOnTouchListener true
 
-                    when {
-                        dx > 120 -> {
-                            tvSwipeHint.text = "保留"
-                            tvSwipeHint.setTextColor(0xFF4CAF50.toInt())
-                            tvSwipeHint.visibility = View.VISIBLE
+                    if (scaleFactor > 1.05f) {
+                        // 放大狀態：單指拖曳平移檢視細節
+                        panX += event.rawX - lastTouchX
+                        panY += event.rawY - lastTouchY
+                        lastTouchX = event.rawX
+                        lastTouchY = event.rawY
+                        applyZoomTransform()
+                    } else {
+                        // 一般狀態：左右滑保留/淘汰、上滑跳過
+                        val dx = event.rawX - downX
+                        val dy = event.rawY - downY
+                        view.translationX = dx
+                        view.translationY = dy * 0.3f
+                        view.rotation = dx * 0.03f
+
+                        when {
+                            dx > 120 -> {
+                                tvSwipeHint.text = "保留"
+                                tvSwipeHint.setTextColor(0xFF4CAF50.toInt())
+                                tvSwipeHint.visibility = View.VISIBLE
+                            }
+                            dx < -120 -> {
+                                tvSwipeHint.text = "淘汰"
+                                tvSwipeHint.setTextColor(0xFFE53935.toInt())
+                                tvSwipeHint.visibility = View.VISIBLE
+                            }
+                            dy < -160 && abs(dx) < 120 -> {
+                                tvSwipeHint.text = "跳過"
+                                tvSwipeHint.setTextColor(0xFFFF9800.toInt())
+                                tvSwipeHint.visibility = View.VISIBLE
+                            }
+                            else -> tvSwipeHint.visibility = View.GONE
                         }
-                        dx < -120 -> {
-                            tvSwipeHint.text = "淘汰"
-                            tvSwipeHint.setTextColor(0xFFE53935.toInt())
-                            tvSwipeHint.visibility = View.VISIBLE
-                        }
-                        dy < -160 && abs(dx) < 120 -> {
-                            tvSwipeHint.text = "跳過"
-                            tvSwipeHint.setTextColor(0xFFFF9800.toInt())
-                            tvSwipeHint.visibility = View.VISIBLE
-                        }
-                        else -> tvSwipeHint.visibility = View.GONE
                     }
-                    true
                 }
                 MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
-                    val dx = event.rawX - downX
-                    val dy = event.rawY - downY
-                    tvSwipeHint.visibility = View.GONE
-                    view.animate().translationX(0f).translationY(0f).rotation(0f).setDuration(150).start()
+                    if (scaleFactor <= 1.05f && !wasMultiTouch) {
+                        val dx = event.rawX - downX
+                        val dy = event.rawY - downY
+                        tvSwipeHint.visibility = View.GONE
+                        view.animate().translationX(0f).translationY(0f).rotation(0f).setDuration(150).start()
 
-                    when {
-                        dx > 180 -> decideCurrent(Decision.KEEP)
-                        dx < -180 -> decideCurrent(Decision.DELETE)
-                        dy < -200 && abs(dx) < 150 -> decideCurrent(Decision.SKIP)
+                        when {
+                            dx > 180 -> decideCurrent(Decision.KEEP)
+                            dx < -180 -> decideCurrent(Decision.DELETE)
+                            dy < -200 && abs(dx) < 150 -> decideCurrent(Decision.SKIP)
+                        }
+                    } else if (scaleFactor <= 1.05f) {
+                        resetZoom(animate = true)
                     }
-                    true
+                    wasMultiTouch = false
                 }
-                else -> false
             }
+            true
         }
     }
 }
