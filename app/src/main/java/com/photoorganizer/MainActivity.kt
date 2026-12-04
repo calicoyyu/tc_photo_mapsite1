@@ -20,6 +20,7 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.IntentSenderRequest
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import java.util.concurrent.Executors
@@ -29,7 +30,8 @@ data class PhotoItem(
     val id: Long,
     val uri: Uri,
     val name: String,
-    val sizeBytes: Long
+    val sizeBytes: Long,
+    val folder: String
 )
 
 enum class Decision { KEEP, DELETE, SKIP }
@@ -42,12 +44,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tvPhotoInfo: TextView
     private lateinit var tvSwipeHint: TextView
     private lateinit var btnTrashAll: Button
+    private lateinit var btnFolderFilter: Button
 
     private val executor = Executors.newSingleThreadExecutor()
+    private val allPhotos = mutableListOf<PhotoItem>()
     private val photos = mutableListOf<PhotoItem>()
     private val trashList = mutableListOf<PhotoItem>()
     private val history = mutableListOf<Pair<PhotoItem, Decision>>()
     private var currentIndex = 0
+    private var selectedFolder: String? = null // null 代表「全部照片」
 
     // 滑動與縮放狀態
     private var downX = 0f
@@ -73,6 +78,8 @@ class MainActivity : AppCompatActivity() {
         ActivityResultContracts.StartIntentSenderForResult()
     ) { result ->
         if (result.resultCode == RESULT_OK) {
+            val trashedIds = trashList.map { it.id }.toSet()
+            allPhotos.removeAll { it.id in trashedIds }
             val count = trashList.size
             trashList.clear()
             updateStats()
@@ -84,7 +91,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
-        // 限制放大時不超出卡片區域
         findViewById<ViewGroup>(R.id.cardContainer).clipChildren = true
 
         ivPhoto = findViewById(R.id.ivPhoto)
@@ -93,12 +99,14 @@ class MainActivity : AppCompatActivity() {
         tvPhotoInfo = findViewById(R.id.tvPhotoInfo)
         tvSwipeHint = findViewById(R.id.tvSwipeHint)
         btnTrashAll = findViewById(R.id.btnTrashAll)
+        btnFolderFilter = findViewById(R.id.btnFolderFilter)
 
         findViewById<Button>(R.id.btnDelete).setOnClickListener { decideCurrent(Decision.DELETE) }
         findViewById<Button>(R.id.btnKeep).setOnClickListener { decideCurrent(Decision.KEEP) }
         findViewById<Button>(R.id.btnSkip).setOnClickListener { decideCurrent(Decision.SKIP) }
         findViewById<Button>(R.id.btnUndo).setOnClickListener { undoLast() }
         btnTrashAll.setOnClickListener { executeTrashRequest() }
+        btnFolderFilter.setOnClickListener { showFolderPicker() }
 
         setupTouchAndZoom()
         checkPermissionAndLoad()
@@ -123,7 +131,8 @@ class MainActivity : AppCompatActivity() {
             val projection = arrayOf(
                 MediaStore.Images.Media._ID,
                 MediaStore.Images.Media.DISPLAY_NAME,
-                MediaStore.Images.Media.SIZE
+                MediaStore.Images.Media.SIZE,
+                MediaStore.Images.Media.BUCKET_DISPLAY_NAME
             )
             contentResolver.query(
                 MediaStore.Images.Media.EXTERNAL_CONTENT_URI,
@@ -135,24 +144,70 @@ class MainActivity : AppCompatActivity() {
                 val idCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media._ID)
                 val nameCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.DISPLAY_NAME)
                 val sizeCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.SIZE)
+                val bucketCol = cursor.getColumnIndexOrThrow(MediaStore.Images.Media.BUCKET_DISPLAY_NAME)
                 while (cursor.moveToNext()) {
                     val id = cursor.getLong(idCol)
                     val name = cursor.getString(nameCol) ?: "未命名"
                     val size = cursor.getLong(sizeCol)
+                    val folder = cursor.getString(bucketCol) ?: "其他"
                     val uri = ContentUris.withAppendedId(
                         MediaStore.Images.Media.EXTERNAL_CONTENT_URI, id
                     )
-                    list.add(PhotoItem(id, uri, name, size))
+                    list.add(PhotoItem(id, uri, name, size, folder))
                 }
             }
-            list.shuffle()
             runOnUiThread {
-                photos.clear()
-                photos.addAll(list)
-                currentIndex = 0
-                showCurrentPhoto()
+                allPhotos.clear()
+                allPhotos.addAll(list)
+                applyFolderFilter(null)
             }
         }
+    }
+
+    private fun showFolderPicker() {
+        if (allPhotos.isEmpty()) {
+            Toast.makeText(this, "相簿內沒有可篩選的照片", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val counts = allPhotos.groupingBy { it.folder }.eachCount()
+        val sortedFolders = counts.entries
+            .sortedByDescending { it.value }
+            .map { it.key }
+
+        val labels = mutableListOf("全部照片 (${allPhotos.size})")
+        sortedFolders.forEach { folder ->
+            labels.add("$folder (${counts[folder]})")
+        }
+
+        val checkedIndex = if (selectedFolder == null) 0
+        else sortedFolders.indexOf(selectedFolder) + 1
+
+        AlertDialog.Builder(this)
+            .setTitle("選擇要整理的相簿資料夾")
+            .setSingleChoiceItems(labels.toTypedArray(), checkedIndex) { dialog, which ->
+                val chosen = if (which == 0) null else sortedFolders[which - 1]
+                applyFolderFilter(chosen)
+                dialog.dismiss()
+            }
+            .setNegativeButton("取消", null)
+            .show()
+    }
+
+    private fun applyFolderFilter(folder: String?) {
+        selectedFolder = folder
+        val trashedIds = trashList.map { it.id }.toSet()
+        val filtered = allPhotos
+            .filter { (folder == null || it.folder == folder) && it.id !in trashedIds }
+            .shuffled()
+
+        photos.clear()
+        photos.addAll(filtered)
+        history.clear()
+        currentIndex = 0
+
+        val title = folder ?: "全部照片"
+        btnFolderFilter.text = "📁 $title (${photos.size}) ▼"
+        showCurrentPhoto()
     }
 
     private fun showCurrentPhoto() {
@@ -160,12 +215,12 @@ class MainActivity : AppCompatActivity() {
         updateStats()
         if (currentIndex >= photos.size) {
             ivPhoto.setImageDrawable(null)
-            tvPhotoInfo.text = "所有照片都已整理完畢！請點擊右上角「移至垃圾桶」完成清理。"
+            tvPhotoInfo.text = "此資料夾的照片已整理完畢！可切換其他資料夾，或點擊右上角「移至垃圾桶」。"
             return
         }
         val item = photos[currentIndex]
         val sizeMb = String.format("%.2f MB", item.sizeBytes / (1024.0 * 1024.0))
-        tvPhotoInfo.text = "${item.name}  •  $sizeMb"
+        tvPhotoInfo.text = "[${item.folder}] ${item.name}  •  $sizeMb"
 
         executor.execute {
             val bmp = try {
@@ -324,14 +379,12 @@ class MainActivity : AppCompatActivity() {
                     if (wasMultiTouch || scaleDetector.isInProgress) return@setOnTouchListener true
 
                     if (scaleFactor > 1.05f) {
-                        // 放大狀態：單指拖曳平移檢視細節
                         panX += event.rawX - lastTouchX
                         panY += event.rawY - lastTouchY
                         lastTouchX = event.rawX
                         lastTouchY = event.rawY
                         applyZoomTransform()
                     } else {
-                        // 一般狀態：左右滑保留/淘汰、上滑跳過
                         val dx = event.rawX - downX
                         val dy = event.rawY - downY
                         view.translationX = dx
