@@ -49,13 +49,40 @@
             position: fixed;
             inset: 0;
             width: 100vw;
-            height: 100vh;
+            height: 100dvh;
             object-fit: cover;
+            object-position: 50% 50%;
             z-index: 0;
             image-rendering: -moz-crisp-edges;
             image-rendering: -webkit-crisp-edges;
             image-rendering: pixelated;
             image-rendering: crisp-edges;
+        }
+        #pixel-canvas.view-contain {
+            object-fit: contain;
+            object-position: 50% 50%;
+        }
+        /* 全景滑動進度條 (僅滿版可滑動時顯示) */
+        #pan-indicator {
+            position: fixed;
+            bottom: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 96px;
+            height: 5px;
+            background: rgba(12, 16, 26, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            z-index: 25;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+        #pan-thumb {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            background: rgba(136, 192, 208, 0.85);
+            left: 0;
+            width: 30%;
         }
 
         /* 復古像素邊框與深色毛玻璃容器 */
@@ -161,6 +188,11 @@
     <!-- 動態像素藝術背景畫布 (固定 320x180 內部像素解析度) -->
     <canvas id="pixel-canvas" width="320" height="180"></canvas>
 
+    <!-- 滿版左右滑動位置指示條 (僅窄螢幕滿版模式顯示) -->
+    <div id="pan-indicator" class="opacity-0">
+        <div id="pan-thumb"></div>
+    </div>
+
     <!-- 頂部輕量提示 Toast -->
     <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 px-4 py-2 pixel-panel text-xs sm:text-sm font-medium text-sky-200 opacity-0 pointer-events-none transition-opacity duration-300 whitespace-nowrap">
         提示訊息
@@ -185,8 +217,16 @@
         </div>
     </div>
 
-    <!-- 右上角常駐控制鈕：收合面板 + 純享模式 -->
+    <!-- 右上角常駐控制鈕：全景/滿版 + 自動巡航 + 收合面板 + 純享模式 -->
     <div class="fixed top-4 right-4 z-40 flex items-center gap-2">
+        <button id="view-mode-btn" title="切換滿版滑動 / 全景完整顯示" class="hidden pixel-panel pixel-btn px-2.5 py-2 items-center gap-1 text-xs sm:text-sm text-slate-100 cursor-pointer">
+            <span id="view-mode-icon" class="text-sm leading-none">🖼️</span>
+            <span id="view-mode-label">全景</span>
+        </button>
+        <button id="auto-pan-btn" title="開關慢速自動巡航鏡頭" class="hidden pixel-panel pixel-btn px-2.5 py-2 items-center gap-1 text-xs sm:text-sm text-slate-100 cursor-pointer">
+            <span class="text-sm leading-none">🎥</span>
+            <span id="auto-pan-label">巡航</span>
+        </button>
         <button id="toggle-drawer-btn" title="展開/收合控制面板" class="pixel-panel pixel-btn px-3 py-2 flex items-center gap-1.5 text-xs sm:text-sm text-slate-100 cursor-pointer">
             <svg class="w-4 h-4 text-amber-300" viewBox="0 0 16 16" fill="currentColor">
                 <rect x="2" y="3" width="12" height="2"/>
@@ -2143,6 +2183,20 @@
                 this.sceneObj = SCENES[0];
                 this.tick = 0;
 
+                // 鏡頭平移與顯示模式狀態 (支援手機滿版左右滑動 + 自動巡航)
+                this.viewMode = 'cover';       // 'cover' | 'contain'
+                this.panX = 0.5;               // 0(最左) ~ 1(最右)
+                this.panVel = 0;
+                this.isPanning = false;
+                this.dragMoved = false;
+                this.dragStartX = 0;
+                this.dragStartY = 0;
+                this.lastPointerX = 0;
+                this.autoPan = false;
+                this.autoPanDir = 1;
+                this.lastUserPanTime = 0;
+                this.needAutoFocus = true;
+
                 // 寵物互動狀態
                 this.petBounds = null;
                 this.isHoveringPet = false;
@@ -2266,17 +2320,82 @@
                 }));
             }
 
-            // 計算 object-fit: cover 下的正確像素座標
-            getCanvasCoords(clientX, clientY) {
+            // 取得目前畫布縮放與可水平平移量
+            getViewportMetrics() {
                 const rect = this.canvas.getBoundingClientRect();
-                const scale = Math.max(rect.width / this.w, rect.height / this.h);
+                const isContain = this.viewMode === 'contain';
+                const scale = isContain
+                    ? Math.min(rect.width / this.w, rect.height / this.h)
+                    : Math.max(rect.width / this.w, rect.height / this.h);
                 const drawW = this.w * scale;
                 const drawH = this.h * scale;
-                const offsetX = (rect.width - drawW) / 2;
+                const overflowX = Math.max(0, drawW - rect.width);
+                const offsetX = isContain ? (rect.width - drawW) / 2 : -overflowX * this.panX;
                 const offsetY = (rect.height - drawH) / 2;
+                return { rect, scale, drawW, drawH, overflowX, offsetX, offsetY };
+            }
+
+            canPan() {
+                if (this.viewMode !== 'cover') return false;
+                return this.getViewportMetrics().overflowX > 8;
+            }
+
+            applyPan() {
+                this.panX = Math.max(0, Math.min(1, this.panX));
+                if (this.viewMode === 'cover') {
+                    this.canvas.style.objectPosition = `${(this.panX * 100).toFixed(2)}% 50%`;
+                } else {
+                    this.canvas.style.objectPosition = '50% 50%';
+                }
+                this.updatePanIndicator();
+            }
+
+            updatePanIndicator() {
+                const bar = document.getElementById('pan-indicator');
+                const thumb = document.getElementById('pan-thumb');
+                if (!bar || !thumb) return;
+                const m = this.getViewportMetrics();
+                const show = this.viewMode === 'cover' && m.overflowX > 8;
+                bar.classList.toggle('opacity-0', !show);
+                if (!show) return;
+                const ratio = Math.max(0.15, Math.min(1, m.rect.width / m.drawW));
+                thumb.style.width = `${(ratio * 100).toFixed(1)}%`;
+                thumb.style.left = `${(this.panX * (1 - ratio) * 100).toFixed(1)}%`;
+            }
+
+            setViewMode(mode) {
+                this.viewMode = mode;
+                this.canvas.classList.toggle('view-contain', mode === 'contain');
+                this.panVel = 0;
+                this.applyPan();
+            }
+
+            setAutoPan(enabled) {
+                this.autoPan = enabled;
+                if (enabled) this.lastUserPanTime = 0;
+            }
+
+            focusOnPet() {
+                if (!this.petBounds) return;
+                const m = this.getViewportMetrics();
+                if (m.overflowX <= 8) {
+                    this.panX = 0.5;
+                    this.applyPan();
+                    return;
+                }
+                const petCenterX = this.petBounds.x + this.petBounds.w / 2;
+                const desiredOffsetX = m.rect.width / 2 - petCenterX * m.scale;
+                this.panX = Math.max(0, Math.min(1, -desiredOffsetX / m.overflowX));
+                this.panVel = 0;
+                this.applyPan();
+            }
+
+            // 計算 object-fit: cover/contain 與水平平移下的正確像素座標
+            getCanvasCoords(clientX, clientY) {
+                const m = this.getViewportMetrics();
                 return {
-                    px: (clientX - rect.left - offsetX) / scale,
-                    py: (clientY - rect.top - offsetY) / scale
+                    px: (clientX - m.rect.left - m.offsetX) / m.scale,
+                    py: (clientY - m.rect.top - m.offsetY) / m.scale
                 };
             }
 
@@ -2286,8 +2405,57 @@
                 return px >= b.x - 6 && px <= b.x + b.w + 6 && py >= b.y - 6 && py <= b.y + b.h + 6;
             }
 
+            handleCanvasTap(clientX, clientY) {
+                const { px, py } = this.getCanvasCoords(clientX, clientY);
+                if (this.isHitPet(px, py)) {
+                    this.petHappyTimer = 50;
+                    const cx = this.petBounds.x + this.petBounds.w / 2;
+                    const cy = this.petBounds.y;
+                    if (this.sceneObj.petType === 'cat') {
+                        this.spawnHearts(cx, cy);
+                    } else {
+                        this.spawnNotes(cx, cy);
+                    }
+                    if (this.onPetClick) this.onPetClick(this.sceneObj);
+                    return;
+                }
+                // 場景互動物件點擊
+                const spot = this.hitSpots.find(sp => px >= sp.x && px <= sp.x + sp.w && py >= sp.y && py <= sp.y + sp.h);
+                if (spot && spot.action) spot.action();
+            }
+
             bindInteraction() {
-                this.canvas.addEventListener('mousemove', (e) => {
+                this.canvas.addEventListener('pointerdown', (e) => {
+                    if (e.button !== 0 && e.pointerType === 'mouse') return;
+                    this.isPanning = true;
+                    this.dragMoved = false;
+                    this.dragStartX = e.clientX;
+                    this.dragStartY = e.clientY;
+                    this.lastPointerX = e.clientX;
+                    this.panVel = 0;
+                    try { this.canvas.setPointerCapture(e.pointerId); } catch (err) {}
+                });
+
+                this.canvas.addEventListener('pointermove', (e) => {
+                    if (this.isPanning) {
+                        const dxTotal = e.clientX - this.dragStartX;
+                        const dyTotal = e.clientY - this.dragStartY;
+                        if (Math.hypot(dxTotal, dyTotal) > 8) this.dragMoved = true;
+
+                        if (this.dragMoved && this.canPan()) {
+                            const m = this.getViewportMetrics();
+                            const stepX = e.clientX - this.lastPointerX;
+                            const dPan = -stepX / m.overflowX;
+                            this.panX += dPan;
+                            this.panVel = dPan;
+                            this.lastUserPanTime = performance.now();
+                            this.applyPan();
+                        }
+                        this.lastPointerX = e.clientX;
+                        return;
+                    }
+
+                    // 滑鼠懸停偵測
                     const { px, py } = this.getCanvasCoords(e.clientX, e.clientY);
                     this.isHoveringPet = this.isHitPet(px, py);
                     this.hoverSpot = -1;
@@ -2296,27 +2464,21 @@
                             if (px >= sp.x && px <= sp.x + sp.w && py >= sp.y && py <= sp.y + sp.h) this.hoverSpot = i;
                         });
                     }
-                    this.canvas.style.cursor = (this.isHoveringPet || this.hoverSpot >= 0) ? 'pointer' : 'default';
+                    this.canvas.style.cursor = (this.isHoveringPet || this.hoverSpot >= 0)
+                        ? 'pointer'
+                        : (this.canPan() ? 'grab' : 'default');
                 });
 
-                this.canvas.addEventListener('click', (e) => {
-                    const { px, py } = this.getCanvasCoords(e.clientX, e.clientY);
-                    if (this.isHitPet(px, py)) {
-                        this.petHappyTimer = 50;
-                        const cx = this.petBounds.x + this.petBounds.w / 2;
-                        const cy = this.petBounds.y;
-                        if (this.sceneObj.petType === 'cat') {
-                            this.spawnHearts(cx, cy);
-                        } else {
-                            this.spawnNotes(cx, cy);
-                        }
-                        if (this.onPetClick) this.onPetClick(this.sceneObj);
-                        return;
+                const endPan = (e) => {
+                    if (!this.isPanning) return;
+                    const wasDrag = this.dragMoved;
+                    this.isPanning = false;
+                    if (!wasDrag && e.type === 'pointerup') {
+                        this.handleCanvasTap(e.clientX, e.clientY);
                     }
-                    // 場景互動物件點擊
-                    const spot = this.hitSpots.find(sp => px >= sp.x && px <= sp.x + sp.w && py >= sp.y && py <= sp.y + sp.h);
-                    if (spot && spot.action) spot.action();
-                });
+                };
+                this.canvas.addEventListener('pointerup', endPan);
+                this.canvas.addEventListener('pointercancel', endPan);
             }
 
             spawnHearts(x, y) {
@@ -2340,6 +2502,7 @@
             setScene(sceneObj) {
                 this.sceneObj = sceneObj;
                 this.petBounds = null;
+                this.needAutoFocus = true;
                 this.isHoveringPet = false;
                 this.petHappyTimer = 0;
                 this.hearts = [];
@@ -3121,6 +3284,27 @@
                     hourglass_dragon: () => this.drawHourglassDragon()
                 };
                 if (fnMap[id]) fnMap[id]();
+
+                // 切換場景後自動對焦到動物夥伴所在位置
+                if (this.needAutoFocus && this.petBounds) {
+                    this.needAutoFocus = false;
+                    this.focusOnPet();
+                }
+
+                // 慣性滑動與慢速自動巡航鏡頭
+                if (!this.isPanning && this.canPan()) {
+                    if (Math.abs(this.panVel) > 0.0002) {
+                        this.panX += this.panVel;
+                        this.panVel *= Math.pow(0.90, steps);
+                        if (this.panX <= 0 || this.panX >= 1) this.panVel = 0;
+                        this.applyPan();
+                    } else if (this.autoPan && (ts - this.lastUserPanTime > 4000)) {
+                        this.panX += this.autoPanDir * 0.00065 * steps;
+                        if (this.panX >= 1) { this.panX = 1; this.autoPanDir = -1; }
+                        else if (this.panX <= 0) { this.panX = 0; this.autoPanDir = 1; }
+                        this.applyPan();
+                    }
+                }
 
                 // 統一渲染並清理星芒/火花粒子 (避免部分場景只塞不畫造成記憶體累積)
                 for (let i = this.wishSparks.length - 1; i >= 0; i--) {
@@ -7061,6 +7245,41 @@
             updateDrawerVisibility();
         });
 
+        // 手機/窄螢幕：全景與滿版切換 + 慢速自動巡航鏡頭
+        const viewModeBtn = document.getElementById('view-mode-btn');
+        const autoPanBtn = document.getElementById('auto-pan-btn');
+
+        function syncCameraButtons() {
+            const rect = pixelBg.canvas.getBoundingClientRect();
+            const isNarrow = (rect.width / Math.max(1, rect.height)) < (320 / 180) - 0.05;
+            viewModeBtn.classList.toggle('hidden', !isNarrow);
+            viewModeBtn.classList.toggle('flex', isNarrow);
+
+            const showAutoPan = isNarrow && pixelBg.viewMode === 'cover';
+            autoPanBtn.classList.toggle('hidden', !showAutoPan);
+            autoPanBtn.classList.toggle('flex', showAutoPan);
+            autoPanBtn.classList.toggle('active', pixelBg.autoPan);
+
+            document.getElementById('view-mode-label').textContent = pixelBg.viewMode === 'cover' ? '全景' : '滿版';
+            document.getElementById('view-mode-icon').textContent = pixelBg.viewMode === 'cover' ? '🖼️' : '🔍';
+            pixelBg.applyPan();
+        }
+
+        viewModeBtn.addEventListener('click', () => {
+            const next = pixelBg.viewMode === 'cover' ? 'contain' : 'cover';
+            pixelBg.setViewMode(next);
+            syncCameraButtons();
+            showToast(next === 'contain' ? '🖼️ 全景模式：完整顯示 320×180 畫面' : '🔍 滿版模式：手指可左右滑動瀏覽');
+        });
+
+        autoPanBtn.addEventListener('click', () => {
+            pixelBg.setAutoPan(!pixelBg.autoPan);
+            syncCameraButtons();
+            showToast(pixelBg.autoPan ? '🎥 已開啟慢速自動巡航（觸碰畫面即暫停）' : '已關閉自動巡航');
+        });
+
+        window.addEventListener('resize', () => syncCameraButtons());
+
         document.getElementById('zen-btn').addEventListener('click', () => {
             state.zenMode = !state.zenMode;
             updateDrawerVisibility();
@@ -10627,6 +10846,7 @@
         selectScene('rainy_window', false);
         renderPresets();
         renderTracks();
+        syncCameraButtons();
     </script>
 </body>
 </html>
