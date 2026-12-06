@@ -1955,51 +1955,325 @@ function paintOpera(ctx, W, H){
   applyPaperFinish(ctx, W, H, 77, 0.38);
 }
 
-/* 9. 堤岸街角咖啡店（t5a 越南放假日專畫）：斑駁法式鵝黃拱廊、綠百葉木窗、鐵藝花欄、滴漏咖啡與媽姐 */
+/* 9. 堤岸街角咖啡店（t5a 越南放假日專畫）：法式鵝黃拱廊、對開綠百葉木窗、簡潔花葉、大理石圓桌、藤椅與越式滴漏咖啡 */
 function paintCafe(ctx, W, H){
-  const r = makeRng(618);
-  const wall = ctx.createLinearGradient(0, 0, W, H);
-  wall.addColorStop(0, '#D4B882'); wall.addColorStop(0.55, '#BA985E'); wall.addColorStop(1, '#82623A');
-  ctx.fillStyle = wall; ctx.fillRect(0, 0, W, H);
-  weatherWall(ctx, 0, 0, W, H*0.66, 61, 0.9);
-  washBlob(ctx, W*0.78, H*0.20, W*0.32, H*0.34, '#FAF0CE', 0.44);
+  /* 1. 鵝黃粉牆與午後斜陽 */
+  const wall = ctx.createLinearGradient(0, 0, W, H*0.72);
+  wall.addColorStop(0, '#E5CE9B');
+  wall.addColorStop(0.55, '#D1B177');
+  wall.addColorStop(1, '#AE8B56');
+  ctx.fillStyle = wall;
+  ctx.fillRect(0, 0, W, H*0.66);
+  weatherWall(ctx, 0, 0, W, H*0.66, 61, 0.48);
 
-  [W*0.09, W*0.35].forEach(wx=>{
-    ctx.fillStyle = '#334B3D';
-    ctx.fillRect(wx, H*0.14, W*0.18, H*0.44);
-    ctx.beginPath(); ctx.arc(wx + W*0.09, H*0.14, W*0.09, Math.PI, 0); ctx.fill();
-    ctx.strokeStyle = '#ECE0C6'; ctx.lineWidth = 3.5;
-    ctx.beginPath(); ctx.moveTo(wx, H*0.58); ctx.lineTo(wx, H*0.14); ctx.arc(wx + W*0.09, H*0.14, W*0.09, Math.PI, 0); ctx.lineTo(wx + W*0.18, H*0.58); ctx.closePath(); ctx.stroke();
-    ctx.strokeStyle = 'rgba(20,30,24,0.52)'; ctx.lineWidth = 1.3;
-    for (let ly = H*0.15; ly < H*0.56; ly += 7){
-      ctx.beginPath(); ctx.moveTo(wx+4, ly); ctx.lineTo(wx+W*0.18-4, ly); ctx.stroke();
+  const sunWash = ctx.createLinearGradient(0, 0, W*0.78, H*0.85);
+  sunWash.addColorStop(0, 'rgba(255,248,224,0.32)');
+  sunWash.addColorStop(0.55, 'rgba(255,242,208,0.08)');
+  sunWash.addColorStop(1, 'rgba(0,0,0,0)');
+  ctx.fillStyle = sunWash;
+  ctx.fillRect(0, 0, W, H);
+
+  /* 法式建築腰線與簷線 */
+  ctx.fillStyle = '#EFE3C8';
+  ctx.fillRect(0, H*0.04, W, 6);
+  ctx.fillStyle = 'rgba(72,50,28,0.20)';
+  ctx.fillRect(0, H*0.04 + 6, W, 3);
+  ctx.fillStyle = '#E8D8B8';
+  ctx.fillRect(0, H*0.61, W, 7);
+  inkLine(ctx, 0, H*0.61, W, H*0.61, 'rgba(64,46,28,0.26)', 1.1, 611);
+
+  /* 2. 對開綠百葉木窗 */
+  const drawShutterWindow = (wx, wy, ww, wh, ajar) => {
+    const rad = ww / 2;
+    ctx.save();
+    ctx.fillStyle = 'rgba(48,34,20,0.20)';
+    ctx.beginPath();
+    ctx.arc(wx + rad + 4, wy + rad + 3, rad + 4, Math.PI, 0);
+    ctx.lineTo(wx + ww + 8, wy + wh + 5);
+    ctx.lineTo(wx + 2, wy + wh + 5);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = '#EFE3CA';
+    ctx.beginPath();
+    ctx.arc(wx + rad, wy + rad, rad + 5, Math.PI, 0);
+    ctx.lineTo(wx + ww + 5, wy + wh);
+    ctx.lineTo(wx - 5, wy + wh);
+    ctx.closePath();
+    ctx.fill();
+    ctx.fillStyle = '#E2D2B2';
+    ctx.fillRect(wx + rad - 5, wy - 7, 10, 9);
+
+    const innerG = ctx.createLinearGradient(wx, wy, wx, wy + wh);
+    innerG.addColorStop(0, '#2B221A');
+    innerG.addColorStop(1, '#463526');
+    ctx.fillStyle = innerG;
+    ctx.beginPath();
+    ctx.arc(wx + rad, wy + rad, rad, Math.PI, 0);
+    ctx.lineTo(wx + ww, wy + wh);
+    ctx.lineTo(wx, wy + wh);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(wx + rad, wy + rad, rad, Math.PI, 0);
+    ctx.closePath();
+    ctx.clip();
+    ctx.fillStyle = '#335240';
+    ctx.fillRect(wx, wy, ww, rad);
+    ctx.strokeStyle = '#5D7D68';
+    ctx.lineWidth = 1.2;
+    for (let a = 1; a <= 5; a++){
+      const ang = Math.PI + (a / 6) * Math.PI;
+      ctx.beginPath();
+      ctx.moveTo(wx + rad, wy + rad);
+      ctx.lineTo(wx + rad + Math.cos(ang)*rad, wy + rad + Math.sin(ang)*rad);
+      ctx.stroke();
     }
+    ctx.restore();
+
+    const drawLeaf = (lx, ly, lw, lh, openDir) => {
+      ctx.save();
+      const skew = openDir * ajar * 5;
+      ctx.beginPath();
+      ctx.moveTo(lx, ly);
+      ctx.lineTo(lx + lw, ly + skew);
+      ctx.lineTo(lx + lw, ly + lh + skew);
+      ctx.lineTo(lx, ly + lh);
+      ctx.closePath();
+      const lg = ctx.createLinearGradient(lx, ly, lx + lw, ly);
+      lg.addColorStop(0, openDir < 0 ? '#2D4B3A' : '#3E624D');
+      lg.addColorStop(1, openDir < 0 ? '#3E624D' : '#284334');
+      ctx.fillStyle = lg;
+      ctx.fill();
+      ctx.strokeStyle = '#1E3327';
+      ctx.lineWidth = 1.2;
+      ctx.stroke();
+
+      const pad = 4;
+      const inX = lx + pad, inW = Math.max(4, lw - pad*2);
+      ctx.fillStyle = '#223A2C';
+      ctx.fillRect(inX, ly + pad + skew*0.4, inW, lh - pad*2);
+      for (let sy = ly + pad + 4; sy < ly + lh - pad - 2; sy += 5.5){
+        ctx.fillStyle = '#4B725B';
+        ctx.fillRect(inX + 0.5, sy + skew*0.4, inW - 1, 2.2);
+        ctx.fillStyle = '#1A2D22';
+        ctx.fillRect(inX + 0.5, sy + 2.2 + skew*0.4, inW - 1, 1.4);
+      }
+      ctx.fillStyle = '#365643';
+      ctx.fillRect(lx + 1, ly + lh*0.52 + skew*0.5, lw - 2, 4.5);
+      ctx.restore();
+    };
+
+    const leafY = wy + rad, leafH = wh - rad;
+    const leafW = rad - 1;
+    if (ajar > 0){
+      washBlob(ctx, wx + rad, leafY + leafH*0.55, rad*0.7, leafH*0.45, '#E8C27A', 0.24);
+      drawLeaf(wx - leafW*0.65, leafY, leafW*0.75, leafH, -1);
+      drawLeaf(wx + ww - leafW*0.10, leafY, leafW*0.75, leafH, 1);
+    } else {
+      drawLeaf(wx, leafY, leafW, leafH, -1);
+      drawLeaf(wx + rad + 1, leafY, leafW, leafH, 1);
+    }
+
+    ctx.fillStyle = '#E5D5B6';
+    ctx.fillRect(wx - 7, wy + wh, ww + 14, 6);
+    ctx.strokeStyle = '#2A231E';
+    ctx.lineWidth = 1.6;
+    const railTop = wy + wh - 20;
+    ctx.beginPath();
+    ctx.moveTo(wx - 4, railTop); ctx.lineTo(wx + ww + 4, railTop);
+    ctx.moveTo(wx - 4, wy + wh - 2); ctx.lineTo(wx + ww + 4, wy + wh - 2);
+    ctx.stroke();
+    ctx.lineWidth = 1.1;
+    for (let rx = wx; rx <= wx + ww; rx += 9){
+      ctx.beginPath(); ctx.moveTo(rx, railTop); ctx.lineTo(rx, wy + wh - 2); ctx.stroke();
+    }
+    ctx.restore();
+  };
+
+  drawShutterWindow(W*0.07, H*0.12, W*0.155, H*0.46, 0);
+  drawShutterWindow(W*0.33, H*0.12, W*0.155, H*0.46, 1);
+
+  /* 3. 紅陶騎樓地面與斜格花磚 */
+  const floor = ctx.createLinearGradient(0, H*0.65, 0, H);
+  floor.addColorStop(0, '#B08C6B');
+  floor.addColorStop(0.55, '#8F6C50');
+  floor.addColorStop(1, '#684C37');
+  ctx.fillStyle = floor;
+  ctx.fillRect(0, H*0.65, W, H*0.35);
+
+  for (let i = 1; i <= 5; i++){
+    const t = Math.pow(i / 5, 1.35);
+    const fy = H*0.65 + H*0.35*t;
+    inkLine(ctx, 0, fy, W, fy, 'rgba(46,30,18,0.22)', 0.9, 630+i);
+  }
+  for (let i = -3; i <= 10; i++){
+    inkLine(ctx, W*(i*0.12), H*0.65, W*(i*0.15 - 0.10), H, 'rgba(46,30,18,0.16)', 0.85, 640+i);
+  }
+
+  /* 4. 右上簡潔綠葉與數朵小花（避開直書邊註，清爽不雜亂） */
+  ctx.save();
+  const bush = [
+    [0.77, 0.04, 34, 18, '#2C4731'],
+    [0.86, 0.03, 44, 22, '#2C4731'],
+    [0.82, 0.10, 32, 16, '#3C5E40'],
+    [0.90, 0.10, 36, 18, '#3C5E40'],
+    [0.84, 0.06, 26, 13, '#52734D']
+  ];
+  bush.forEach(([bx, by, rx, ry, col]) => {
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.ellipse(W*bx, H*by, rx, ry, 0.08, 0, Math.PI*2); ctx.fill();
   });
+  /* 少量點綴花苞 */
+  [[0.78,0.08],[0.84,0.11],[0.88,0.06],[0.91,0.13]].forEach(([fx, fy]) => {
+    ctx.fillStyle = '#B53B45';
+    ctx.beginPath();
+    ctx.arc(W*fx - 3, H*fy, 3.6, 0, Math.PI*2);
+    ctx.arc(W*fx + 3, H*fy + 1, 3.2, 0, Math.PI*2);
+    ctx.arc(W*fx, H*fy - 3, 3.4, 0, Math.PI*2);
+    ctx.fill();
+    ctx.fillStyle = '#F6E7BE';
+    ctx.beginPath(); ctx.arc(W*fx, H*fy, 1.3, 0, Math.PI*2); ctx.fill();
+  });
+  ctx.restore();
 
-  drawFoliage(ctx, W*0.86, H*0.14, 78, 44, ['#354D35','#486644','#283E2A'], r, 36);
-  drawFoliage(ctx, W*0.82, H*0.22, 54, 28, ['#8F3124','#B04B3C','#75261D'], r, 18);
+  /* 5. 中景左側：前來喝咖啡的媽姐背影 */
+  drawPainterlyMajie(ctx, W*0.29, H*0.92, H*0.54, {baskets:false, backLight:true});
 
-  ctx.fillStyle = '#8F6E52'; ctx.fillRect(0, H*0.66, W, H*0.34);
-  for (let i = 0; i < 6; i++) inkLine(ctx, 0, H*(0.72 + i*0.05), W, H*(0.72 + i*0.05), 'rgba(48,32,20,0.26)', 1, 30+i);
+  /* 6. 前景右側：對齊透視的法式圓桌、藤椅與越式滴漏咖啡 */
+  const tx = W*0.66, ty = H*0.69;
 
-  ctx.fillStyle = 'rgba(24,16,10,0.38)';
-  ctx.beginPath(); ctx.ellipse(W*0.66, H*0.92, 68, 16, 0, 0, Math.PI*2); ctx.fill();
-  ctx.fillStyle = '#241D18'; ctx.fillRect(W*0.66-5, H*0.68, 10, H*0.24);
-  ctx.fillStyle = '#ECE5D8';
-  ctx.beginPath(); ctx.ellipse(W*0.66, H*0.68, 72, 20, 0, 0, Math.PI*2); ctx.fill();
-  ctx.strokeStyle = '#8B6B48'; ctx.lineWidth = 2.4; ctx.stroke();
+  /* 桌旁藤椅（側面向桌，四腳落地、椅背與椅面精準銜接） */
+  const chX = tx + 108, chSeatY = ty + 24, chFloorY = H*0.92;
+  ctx.save();
+  /* 椅子落地影 */
+  ctx.fillStyle = 'rgba(26,18,12,0.28)';
+  ctx.beginPath(); ctx.ellipse(chX, chFloorY + 2, 28, 6, 0, 0, Math.PI*2); ctx.fill();
+  /* 四條椅腳 */
+  ctx.strokeStyle = '#38271B'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(chX - 18, chSeatY + 2); ctx.lineTo(chX - 21, chFloorY);
+  ctx.moveTo(chX - 8, chSeatY + 4);  ctx.lineTo(chX - 10, chFloorY - 4);
+  ctx.moveTo(chX + 14, chSeatY + 2); ctx.lineTo(chX + 18, chFloorY);
+  ctx.moveTo(chX + 22, chSeatY + 1); ctx.lineTo(chX + 25, chFloorY - 4);
+  /* 椅腳橫撐 */
+  ctx.lineWidth = 1.6;
+  ctx.moveTo(chX - 20, chFloorY - 12); ctx.lineTo(chX + 16, chFloorY - 12);
+  ctx.stroke();
+  /* 弧形藤椅背（從右後腳向上延伸） */
+  ctx.strokeStyle = '#38271B'; ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.moveTo(chX + 14, chSeatY);
+  ctx.quadraticCurveTo(chX + 18, chSeatY - 30, chX + 22, chSeatY - 52);
+  ctx.quadraticCurveTo(chX + 28, chSeatY - 62, chX + 34, chSeatY - 50);
+  ctx.quadraticCurveTo(chX + 30, chSeatY - 26, chX + 22, chSeatY);
+  ctx.stroke();
+  /* 椅面（穩穩落在椅腳上方） */
+  ctx.fillStyle = '#8F6B43';
+  ctx.beginPath(); ctx.ellipse(chX + 1, chSeatY + 2.5, 23, 6.5, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#C69F6B';
+  ctx.beginPath(); ctx.ellipse(chX + 1, chSeatY, 22, 6, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#5B4026'; ctx.lineWidth = 1.1; ctx.stroke();
+  ctx.restore();
 
-  const cx = W*0.66, cy = H*0.64;
-  ctx.fillStyle = '#E6D6B8'; ctx.fillRect(cx-10, cy-4, 20, 9);
-  ctx.fillStyle = '#331D0F'; ctx.fillRect(cx-10, cy-16, 20, 12);
-  ctx.strokeStyle = 'rgba(255,255,255,0.62)'; ctx.lineWidth = 1.5; ctx.strokeRect(cx-10, cy-18, 20, 23);
-  ctx.fillStyle = '#B0ACA4'; ctx.fillRect(cx-13, cy-21, 26, 3);
-  ctx.fillStyle = '#C2BDB3'; ctx.fillRect(cx-9, cy-33, 18, 12);
-  ctx.fillStyle = '#9C968C'; ctx.fillRect(cx-11, cy-36, 22, 3);
-  washBlob(ctx, cx, cy-48, 16, 20, '#F8F2E2', 0.42);
+  /* 圓桌落地影與鑄鐵桌腳 */
+  ctx.fillStyle = 'rgba(26,18,12,0.32)';
+  ctx.beginPath(); ctx.ellipse(tx, H*0.93, 68, 12, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#241E1A'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(tx, ty + 14); ctx.lineTo(tx, H*0.91);
+  ctx.moveTo(tx, H*0.83); ctx.quadraticCurveTo(tx - 24, H*0.89, tx - 38, H*0.92);
+  ctx.moveTo(tx, H*0.83); ctx.quadraticCurveTo(tx + 24, H*0.89, tx + 38, H*0.92);
+  ctx.stroke();
 
-  drawPainterlyMajie(ctx, W*0.30, H*0.92, H*0.54, {baskets:false, backLight:true});
-  applyPaperFinish(ctx, W, H, 61, 0.34);
+  /* 大理石圓桌面 */
+  ctx.fillStyle = '#8F6F4A';
+  ctx.beginPath(); ctx.ellipse(tx, ty + 4, 78, 21, 0, 0, Math.PI*2); ctx.fill();
+  const topG = ctx.createLinearGradient(tx - 76, ty - 18, tx + 76, ty + 18);
+  topG.addColorStop(0, '#F7F2E8'); topG.addColorStop(0.55, '#EBE3D5'); topG.addColorStop(1, '#D8CEBC');
+  ctx.fillStyle = topG;
+  ctx.beginPath(); ctx.ellipse(tx, ty, 76, 19.5, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#9C7B52'; ctx.lineWidth = 1.8; ctx.stroke();
+  ctx.strokeStyle = 'rgba(130,122,110,0.16)'; ctx.lineWidth = 1;
+  ctx.beginPath();
+  ctx.moveTo(tx - 48, ty - 3); ctx.quadraticCurveTo(tx - 8, ty + 5, tx + 38, ty - 5);
+  ctx.stroke();
+
+  /* 桌上擺設：拉開前後左右間距（右後方：冰茉莉花茶；左前方：越式滴漏咖啡） */
+  /* 冰茉莉花茶（Trà đá） */
+  const gx = tx + 34, gy = ty - 3;
+  ctx.fillStyle = 'rgba(28,18,10,0.18)';
+  ctx.beginPath(); ctx.ellipse(gx + 1.5, gy + 1.5, 10.5, 3.2, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = 'rgba(206,174,108,0.68)';
+  ctx.beginPath();
+  ctx.moveTo(gx - 7.5, gy - 16); ctx.lineTo(gx + 7.5, gy - 16);
+  ctx.lineTo(gx + 6, gy); ctx.lineTo(gx - 6, gy); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = 'rgba(250,248,242,0.58)';
+  ctx.fillRect(gx - 4.5, gy - 14, 4, 4); ctx.fillRect(gx + 1, gy - 12, 3.5, 3.5);
+  ctx.strokeStyle = 'rgba(255,252,245,0.78)'; ctx.lineWidth = 1.1;
+  ctx.beginPath();
+  ctx.moveTo(gx - 8, gy - 20); ctx.lineTo(gx - 6, gy);
+  ctx.lineTo(gx + 6, gy); ctx.lineTo(gx + 8, gy - 20); ctx.stroke();
+
+  /* 越式滴漏咖啡（Phin＋煉奶玻璃杯＋白瓷小碟，拉開與茶杯距離） */
+  const cx = tx - 24, cy = ty + 3;
+  ctx.fillStyle = 'rgba(28,18,10,0.22)';
+  ctx.beginPath(); ctx.ellipse(cx + 2, cy + 3, 19, 5.5, 0, 0, Math.PI*2); ctx.fill();
+  ctx.fillStyle = '#F5F0E6';
+  ctx.beginPath(); ctx.ellipse(cx, cy + 1.5, 18.5, 5.2, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#C8BDA8'; ctx.lineWidth = 0.9; ctx.stroke();
+  /* 小銀匙（斜放於小碟左前方，與右側茶杯完全錯開） */
+  ctx.strokeStyle = '#9C9890'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(cx - 10, cy + 3); ctx.lineTo(cx - 21, cy + 5.5); ctx.stroke();
+  ctx.fillStyle = '#B8B3AA'; ctx.beginPath(); ctx.ellipse(cx - 22, cy + 5.7, 2.8, 1.4, -0.2, 0, Math.PI*2); ctx.fill();
+
+  /* 玻璃杯 */
+  ctx.fillStyle = '#EFE3C6';
+  ctx.beginPath();
+  ctx.moveTo(cx - 9, cy - 6.5); ctx.lineTo(cx + 9, cy - 6.5);
+  ctx.lineTo(cx + 7.5, cy + 1); ctx.lineTo(cx - 7.5, cy + 1); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#381E10';
+  ctx.beginPath();
+  ctx.moveTo(cx - 10, cy - 15); ctx.lineTo(cx + 10, cy - 15);
+  ctx.lineTo(cx + 9, cy - 6.5); ctx.lineTo(cx - 9, cy - 6.5); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#381E10';
+  ctx.beginPath(); ctx.arc(cx, cy - 18.5, 1.3, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = 'rgba(255,253,248,0.85)'; ctx.lineWidth = 1.3;
+  ctx.beginPath();
+  ctx.moveTo(cx - 10.8, cy - 22); ctx.lineTo(cx - 7.8, cy + 1);
+  ctx.quadraticCurveTo(cx, cy + 2.8, cx + 7.8, cy + 1);
+  ctx.lineTo(cx + 10.8, cy - 22);
+  ctx.stroke();
+
+  /* 鋁製滴漏壺 Phin */
+  const phinG = ctx.createLinearGradient(cx - 11, cy - 37, cx + 11, cy - 22);
+  phinG.addColorStop(0, '#D4CFC5'); phinG.addColorStop(0.42, '#EFECE4'); phinG.addColorStop(0.75, '#ABA59B'); phinG.addColorStop(1, '#7D7870');
+  ctx.fillStyle = '#B8B3A8';
+  ctx.beginPath(); ctx.ellipse(cx, cy - 22.5, 13.5, 2.6, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#6D6860'; ctx.lineWidth = 0.85; ctx.stroke();
+  ctx.fillStyle = phinG;
+  ctx.beginPath();
+  ctx.moveTo(cx - 9.8, cy - 37.5); ctx.lineTo(cx + 9.8, cy - 37.5);
+  ctx.lineTo(cx + 8.5, cy - 23); ctx.lineTo(cx - 8.5, cy - 23); ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#6D6860'; ctx.lineWidth = 0.85; ctx.stroke();
+  ctx.strokeStyle = '#8F8A80'; ctx.lineWidth = 1.7;
+  ctx.beginPath(); ctx.arc(cx + 9.8, cy - 30.5, 3.6, -1.2, 1.2); ctx.stroke();
+  ctx.fillStyle = '#D6D1C7';
+  ctx.beginPath(); ctx.ellipse(cx, cy - 38, 11.4, 2.4, 0, 0, Math.PI*2); ctx.fill();
+  ctx.strokeStyle = '#6D6860'; ctx.lineWidth = 0.85; ctx.stroke();
+  ctx.fillStyle = '#8A857C';
+  ctx.beginPath(); ctx.arc(cx, cy - 40.5, 1.9, 0, Math.PI*2); ctx.fill();
+
+  /* 細縷熱氣 */
+  ctx.strokeStyle = 'rgba(255,250,238,0.46)'; ctx.lineWidth = 1.4; ctx.lineCap = 'round';
+  ctx.beginPath();
+  ctx.moveTo(cx - 2.2, cy - 44); ctx.bezierCurveTo(cx - 6.5, cy - 52, cx + 2, cy - 58, cx - 1.5, cy - 65);
+  ctx.moveTo(cx + 3.2, cy - 43); ctx.bezierCurveTo(cx + 7.5, cy - 50, cx + 1, cy - 56, cx + 4, cy - 62);
+  ctx.stroke();
+
+  applyPaperFinish(ctx, W, H, 61, 0.18);
 }
 
 /* 10. 長辮（t5b 專畫）：天未光木格窗、酸枝梳妝鏡、烏亮盤繞長辮、老鐵剪刀、黃楊木梳與茶油瓶 */
@@ -2137,42 +2411,150 @@ function paintProcession(ctx, W, H){
   applyPaperFinish(ctx, W, H, 88, 0.34);
 }
 
-/* 12. 離開堤岸（vn2hk 1975 專畫）：西貢河蒼茫暮色、遠岸教堂尖頂與吊臂、江心客輪燈火與木碼頭 */
+/* 12. 離開堤岸（vn2hk 1975 專畫）：清朗暮色西貢河、紅教堂雙塔與遠岸剪影、白身客輪燈火、前景木碼頭與提箱背影 */
 function paintHarbor(ctx, W, H){
   const r = makeRng(750);
-  const sky = ctx.createLinearGradient(0, 0, 0, H*0.64);
-  sky.addColorStop(0, '#363442'); sky.addColorStop(0.45, '#825244'); sky.addColorStop(0.85, '#D4945C'); sky.addColorStop(1, '#E8BC7E');
-  ctx.fillStyle = sky; ctx.fillRect(0, 0, W, H*0.64);
-  drawSoftSun(ctx, W*0.32, H*0.53, Math.min(W,H)*0.085, W*0.30, '#FCE4B0', '#EAA86A', 0.36);
 
-  ctx.fillStyle = '#251D20';
-  ctx.fillRect(0, H*0.52, W*0.46, H*0.12);
-  ctx.beginPath(); ctx.moveTo(W*0.14, H*0.52); ctx.lineTo(W*0.16, H*0.33); ctx.lineTo(W*0.18, H*0.52); ctx.fill();
-  ctx.beginPath(); ctx.moveTo(W*0.19, H*0.52); ctx.lineTo(W*0.21, H*0.35); ctx.lineTo(W*0.23, H*0.52); ctx.fill();
+  /* 1. 清朗分層暮色天空（靛藍高空 → 暖杏暮雲 → 金琥珀地平線，提高整體明度與清晰度） */
+  const sky = ctx.createLinearGradient(0, 0, 0, H*0.58);
+  sky.addColorStop(0, '#4E5D70');
+  sky.addColorStop(0.38, '#8E7B7D');
+  sky.addColorStop(0.76, '#D9A679');
+  sky.addColorStop(1, '#F5D6A4');
+  ctx.fillStyle = sky;
+  ctx.fillRect(0, 0, W, H*0.58);
 
-  const water = ctx.createLinearGradient(0, H*0.62, 0, H);
-  water.addColorStop(0, '#8F644B'); water.addColorStop(0.45, '#42363B'); water.addColorStop(1, '#1A171C');
-  ctx.fillStyle = water; ctx.fillRect(0, H*0.62, W, H*0.38);
-  washBlob(ctx, W*0.32, H*0.76, W*0.22, H*0.14, '#EEB870', 0.38);
-  for (let i = 0; i < 56; i++){
-    const wx = r()*W, wy = H*0.64 + r()*H*0.32, ww = 12 + r()*38;
-    ctx.strokeStyle = 'rgba(242,196,128,0.28)'; ctx.lineWidth = 1.1;
-    ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx+ww, wy); ctx.stroke();
+  drawSoftCloud(ctx, W*0.20, H*0.18, W*0.20, H*0.07, '#F0CAA2', 0.34, 751);
+  drawSoftCloud(ctx, W*0.76, H*0.20, W*0.22, H*0.07, '#DFB28E', 0.28, 752);
+  drawSoftSun(ctx, W*0.36, H*0.49, Math.min(W,H)*0.068, W*0.24, '#FFF2CE', '#F4BE7C', 0.36);
+
+  /* 2. 遠岸西貢河畔天際線（紅教堂雙尖塔＋法式碼頭倉房，清晰剪影不糊成黑塊） */
+  ctx.fillStyle = '#4B434B';
+  ctx.beginPath();
+  ctx.moveTo(0, H*0.58);
+  ctx.lineTo(0, H*0.51);
+  ctx.lineTo(W*0.09, H*0.51); ctx.lineTo(W*0.09, H*0.48); ctx.lineTo(W*0.15, H*0.48); ctx.lineTo(W*0.15, H*0.52);
+  ctx.lineTo(W*0.22, H*0.52); ctx.lineTo(W*0.22, H*0.47); ctx.lineTo(W*0.30, H*0.47); ctx.lineTo(W*0.30, H*0.53);
+  ctx.lineTo(W*0.46, H*0.53); ctx.lineTo(W*0.46, H*0.58);
+  ctx.closePath();
+  ctx.fill();
+  /* 紅教堂雙尖塔（西貢地標） */
+  ctx.fillStyle = '#56474C';
+  [[W*0.175, H*0.52], [W*0.205, H*0.52]].forEach(([sx, sy]) => {
+    ctx.fillRect(sx - 4, sy - 24, 8, 24);
+    ctx.beginPath(); ctx.moveTo(sx - 5, sy - 24); ctx.lineTo(sx, sy - 44); ctx.lineTo(sx + 5, sy - 24); ctx.closePath(); ctx.fill();
+  });
+  /* 遠岸點點燈火 */
+  ctx.fillStyle = '#FCE6AE';
+  for (let i = 0; i < 12; i++){
+    ctx.fillRect(W*(0.03 + i*0.034), H*0.555, 2.5, 2.5);
   }
 
-  ctx.fillStyle = '#19161A';
-  ctx.beginPath(); ctx.moveTo(W*0.48, H*0.58); ctx.lineTo(W*0.86, H*0.58); ctx.lineTo(W*0.82, H*0.67); ctx.lineTo(W*0.52, H*0.67); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#2D262A'; ctx.fillRect(W*0.56, H*0.50, W*0.22, H*0.08);
-  ctx.fillStyle = '#1F191C'; ctx.fillRect(W*0.64, H*0.42, 18, H*0.09);
-  for (let i = 0; i < 9; i++){
-    ctx.fillStyle = '#F7DA94'; ctx.beginPath(); ctx.arc(W*0.55 + i*22, H*0.62, 2.2, 0, Math.PI*2); ctx.fill();
+  /* 3. 西貢河水面（與天空清楚區隔：暖金倒影帶＋清澈藍灰水波） */
+  const water = ctx.createLinearGradient(0, H*0.58, 0, H);
+  water.addColorStop(0, '#C29472');
+  water.addColorStop(0.28, '#6B6E78');
+  water.addColorStop(0.70, '#444F5B');
+  water.addColorStop(1, '#2D3640');
+  ctx.fillStyle = water;
+  ctx.fillRect(0, H*0.58, W, H*0.42);
+  inkLine(ctx, 0, H*0.58, W, H*0.58, 'rgba(255,238,200,0.45)', 1.2, 753);
+
+  /* 落日水面光柱 */
+  washBlob(ctx, W*0.36, H*0.72, W*0.18, H*0.14, '#F8D498', 0.42);
+  for (let i = 0; i < 46; i++){
+    const wy = H*0.60 + r()*H*0.36;
+    const spread = (wy - H*0.58) / (H*0.42);
+    const wx = W*0.36 + (r() - 0.5) * W * (0.28 + spread*0.45);
+    const ww = 12 + r()*32;
+    ctx.strokeStyle = Math.abs(wx - W*0.36) < W*0.16 ? 'rgba(255,234,184,0.46)' : 'rgba(218,224,230,0.22)';
+    ctx.lineWidth = 1.1;
+    ctx.beginPath(); ctx.moveTo(wx, wy); ctx.lineTo(wx + ww, wy); ctx.stroke();
   }
 
-  ctx.fillStyle = '#201611';
-  ctx.beginPath(); ctx.moveTo(0, H*0.82); ctx.lineTo(W*0.42, H*0.84); ctx.lineTo(W*0.48, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
-  ctx.fillStyle = '#160F0B'; ctx.fillRect(W*0.38, H*0.76, 9, H*0.14);
-  drawPainterlyMajie(ctx, W*0.22, H*0.92, H*0.44, {suitcase:true, bun:true, backLight:true});
-  applyPaperFinish(ctx, W, H, 75, 0.38);
+  /* 4. 中景右側：清晰的遠洋客輪（深藍黑船身＋米白上層甲板＋紅條煙囪＋暖亮舷窗） */
+  ctx.save();
+  const shX = W*0.52, shY = H*0.59, shW = W*0.36;
+  /* 船影倒映 */
+  ctx.fillStyle = 'rgba(28,34,42,0.34)';
+  ctx.beginPath();
+  ctx.moveTo(shX + 8, shY + 14); ctx.lineTo(shX + shW - 10, shY + 14);
+  ctx.lineTo(shX + shW - 22, shY + 32); ctx.lineTo(shX + 18, shY + 32);
+  ctx.closePath(); ctx.fill();
+  /* 煙囪與淡煙 */
+  washBlob(ctx, shX + shW*0.54, shY - 36, 36, 12, '#DFD6CA', 0.34);
+  ctx.fillStyle = '#2B2B30';
+  ctx.fillRect(shX + shW*0.42, shY - 34, 18, 22);
+  ctx.fillStyle = '#9E382A';
+  ctx.fillRect(shX + shW*0.42, shY - 26, 18, 6);
+  /* 桅杆 */
+  ctx.strokeStyle = '#383A40'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(shX + shW*0.24, shY - 12); ctx.lineTo(shX + shW*0.24, shY - 36);
+  ctx.moveTo(shX + shW*0.74, shY - 12); ctx.lineTo(shX + shW*0.74, shY - 32);
+  ctx.stroke();
+  /* 米白上層艙房（與深色天空／船身形成高對比） */
+  ctx.fillStyle = '#EDE6D8';
+  ctx.fillRect(shX + shW*0.18, shY - 14, shW*0.60, 14);
+  ctx.fillStyle = '#DFD5C3';
+  ctx.fillRect(shX + shW*0.28, shY - 22, shW*0.36, 9);
+  ctx.strokeStyle = 'rgba(42,36,30,0.38)'; ctx.lineWidth = 1;
+  ctx.strokeRect(shX + shW*0.18, shY - 14, shW*0.60, 14);
+  /* 深色船體與紅水線 */
+  ctx.fillStyle = '#23272E';
+  ctx.beginPath();
+  ctx.moveTo(shX, shY); ctx.lineTo(shX + shW, shY);
+  ctx.lineTo(shX + shW - 14, shY + 16); ctx.lineTo(shX + 12, shY + 16);
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#9E382A'; ctx.lineWidth = 2.6;
+  ctx.beginPath(); ctx.moveTo(shX + 11, shY + 13); ctx.lineTo(shX + shW - 13, shY + 13); ctx.stroke();
+  /* 暖亮舷窗與甲板燈 */
+  for (let i = 0; i < 10; i++){
+    const lx = shX + shW*(0.14 + i*0.072);
+    ctx.fillStyle = '#FFE6A0';
+    ctx.beginPath(); ctx.arc(lx, shY + 6, 2.2, 0, Math.PI*2); ctx.fill();
+    if (i > 0 && i < 9) ctx.fillRect(lx - 2, shY - 10, 4, 4);
+  }
+  ctx.restore();
+
+  /* 5. 前景左側：清晰透視木棧碼頭、繫船柱與提箱等待登船的媽姐 */
+  const pierG = ctx.createLinearGradient(0, H*0.76, 0, H);
+  pierG.addColorStop(0, '#6E553E');
+  pierG.addColorStop(0.5, '#523D2C');
+  pierG.addColorStop(1, '#3B2B1E');
+  ctx.fillStyle = pierG;
+  ctx.beginPath();
+  ctx.moveTo(0, H*0.77); ctx.lineTo(W*0.44, H*0.80);
+  ctx.lineTo(W*0.52, H); ctx.lineTo(0, H);
+  ctx.closePath(); ctx.fill();
+  /* 木板縫與高光邊 */
+  inkLine(ctx, 0, H*0.77, W*0.44, H*0.80, 'rgba(246,226,188,0.42)', 1.5, 756);
+  for (let p = 1; p <= 5; p++){
+    const u = p / 6;
+    inkLine(ctx, 0, H*(0.77 + u*0.22), W*(0.44 + u*0.08), H*(0.80 + u*0.20), 'rgba(28,18,10,0.34)', 1, 760+p);
+  }
+  /* 木樁與繫船柱（繩索纏繞於柱身並盤放在木棧板上，不懸空伸向河面） */
+  ctx.fillStyle = '#3A2B20';
+  ctx.fillRect(W*0.39, H*0.72, 10, H*0.14);
+  ctx.fillStyle = '#5B4534';
+  ctx.fillRect(W*0.38, H*0.71, 12, 4);
+  /* 柱身纏繩與碼頭盤繩 */
+  ctx.strokeStyle = '#A88E68'; ctx.lineWidth = 1.8; ctx.lineCap = 'round';
+  for (let k = 0; k < 3; k++){
+    const ry = H*0.75 + k*3.2;
+    ctx.beginPath(); ctx.moveTo(W*0.388, ry); ctx.lineTo(W*0.39 + 10.5, ry + 1); ctx.stroke();
+  }
+  ctx.strokeStyle = '#9B815D'; ctx.lineWidth = 1.6;
+  ctx.beginPath();
+  ctx.ellipse(W*0.37, H*0.865, 11, 3.6, -0.05, 0, Math.PI*2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.ellipse(W*0.37, H*0.865, 7, 2.2, -0.05, 0, Math.PI*2);
+  ctx.stroke();
+
+  /* 提箱望向客輪的媽姐背影（明亮暖背光輪廓） */
+  drawPainterlyMajie(ctx, W*0.23, H*0.93, H*0.48, {suitcase:true, bun:true, backLight:true});
+  applyPaperFinish(ctx, W, H, 75, 0.18);
 }
 
 /* 13. 鄉下來信（homeReq 1976 江門買屋）：酸枝木桌、紅格毛筆家書、泛黃江門老屋相片、航空信封與紅陶錢罌 */
