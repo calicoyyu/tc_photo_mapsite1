@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-HK">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>一個媽姐的一生</title>
+<!--
+  一個媽姐的一生：互動抉擇遊戲（配合「媽姐口述歷史・寄居與自立」網站）
+  放置：把本檔放在 webdemo/（與 index.html 同層），再用檔案底部註解中的 iframe 代碼嵌入。
+  修改內容：劇情、選項、數值都在 <script> 內的 SCENES、MYTHS、ENDINGS、GLOSS；插畫在 PICS。
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chiron+Sung+HK:wght@400;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  溫柔、有手感，像一本舊香港的繪本，不像一個介面
+   IDEA   白衫黑褲：每一幕上半是插畫與白紙，下半是黑色的選擇；一條長辮記下你走過的路
+   PICTURE 每一幕一幅平塗插畫：桑基魚塘、輪船、主人家廚房、神枱、戲棚、送殯行列、家書、公屋
+   COLOUR 公屋薄荷綠做底，白衫、黑褲，戲棚紅點睛；TYPE 昭源宋體敘事，霞鶩文楷寫訪談筆記
+   LAYOUT 單欄：插畫在上，文字在中，選項在下；手機上插畫裁成 4:3 */
+:root{--mint:#A9D3BD;--paper:#FDFDFB;--black:#1B1B1B;--red:#C8312A;--jade:#2F5D4A;--muted:#56645C;
+  --serif:"Chiron Sung HK","Noto Serif HK","Noto Serif TC","Noto Serif CJK TC","Songti TC","PMingLiU",serif;
+  --hand:"LXGW WenKai TC","Kaiti TC","BiauKai","DFKai-SB",var(--serif);color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--mint);color:var(--black);font:17px/1.8 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit}
+.app{max-width:780px;margin:0 auto;padding:18px 16px 34px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+ <defs>
+  <linearGradient id="gSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#EEF3EA"/><stop offset="1" stop-color="#D5E8DB"/></linearGradient>
+  <linearGradient id="gNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0F1B18"/><stop offset=".72" stop-color="#2A1E1A"/><stop offset="1" stop-color="#55231D"/></linearGradient>
+  <linearGradient id="gSea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EFEE"/><stop offset="1" stop-color="#F5E7D2"/></linearGradient>
+  <linearGradient id="gAltar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3B1812"/><stop offset="1" stop-color="#6E2F22"/></linearGradient>
+  <radialGradient id="gStage" cx=".5" cy=".8" r=".75"><stop offset="0" stop-color="#6A2A1B"/><stop offset="1" stop-color="#1A0B08"/></radialGradient>
+  <linearGradient id="gDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9FB8CB"/><stop offset=".62" stop-color="#EACDAE"/><stop offset="1" stop-color="#F2C394"/></linearGradient>
+  <pattern id="pTile" width="16" height="16" patternUnits="userSpaceOnUse"><rect width="16" height="16" fill="#ECE6D9"/><rect width="8" height="8" fill="#D3C9B5"/><rect x="8" y="8" width="8" height="8" fill="#D3C9B5"/></pattern>
+
+  <!-- 媽姐：白大襟衫、黑褲、長辮 -->
+  <symbol id="mj" viewBox="0 0 60 170">
+   <ellipse cx="30" cy="165" rx="21" ry="3.6" fill="#000" opacity=".16"/>
+   <path d="M37 24 C44 44 44 74 41.5 104" fill="none" stroke="#1B1B1B" stroke-width="5.5" stroke-linecap="round"/>
+   <path d="M37.5 31l4 3M38.8 43l4 3M39.6 55l4 3M40.1 67l4 3M40.3 79l4 3M40.2 91l3.6 3" stroke="#444" stroke-width="1.1"/>
+   <rect x="39" y="101" width="5.4" height="4.4" fill="#C8312A"/>
+   <path d="M16.5 92 L13.5 158 H28 L30 106 L32 158 H46.5 L43.5 92 Z" fill="#1B1B1B"/>
+   <path d="M19.5 99 L17.6 155M40.2 99 L42.4 155" stroke="#3E3E3E" stroke-width="1.4"/>
+   <path d="M12.5 158h16l-.6 5h-15.6zM31.5 158h16l.6 5h-16z" fill="#0E0E0E"/>
+   <path d="M18.5 40 Q30 35.5 41.5 40 L47.5 95 Q30 99 12.5 95 Z" fill="#FDFDFB"/>
+   <path d="M30 37.6 Q36 38 41.5 40 L47.5 95 Q39 97.5 30 98 Z" fill="#E4E8E2"/>
+   <path d="M30 41 Q36.5 45 42 53" fill="none" stroke="#A3ACA6" stroke-width="1"/>
+   <circle cx="42" cy="53" r="1.3" fill="#A3ACA6"/><circle cx="43.4" cy="64" r="1.3" fill="#A3ACA6"/><circle cx="44.3" cy="75" r="1.3" fill="#A3ACA6"/>
+   <path d="M18.5 40.5 L10.5 79 L16 81 L22.5 54 Z" fill="#F2F3EF"/>
+   <path d="M41.5 40.5 L49.5 79 L44 81 L37.5 54 Z" fill="#D8DDD6"/>
+   <circle cx="13" cy="83" r="3.3" fill="#E2B892"/><circle cx="47" cy="83" r="3.3" fill="#D3A57F"/>
+   <rect x="27" y="29" width="6" height="9" fill="#D3A57F"/>
+   <rect x="25.5" y="35" width="9" height="4.5" rx="1.5" fill="#FDFDFB"/>
+   <ellipse cx="30" cy="21" rx="9" ry="10.5" fill="#E2B892"/>
+   <path d="M20.6 21 Q20.4 9.5 30 9.5 Q39.6 9.5 39.4 21 Q37 14.5 30 14.6 Q23 14.5 20.6 21Z" fill="#1B1B1B"/>
+   <path d="M30 9.7V14.6" stroke="#3A3A3A" stroke-width=".8"/>
+  </symbol>
+  <symbol id="case" viewBox="0 0 32 26">
+   <path d="M10 8Q16 0 22 8" fill="none" stroke="#7A4A2A" stroke-width="2"/>
+   <rect x="1" y="7" width="30" height="18" rx="2" fill="#C9A15A"/>
+   <path d="M1 13h30M1 18h30M1 23h30" stroke="#A9823F"/>
+   <rect x="1" y="7" width="30" height="3" fill="#7A4A2A"/>
+  </symbol>
+
+  <!-- 數值圖示 -->
+  <symbol id="i-sav" viewBox="0 0 24 24"><path d="M4.5 14.5C4.5 10 7.8 7 12 7s7.5 3 7.5 7.5c0 3.6-3 6-7.5 6s-7.5-2.4-7.5-6z" fill="currentColor"/><rect x="9.6" y="3.6" width="4.8" height="3.8" rx="1.2" fill="currentColor"/><rect x="8.5" y="10" width="7" height="1.8" rx=".9" fill="#C8312A"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="1" fill="none" stroke="currentColor" stroke-width="1.9"/><rect x="10" y="6" width="4" height="11.5" fill="#C8312A"/></symbol>
+  <symbol id="i-sis" viewBox="0 0 24 24"><circle cx="8" cy="9" r="3.3" fill="currentColor"/><circle cx="4.5" cy="7.3" r="1.7" fill="currentColor"/><circle cx="16" cy="9" r="3.3" fill="currentColor"/><circle cx="19.5" cy="7.3" r="1.7" fill="currentColor"/><path d="M2.5 20.5c0-3.4 2.4-5.7 5.5-5.7s5.5 2.3 5.5 5.7zM10.5 20.5c0-3.4 2.4-5.7 5.5-5.7s5.5 2.3 5.5 5.7z" fill="currentColor"/></symbol>
+  <symbol id="i-self" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.3"/><path d="M11.7 12H21M17.6 12v3.6M20.6 12v2.6" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-boss" viewBox="0 0 24 24"><path d="M4 9.5h13v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="currentColor"/><path d="M17 11h1.3a2.3 2.3 0 0 1 0 4.6H16.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 21h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/><path d="M8.6 3.4c-1 1.2 1 2 0 3.4M12.4 3.4c-1 1.2 1 2 0 3.4" stroke="currentColor" stroke-width="1.3" fill="none" stroke-linecap="round"/></symbol>
+  <symbol id="i-house" viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V21H3z" fill="currentColor"/><rect x="10" y="14" width="4" height="7" fill="#C8312A"/></symbol>
+ </defs>
+</svg>
+
+<div class="app">
+<style>
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:8px 20px;margin-bottom:6px}
+.brand{margin:0;font-weight:900;font-size:19px;letter-spacing:.06em;line-height:1.4}
+.stats{display:flex;gap:16px;list-style:none;margin:0;padding:0}
+.stat{display:grid;justify-items:center;gap:2px;font-size:13px;line-height:1.2}
+.stat svg{width:26px;height:26px;color:var(--black)}
+.stat .lbl{transition:color .3s}
+.dots{display:flex;gap:2px}.dots i{width:5px;height:5px;border-radius:50%;background:rgba(27,27,27,.22)}.dots i.on{background:var(--black)}
+.stat.up .lbl{color:var(--jade);font-weight:700}.stat.down .lbl{color:var(--red);font-weight:700}
+.stat.up svg,.stat.down svg{animation:hop .6s ease-out}
+@keyframes hop{40%{transform:translateY(-4px)}}
+.road{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+.chap{flex:none;font-size:14px;font-weight:700;letter-spacing:.04em}
+.braid{flex:1;height:22px;display:block}
+</style>
+  <header id="hud" hidden>
+    <div class="top">
+      <p class="brand">一個媽姐的一生</p>
+      <ul class="stats" id="stats" aria-label="你的狀態"></ul>
+    </div>
+    <div class="road"><span class="chap" id="chap"></span><svg class="braid" id="braid" viewBox="0 0 500 22" preserveAspectRatio="xMinYMid meet" aria-hidden="true"></svg></div>
+  </header>
+
+<style>
+.card{background:var(--paper);border-radius:6px;overflow:hidden}
+.pic{position:relative;margin:0;aspect-ratio:8/3;background:#D5E8DB;overflow:hidden}
+.pic-pan{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-ms-overflow-style:none;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+.pic-pan::-webkit-scrollbar{display:none}
+.pic-pan>svg{height:100%;width:auto;min-width:100%;aspect-ratio:8/3;max-width:none;display:block;animation:fadein .6s ease-out}
+.pic.can-pan .pic-pan{cursor:grab}
+.pic.can-pan .pic-pan:active{cursor:grabbing}
+.pic.tall{aspect-ratio:2/1}
+.pan-hint{position:absolute;right:10px;bottom:8px;z-index:2;padding:2px 9px;border-radius:999px;background:rgba(27,27,27,.62);color:#FDFDFB;font-size:11.5px;line-height:1.5;letter-spacing:.04em;pointer-events:none;opacity:0;transition:opacity .35s ease}
+.pic.can-pan .pan-hint{opacity:.88}
+.pic.panned .pan-hint{opacity:0}
+@keyframes fadein{from{opacity:0}}
+.stamp{position:absolute;right:4%;top:12%;border:3px solid var(--red);color:var(--red);background:rgba(253,253,251,.9);font-weight:900;font-size:18px;line-height:1.5;padding:2px 12px;transform:rotate(-6deg);animation:press .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:.25s}
+@keyframes press{from{transform:rotate(-6deg) scale(1.7);opacity:0}}
+.paper{padding:20px 34px 26px}
+.cap{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;margin:0 0 10px;font-size:14px;color:var(--muted);line-height:1.6}
+.cap b{color:var(--black);font-size:15px}
+.cap .stair{display:inline-flex;align-items:flex-end;gap:1.5px;height:13px;margin-left:6px;vertical-align:-1px}
+.cap .stair i{width:5px;background:rgba(27,27,27,.2)}.cap .stair i.on{background:var(--black)}
+.t{margin:0 0 10px;font-size:30px;font-weight:900;line-height:1.25;letter-spacing:.03em;text-wrap:balance}
+.paper p{margin:0 0 .8em;max-width:34em}
+.paper .ask{font-weight:700;margin-top:1.1em}
+.term{border-bottom:1.5px dotted var(--red);cursor:help;padding-bottom:1px}
+.term:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pants{background:linear-gradient(176deg,#262626,#1B1B1B 55%);color:#F1F1ED;padding:8px 20px 22px}
+.pants .term{border-bottom-color:#E88A80}
+.opts{list-style:none;margin:0;padding:0}
+.opt{display:flex;gap:14px;align-items:baseline;width:100%;min-height:52px;text-align:left;background:none;border:0;border-bottom:1px solid #353535;padding:14px 8px;font-size:18px;line-height:1.55;cursor:pointer;transition:background .15s}
+.opts li:last-child .opt{border-bottom:0}
+.opt:hover{background:#2A2A2A}
+.opt:focus-visible{outline:2px solid #fff;outline-offset:-2px;background:#2A2A2A}
+.k{flex:none;width:24px;height:24px;border:1px solid #6A6A6A;border-radius:50%;display:inline-grid;place-items:center;font-size:13px;line-height:1;color:#BDBDB7;transform:translateY(-2px);transition:background .15s,border-color .15s}
+.opt:not([disabled]):hover .k,.opt:focus-visible .k{background:var(--red);border-color:var(--red);color:#fff}
+.opt[disabled]{cursor:not-allowed;color:#77776F}
+.opt[disabled]:hover{background:none}
+.opt[disabled] .k{border-style:dashed;border-color:#4C4C4C}
+.req{display:block;font-size:13px;color:#9A968C;margin-top:2px}
+.echo{padding-top:12px;animation:rise .45s ease-out both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.picked{margin:0 0 14px;font-size:15px;color:#BDBDB7;display:flex;gap:8px;align-items:baseline}
+.picked::before{content:"";flex:none;width:8px;height:8px;background:var(--red);transform:translateY(-1px)}
+.slip{margin:0;max-width:36em;background:var(--paper) repeating-linear-gradient(90deg,transparent 0 31px,rgba(200,49,42,.17) 31px 32px);color:var(--black);padding:14px 20px 16px;border-radius:2px;transform:rotate(-.5deg)}
+.slip .by{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--red);letter-spacing:.04em}
+.slip .say{margin:0;font-family:var(--hand);font-size:19px;line-height:1.85}
+.slip.era{background:#2D2D2D;color:#EDEDE8;transform:none}
+.slip.era .by{color:#E88A80}
+.slip.era .say{font-family:var(--serif);font-size:17px}
+.ds{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0 0;padding:0;list-style:none;font-size:14px}
+.ds li{display:flex;align-items:center;gap:5px}
+.ds svg{width:18px;height:18px}
+.ds .up{color:#BFE2C9}.ds .down{color:#F2A59A}
+.go{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;background:var(--red);color:#fff;border:0;border-radius:3px;padding:8px 26px;font-weight:700;font-size:16px;line-height:1.5;cursor:pointer;text-decoration:none;transition:background .15s}
+.go:hover{background:#A92720}
+.go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.go.line{background:transparent;border:1px solid #777}
+.go.line:hover{border-color:#fff}
+.paper .go:focus-visible{outline-color:var(--red)}
+.tip{position:absolute;z-index:20;max-width:260px;background:var(--paper);color:var(--black);font-size:14px;line-height:1.65;padding:9px 12px;border:1px solid var(--black);border-top:3px solid var(--red);border-radius:2px;pointer-events:none}
+</style>
+  <main id="stage" aria-live="polite"></main>
+
+<style>
+.flip{perspective:1400px;cursor:pointer}
+.flip:focus-visible{outline:2px solid var(--red);outline-offset:4px;border-radius:4px}
+.rehint{margin:12px 0 0;font-size:13px;color:var(--muted)}
+.flip-in{display:grid;transition:transform .65s cubic-bezier(.4,.1,.2,1);transform-style:preserve-3d}
+.flip-in.on{transform:rotateY(180deg)}
+.face{grid-area:1/1;background:var(--paper);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.face.f{transform:rotateY(0deg);transition:opacity .2s ease .15s,visibility 0s linear 0s}
+.face.b{transform:rotateY(180deg);opacity:0;visibility:hidden;transition:opacity .2s ease,visibility 0s linear .2s}
+.flip-in.on .face.f{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s ease,visibility 0s linear .18s}
+.flip-in.on .face.b{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .22s ease .18s,visibility 0s linear 0s}
+.flip-in:not(.on) .face.b{pointer-events:none}
+.seal{display:inline-grid;place-items:center;width:46px;height:46px;margin:0 0 14px;border:3px solid var(--red);color:var(--red);font-weight:900;font-size:15px;line-height:1.1;text-align:center;transform:rotate(-4deg)}
+.b .seal{background:var(--red);color:#fff}
+.mq{font-size:25px;font-weight:700;line-height:1.6;max-width:20em;text-wrap:balance}
+.ma{font-size:18px;line-height:1.95}
+.myth .paper{padding-top:30px;min-height:240px}
+.hint{margin:12px 0 0;color:#BDBDB7;font-size:15px}
+.hero{font-size:46px;letter-spacing:.06em;margin-bottom:6px}
+.lede{font-size:21px;font-weight:700;line-height:1.6;margin-bottom:14px!important}
+.legend{list-style:none;margin:8px 0 4px;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px 14px}
+.legend li{display:grid;grid-template-columns:26px 1fr;gap:2px 10px;font-size:14px;line-height:1.45;color:#BDBDB7}
+.legend svg{grid-row:span 2;width:26px;height:26px;color:#F1F1ED}
+.legend b{color:#F1F1ED;font-size:15px}
+.small{font-size:13px;color:#9E9E97;margin:10px 0 0}
+.pre{margin:0!important;color:var(--muted);font-size:15px}
+.big{font-size:40px}
+.you{padding-left:14px;border-left:3px solid var(--black)}
+.mini{margin-top:22px;padding-top:18px;border-top:1px solid #E2E5DF}
+.mini .mq{font-size:19px}.mini .ma{font-size:16px}
+.mini .go{margin-top:2px}
+.h3{margin:18px 0 8px;font-size:15px;font-weight:700;color:#BDBDB7}
+.h3:first-child{margin-top:10px}
+.life{list-style:none;margin:0;padding:0;border-left:1px solid #4A4A4A}
+.life li{display:grid;grid-template-columns:3.3em 1fr;gap:10px;padding:2px 0 2px 14px;font-size:15px;line-height:1.7;position:relative}
+.life li::before{content:"";position:absolute;left:-4px;top:.75em;width:7px;height:7px;background:var(--red)}
+.life .y{color:#9E9E97}
+.earned{margin:0;padding-left:1.2em}
+.found{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.found li{display:grid;justify-items:center;gap:4px;padding:10px 6px;border:1px dashed #4C4C4C;border-radius:3px;font-size:13px;line-height:1.35;text-align:center;color:#77776F}
+.found svg{width:24px;height:24px;color:#4C4C4C}
+.found li.got{border-style:solid;border-color:#6A6A6A;color:#F1F1ED}.found li.got svg{color:#F1F1ED}
+.found li.now{border-color:var(--red);background:#2D2D2D}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}.acts .go{margin-top:0}
+.credit{margin:14px 2px 0;font-size:13px;line-height:1.7;color:#3F5A4C}
+@media (max-width:600px){
+  body{font-size:16px}
+  .app{padding:12px 10px 26px}
+  .top{gap:6px 0;margin-bottom:8px}
+  .brand{font-size:17px}
+  .stats{width:100%;display:grid;grid-template-columns:repeat(5,1fr);gap:0;
+    background:rgba(253,253,251,.52);border:1px solid rgba(27,27,27,.08);border-radius:8px;padding:7px 2px}
+  .stat{padding:2px 2px;gap:3px;font-size:12px}
+  .stat+.stat{border-left:1px solid rgba(27,27,27,.1)}
+  .stat svg{width:20px;height:20px}
+  .dots{gap:2px}.dots i{width:4.5px;height:4.5px}
+  .road{margin:2px 0 10px;gap:10px}
+  .chap{font-size:13.5px}
+  .pic{aspect-ratio:16/9}.pic.tall{aspect-ratio:16/10}
+  .paper{padding:16px 18px 20px}
+  .pants{padding:6px 12px 20px}
+  .t{font-size:24px}.hero{font-size:34px}.big{font-size:30px}
+  .opt{font-size:17px;padding:13px 6px}
+  .mq{font-size:20px}
+  .slip .say{font-size:18px}
+  .stamp{font-size:15px}
+}
+</style>
+  <p class="credit">情節改編自葉漢明、盧家詠訪問之《香港最後一代廣東「媽姐」：口述歷史資料庫》（香港中文大學圖書館數碼典藏，2018–2019；CC BY-NC-ND 開放取用）。人物均用化名，年份為估算，遊戲中的抉擇組合屬虛構，用以呈現真實人生的多種可能。</p>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<noscript><p style="text-align:center">這個遊戲需要啟用 JavaScript。</p></noscript>
+
+<script>
+{
+"use strict";
+
+/* ================= 設定 ================= */
+const BORN = 1922, MAX = 5, STORE_KEY = 'mamajie-game-endings';
+const STATS = [
+  ['sav','積蓄','存下的錢'],
+  ['home','鄉情','對鄉下家人的承擔'],
+  ['sis','姊妹','互相照應的姊妹'],
+  ['self','自主','由自己作主'],
+  ['boss','僱主','與僱主的信任']
+];
+const CHAPTERS = ['離鄉','打住家工','梳起不嫁','衫褲與大戲','錢','老有所居'];
+const WAGES = [15,50,100,200];
+const CN = '〇一二三四五六七八九';
+const yearCN = y => String(y).split('').map(d=>CN[d]).join('');
+function numCN(n){
+  if (n < 10) return CN[n];
+  if (n < 20) return '十' + (n%10 ? CN[n%10] : '');
+  if (n < 100) return CN[Math.floor(n/10)] + '十' + (n%10 ? CN[n%10] : '');
+  const h = Math.floor(n/100), r = n%100;
+  return (h===2?'兩':CN[h]) + '百' + (r ? (r<10 ? '〇'+CN[r] : numCN(r)) : '');
+}
+
+const GLOSS = {
+  '打住家工':'寄住在僱主家中工作。做這份工的女性，被稱為「媽姐」。',
+  '一腳踢':'一個人包辦煮飯、洗衫、打掃、湊仔等全部家務。',
+  '湊仔':'粵語，照顧小孩。',
+  '事頭婆':'粵語，女主人、女僱主。',
+  '水腳':'粵語，旅費、船費。「包水腳」多指由同鄉先免息墊支船費，到埠打工後再慢慢還清。',
+  '水客':'往來兩地、替人捎帶錢物的人。',
+  '梳起':'即「自梳」：把長辮挽成髻，在神前立誓終身不嫁。',
+  '簪花':'梳起儀式中，在髻邊簪上白蘭或茉莉，是禮成的一環。',
+  '埋會':'又稱「做會」：一群人每期各供一筆錢，輪流取用整筆會款的互助儲蓄。',
+  '大戲':'粵劇。',
+  '齋堂':'帶修行性質的宗教居所，不少不嫁的女性晚年在此棲身。',
+  '姑婆屋':'不嫁的女性合資租住或購置、彼此照應的居所。'
+};
+
+const MYTHS = {
+  t1:{q:'出了洋、離了鄉，就等於跟原鄉斷了聯繫？',
+      a:'沒有斷，只是換了方式維繫。吳婆婆放棄親戚滿布的新加坡、偏選香港，只為方便常回家照看弟妹；黃婆婆在越南初期更由同鄉把工錢直接捎回給父母，原鄉始終是她們的牽掛。'},
+  t2:{q:'住家工吃住都在僱主家裡，是不是就得事事低聲下氣？',
+      a:'不是。她們守規矩，但也守住自己的尊嚴界線：吳婆婆帶少爺到三十歲，少爺成親時仍堅持不讓對方跪下敬茶（「你有錢請我呀」）；張婆婆遇不合理僱主便果斷辭工，合得來才做足四十二年。'},
+  t3:{q:'不辦「{{梳起}}」儀式，就不算真正的媽姐或獨身姊妹？',
+      a:'不是。戰亂令傳統儀式中斷，九位受訪者中僅兩三位辦過正式禮數，張婆婆更指六十多位單身姊妹裡「梳起的比不梳起的少」。正如鄭婆婆所說「總之自己一條心就算了」，有沒有儀式，並不影響她們自立不嫁的身份。'},
+  t5:{q:'白衣黑褲與長辮，只是僱主規定的工作制服？',
+      a:'不只是制服，更是她們自己的行業記號與生活講究：外人叫它「招牌衫」，在家可穿間條大襟衫，放假合照也會換穿紗綢；張婆婆更把剪下的長辮留到年老，直到水坑口無人整頭才丟掉，見證了一個行業的消逝。'},
+  money:{q:'人工寄回鄉又拿去「{{埋會}}」，自己還能剩下什麼？',
+      a:'吳婆婆專買隔夜麵包、張婆婆連麵包也不捨得買，靠「有入沒出」加上僱主無息借款與姊妹合資，把月薪滾成磚屋與自置單位；不過標會亦有會頭捲款風險，而桃姐則把薪金拿來買好餸、飲茶派貼士，換取尊重。'},
+  t4:{q:'離開主人家那天，沒有子女的人誰來照應？',
+      a:'答案不只一種：不識字的劉婆婆靠「一張嘴」問路，借凌婆婆身份證合申公屋；吳婆婆獲鄉里免租住屋看門口、侄兒又在鄉下置業；也有人獲僱主買樓、自置放租，或投靠{{齋堂}}與安老院。'}
+};
+
+const ENDINGS = {
+  lau:{name:'劉婆婆與凌婆婆', place:'上水彩園邨',
+       story:'公屋要兩個人才能申請。劉婆婆借了凌婆婆的身份證合資登記，兩人一起住進彩園邨，同住至今。',
+       you:'你和一位姊妹合資申請公屋，從此互相照應。'},
+  hui:{name:'黃大仙磚屋的姊妹', place:'黃大仙',
+       story:'六十多位姊妹靠{{埋會}}合資，買下黃大仙一間磚屋。沒有子女，就由姊妹彼此照應。',
+       you:'你搬進姊妹們埋會合資買下的磚屋。'},
+  kwok:{name:'郭婆婆', place:'灣仔蘭杜街',
+       story:'{{事頭婆}}無息借錢給她，每月從工資扣還。她買下蘭杜街一個約四百呎的兩房單位，放租給港大學生十四年，租金賺回樓價。',
+       you:'你用事頭婆的無息借款買下單位，成了晚年的家。'},
+  cheung:{name:'張婆婆', place:'西灣河',
+       story:'一份工做了四十二年。晚年，她住在自己買下的西灣河單位。',
+       you:'你用一生的積蓄，替自己買下一個單位。'},
+  ho:{name:'何婆婆', place:'太古城',
+       story:'在又一村同一戶人家做了約五十年。晚年住在太古城，單位是事頭老爺買下的。',
+       you:'老爺替你買下單位，讓你安享晚年。'},
+  temple:{name:'黃婆婆與鄭婆婆', place:'先天道安老院',
+       story:'她們先投靠{{齋堂}}，再轉入先天道安老院，由宗教群體照顧晚年。',
+       you:'你投靠齋堂，晚年由宗教群體照顧。'}
+};
+const ENDING_ORDER = ['lau','hui','kwok','cheung','ho','temple'];
+const workPlace = s => s.path === 'vn' ? '堤岸' : (s.flags.moved ? '半山' : '九龍塘');
+
+/* ================= 插畫 ================= */
+function rng(seed){ return () => (seed = (seed * 16807) % 2147483647) / 2147483647; }
+const fig = (x, bottom, h) => { const w = h*60/170; return `<use href="#mj" x="${(x-w/2).toFixed(1)}" y="${(bottom-h*0.97).toFixed(1)}" width="${w.toFixed(1)}" height="${h}"/>`; };
+
+function picVillage(big){
+  let ponds = '', bushes = '', win = '';
+  [[-10,150],[170,340],[360,540],[560,700],[720,810]].forEach(([a,b])=>{
+    ponds += `<rect x="${a}" y="238" width="${b-a}" height="80" rx="8" fill="#8FB9B2"/><path d="M${a+14} 254h${Math.round((b-a)*.45)}M${a+40} 272h${Math.round((b-a)*.3)}" stroke="#fff" stroke-opacity=".45" stroke-width="2" stroke-linecap="round"/>`;
+  });
+  for (let x = -6; x < 820; x += 19){ const y = 220 + (x*7)%5; bushes += `<circle cx="${x}" cy="${y}" r="12" fill="#3F6B4A"/><circle cx="${x-4}" cy="${y-5}" r="5" fill="#6E9B6A"/>`; }
+  for (let i = 0; i < 6; i++) win += `<rect x="${14+i*28}" y="66" width="14" height="18" fill="#7C735F"/>`;
+  const h = big ? 212 : 150, x = 400;
+  const w = h*60/170, hx = x - w/2 + 13*w/60, hy = 236 - h*.97 + 82*h/170;
+  const cw = big ? 44 : 30;
+  return `<rect width="800" height="300" fill="url(#gSky)"/>
+   <circle cx="${big?560:640}" cy="${big?120:72}" r="${big?92:34}" fill="#F4DDAA"/>
+   <path d="M0 160C120 118 220 150 320 134S520 108 640 138 760 150 800 140V300H0Z" fill="#B3CDBD"/>
+   <g transform="translate(115 112)"><rect x="0" y="40" width="190" height="72" fill="#D8CDB7"/>
+    <path d="M0 40l24-18v18l24-18v18l24-18v18l24-18v18l24-18v18l24-18v18l24-18v18l22-16v16Z" fill="#B9A88A"/>
+    <rect x="150" y="-58" width="16" height="98" fill="#C4B597"/><rect x="150" y="-58" width="16" height="7" fill="#C8312A"/>${win}</g>
+   <path d="M0 198C150 170 260 192 400 182S640 164 800 188V300H0Z" fill="#8BB49A"/>
+   <rect y="214" width="800" height="26" fill="#6F9A6A"/>${ponds}${bushes}
+   ${fig(x, 236, h)}
+   <use href="#case" x="${(hx-cw/2).toFixed(1)}" y="${(hy-2).toFixed(1)}" width="${cw}" height="${cw*26/32}"/>`;
+}
+
+function picWar(){
+  const r = rng(5); let city = '', x = 0;
+  while (x < 800){ const w = 26 + Math.floor(r()*40), hh = 36 + Math.floor(r()*90);
+    city += `<rect x="${x}" y="${250-hh}" width="${w-3}" height="${hh}" fill="#0A1311"/>`;
+    if (r() > .45) city += `<rect x="${x+6}" y="${258-hh}" width="5" height="6" fill="#B06A2E" opacity=".8"/>`;
+    x += w; }
+  let refl = ''; for (let i = 0; i < 18; i++){ const rx = Math.floor(r()*800), ry = 258 + Math.floor(r()*38); refl += `<path d="M${rx} ${ry}h${10+Math.floor(r()*24)}" stroke="#C8312A" stroke-opacity=".45" stroke-width="2"/>`; }
+  return `<rect width="800" height="300" fill="url(#gNight)"/>
+   <path d="M170 300 70 0h52Z" fill="#fff" opacity=".07"/><path d="M640 300 690 0h40Z" fill="#fff" opacity=".06"/>
+   <ellipse cx="420" cy="246" rx="440" ry="64" fill="#C8312A" opacity=".3"/>
+   <path d="M0 196C110 150 210 176 300 160S470 130 560 158 720 170 800 160V260H0Z" fill="#14241F"/>
+   ${city}<rect y="250" width="800" height="50" fill="#0C1614"/>${refl}`;
+}
+
+function picSea(){
+  const r = rng(7); let waves = '', ports = '';
+  for (let i = 0; i < 26; i++){ const x = Math.floor(r()*800), y = 206 + Math.floor(r()*88), w = 14 + Math.floor(r()*24);
+    waves += `<path d="M${x} ${y}q${w/2}-5 ${w} 0" stroke="#fff" stroke-opacity=".45" stroke-width="2" fill="none" stroke-linecap="round"/>`; }
+  for (let i = 0; i < 11; i++) ports += `<circle cx="${34+i*22}" cy="78" r="2.6" fill="#FDFDFB"/>`;
+  return `<rect width="800" height="300" fill="url(#gSea)"/>
+   <circle cx="620" cy="76" r="30" fill="#F4DDAA"/>
+   <path d="M0 196C80 176 140 186 200 178S300 168 360 186V196Z" fill="#A9C4B6"/>
+   <path d="M560 196C620 168 700 172 800 182V196Z" fill="#94B5A5"/>
+   <rect y="194" width="800" height="106" fill="#6E9EA1"/><rect y="194" width="800" height="5" fill="#88B2B2"/>${waves}
+   <path d="M150 64q7-7 14 0q7-7 14 0M196 48q5-5 10 0q5-5 10 0" stroke="#1B1B1B" stroke-width="2" fill="none"/>
+   <g transform="translate(250 112)">
+    <circle cx="70" cy="-10" r="12" fill="#C9CCC6" opacity=".85"/><circle cx="50" cy="-20" r="9" fill="#C9CCC6" opacity=".6"/><circle cx="34" cy="-28" r="6" fill="#C9CCC6" opacity=".45"/>
+    <g transform="rotate(4 89 24)"><rect x="78" y="2" width="22" height="44" fill="#1B1B1B"/><rect x="78" y="10" width="22" height="7" fill="#C8312A"/></g>
+    <rect x="60" y="24" width="96" height="16" fill="#E8EBE4"/><rect x="40" y="38" width="150" height="27" fill="#FDFDFB"/>
+    <path d="M52 46h14M76 46h14M100 46h14M124 46h14M148 46h14M172 46h10" stroke="#8FA39A" stroke-width="5"/>
+    ${fig(212, 64, 40)}
+    <path d="M0 64H300L272 104H24Z" fill="#1B1B1B"/><path d="M22 96H274" stroke="#C8312A" stroke-width="5"/>${ports}
+   </g>`;
+}
+
+function picHouse(){
+  return `<rect width="800" height="300" fill="#BFDCCB"/>
+   <rect y="168" width="800" height="70" fill="#A3CBB5"/><rect y="166" width="800" height="4" fill="#86B39C"/>
+   <rect y="236" width="800" height="64" fill="url(#pTile)"/><rect y="236" width="800" height="3" fill="#000" opacity=".18"/>
+   <g transform="translate(470 34)">
+    <rect width="240" height="150" fill="#FDFDFB"/><rect x="9" y="9" width="222" height="132" fill="#DCEBEE"/>
+    <path d="M9 108C50 70 80 82 110 58 130 44 150 56 170 62 200 72 215 88 231 94V141H9Z" fill="#7FA391"/>
+    <path d="M9 124C70 104 150 118 231 110V141H9Z" fill="#5F8B76"/>
+    <path d="M9 40H231" stroke="#8A6A3A" stroke-width="3"/>
+    <path d="M40 40l-11 6v34h30V46z" fill="#FDFDFB" stroke="#C9CEC8"/>
+    <path d="M86 40h24l3 48h-9l-6-38-6 38h-9z" fill="#1B1B1B"/>
+    <path d="M168 40l-8 5v26h24V45z" fill="#EFCFC0"/>
+    <rect x="116" y="9" width="8" height="132" fill="#FDFDFB"/><rect x="9" y="72" width="222" height="6" fill="#FDFDFB"/>
+    <rect x="-8" y="146" width="256" height="10" fill="#E6E2D8"/>
+   </g>
+   <g transform="translate(318 50)"><rect width="56" height="80" fill="#FDFDFB"/><rect width="56" height="16" fill="#C8312A"/><rect x="10" y="26" width="36" height="34" fill="#E7C9A5"/><rect x="14" y="66" width="28" height="4" fill="#1B1B1B" opacity=".45"/></g>
+   <g transform="translate(40 162)">
+    <rect width="230" height="76" fill="#E4DED1"/><rect width="230" height="8" fill="#CFC6B3"/>
+    <rect x="18" y="22" width="64" height="40" rx="3" fill="#CFC6B3"/>
+    <path d="M110 0a40 16 0 0 0 80 0z" fill="#1B1B1B"/><path d="M190-2h24" stroke="#1B1B1B" stroke-width="4" stroke-linecap="round"/>
+    <path d="M135-14c-6-10 6-14 0-26M158-16c-6-10 6-14 0-26" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"/>
+    <path d="M30 0h30v-30a15 9 0 0 0-30 0z" fill="#C8312A"/><rect x="40" y="-44" width="10" height="8" fill="#9C251F"/>
+   </g>
+   ${fig(410, 238, 150)}`;
+}
+
+function picLetter(){
+  const r = rng(3); let grain = '', rules = '', ink = '';
+  for (let i = 0; i < 14; i++){ const y = Math.floor(r()*300); grain += `<path d="M0 ${y}C200 ${y+6} 500 ${y-6} 800 ${y+4}" stroke="#7A4D2C" stroke-width="${(1+r()*2).toFixed(1)}" fill="none" opacity=".45"/>`; }
+  for (let x = 22; x < 250; x += 22) rules += `<path d="M${x} 14V186" stroke="#C8312A" stroke-opacity=".5"/>`;
+  for (let c = 0; c < 9; c++){ const x = 11 + c*22 + 11; let y = 26; while (y < 168){ const h = 8 + Math.floor(r()*9); ink += `<path d="M${x} ${y}v${h}" stroke="#1B1B1B" stroke-width="2.4" stroke-linecap="round" opacity=".75"/>`; y += h + 5 + Math.floor(r()*6); } }
+  return `<rect width="800" height="300" fill="#956239"/>${grain}
+   <g transform="translate(205 48) rotate(-7)"><rect x="6" y="7" width="250" height="196" fill="#000" opacity=".18"/><rect width="250" height="196" fill="#FDFDFB"/>${rules}${ink}</g>
+   <g transform="translate(432 34) rotate(8)"><rect x="6" y="7" width="114" height="212" fill="#000" opacity=".18"/><rect width="114" height="212" fill="#F3EEE3"/>
+    <rect x="39" y="38" width="36" height="142" fill="none" stroke="#C8312A" stroke-width="3"/>
+    <path d="M57 52v20M57 80v14M57 102v24M57 134v18" stroke="#1B1B1B" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    <rect x="10" y="10" width="26" height="32" fill="#2F5D4A"/><rect x="14" y="14" width="18" height="24" fill="none" stroke="#FDFDFB" stroke-width="1.5"/>
+    <circle cx="36" cy="44" r="16" fill="none" stroke="#1B1B1B" stroke-opacity=".45" stroke-width="2"/></g>
+   <g fill="#D7AE52" stroke="#A9832F" stroke-width="2"><circle cx="222" cy="238" r="15"/><circle cx="250" cy="254" r="15"/><circle cx="212" cy="264" r="15"/></g>
+   <ellipse cx="556" cy="268" rx="48" ry="9" fill="#000" opacity=".18"/>
+   <ellipse cx="554" cy="226" rx="48" ry="42" fill="#B5643A"/><rect x="538" y="176" width="32" height="14" rx="5" fill="#9C5230"/>
+   <rect x="534" y="200" width="40" height="6" rx="3" fill="#5A2A14"/>
+   <path d="M520 218q9-22 28-27" stroke="#fff" stroke-opacity=".35" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+}
+
+function picAltar(){
+  let dots = ''; [110,654].forEach(x=>{ for (let i = 0; i < 5; i++) dots += `<circle cx="${x+18}" cy="${46+i*30}" r="4" fill="#E2B04A"/>`; });
+  const candle = x => `<circle cx="${x}" cy="114" r="20" fill="#F6C453" opacity=".22"/><path d="M${x} 98q8 14 0 22q-8-8 0-22z" fill="#F6C453"/><rect x="${x-5}" y="122" width="10" height="62" fill="#C8312A"/><rect x="${x-8}" y="184" width="16" height="12" fill="#B08A45"/>`;
+  const fruit = x => `<ellipse cx="${x}" cy="194" rx="28" ry="6" fill="#E6DDCB"/><circle cx="${x-10}" cy="182" r="9.5" fill="#E8902C"/><circle cx="${x+10}" cy="182" r="9.5" fill="#E8902C"/><circle cx="${x}" cy="170" r="9.5" fill="#F0A040"/>`;
+  return `<rect width="800" height="300" fill="url(#gAltar)"/>
+   <rect x="110" y="20" width="36" height="170" fill="#C8312A"/><rect x="654" y="20" width="36" height="170" fill="#C8312A"/>${dots}
+   <ellipse cx="380" cy="130" rx="190" ry="96" fill="#F3B562" opacity=".1"/>
+   <rect y="244" width="800" height="56" fill="#2A140D"/>
+   <path d="M366 108c-10-14 10-22 0-38s10-26-2-42M354 112c-8-10 6-18-2-30" stroke="#fff" stroke-opacity=".32" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M356 172V112M366 172V106M376 172V112" stroke="#7A3A20" stroke-width="2"/>
+   <circle cx="356" cy="112" r="2" fill="#F26B3A"/><circle cx="366" cy="106" r="2" fill="#F26B3A"/><circle cx="376" cy="112" r="2" fill="#F26B3A"/>
+   ${candle(236)}${candle(496)}${fruit(290)}${fruit(442)}
+   <path d="M328 196q38-46 76 0z" fill="#A07C43"/><rect x="322" y="192" width="88" height="6" rx="3" fill="#8A6A36"/>
+   <rect x="184" y="196" width="364" height="16" fill="#4A2B1A"/><rect x="198" y="212" width="336" height="62" fill="#3A2115"/>
+   <rect x="218" y="224" width="296" height="38" fill="none" stroke="#8A5A2C" stroke-width="2"/>
+   <rect x="198" y="274" width="14" height="26" fill="#3A2115"/><rect x="520" y="274" width="14" height="26" fill="#3A2115"/>
+   ${fig(554, 292, 168)}
+   <g transform="translate(562 142)"><circle r="4.8" fill="#FDFDFB"/><circle cx="5.5" cy="-3" r="4" fill="#FDFDFB"/><circle cx="2.5" cy="4.5" r="3.4" fill="#F1F1E8"/></g>`;
+}
+
+function picOpera(){
+  let folds = '', scal = '', heads = '';
+  [[110,110],[580,110]].forEach(([x,w])=>{ folds += `<rect x="${x}" y="24" width="${w}" height="212" fill="#B5322A"/>`; for (let i = 0; i < w; i += 16) folds += `<rect x="${x+i}" y="24" width="7" height="212" fill="#8E211B"/>`; });
+  let d = 'M100 14H700V40'; for (let x = 700; x > 100; x -= 50) d += `q-25 18-50 0`; d += 'Z';
+  scal = `<path d="${d}" fill="#B5322A"/><path d="M100 40H700" stroke="#D9A441" stroke-width="2" opacity=".6"/>`;
+  const r = rng(13);
+  for (let i = 0; i < 15; i++){ const x = 10 + i*56 + Math.floor(r()*14), y = 282 + Math.floor(r()*10), bun = r() > .45;
+    heads += `<ellipse cx="${x}" cy="${y+26}" rx="34" ry="22" fill="#060606"/><circle cx="${x}" cy="${y}" r="17" fill="#0B0B0B"/>${bun?`<circle cx="${x+(i%2?14:-14)}" cy="${y-6}" r="7" fill="#0B0B0B"/>`:''}`; }
+  return `<rect width="800" height="300" fill="#121212"/>
+   <rect x="110" y="24" width="580" height="212" fill="url(#gStage)"/>
+   <ellipse cx="400" cy="214" rx="150" ry="20" fill="#F6E3A1" opacity=".26"/>
+   <rect x="110" y="206" width="580" height="30" fill="#6B3A20"/>
+   <path d="M386 120 348 66l22-4zM414 120l38-54-22-4z" fill="#C8312A"/><path d="M390 122 362 60l18 0zM410 122l28-62h-18z" fill="#2F5D4A"/>
+   <path d="M392 92C360 40 330 28 296 30M408 92C440 40 470 28 504 30" stroke="#F0E2B6" stroke-width="3" fill="none" stroke-linecap="round"/>
+   <path d="M372 122h56l22 92H350z" fill="#D9A441"/><path d="M380 122h40l8 92h-56z" fill="#C8312A" opacity=".55"/>
+   <path d="M374 128 326 196l14 8 46-64zM426 128l48 68-14 8-46-64z" fill="#FDFDFB"/>
+   <circle cx="400" cy="106" r="12" fill="#F0D2B0"/><path d="M386 100q14-24 28 0z" fill="#C8312A"/><circle cx="400" cy="86" r="4" fill="#D9A441"/>
+   ${folds}${scal}<rect x="100" y="14" width="600" height="224" fill="none" stroke="#D9A441" stroke-width="4"/>
+   ${heads}`;
+}
+
+function picProcession(){
+  let graves = '', people = ''; const r = rng(17);
+  for (let i = 0; i < 40; i++){ const x = 420 + Math.floor(r()*380), y = 60 + Math.floor(r()*80); graves += `<rect x="${x}" y="${y}" width="8" height="5" fill="#E3E6E0" opacity=".9"/>`; }
+  for (let i = 12; i >= 0; i--){ const t = i/12; people += fig(190 + t*390, 296 - t*124, 150*(1 - .72*t)); }
+  return `<rect width="800" height="300" fill="#E8EBE5"/>
+   <path d="M300 160C420 40 560 30 800 70V200H300Z" fill="#B5C2B8"/>${graves}
+   <path d="M0 190C160 150 300 176 440 168S700 150 800 166V300H0Z" fill="#9CAEA2"/>
+   <path d="M60 300H330L612 170H566Z" fill="#DCD4C3"/>
+   ${people}`;
+}
+
+function picEstate(hi){
+  const blocks = [[30,150,200,'#EAD9B0'],[200,120,236,'#CFE3D8'],[340,170,190,'#E8BBA6'],[530,130,226,'#D9DAE8'],[680,140,180,'#EFE3C4']];
+  const r = rng(23); let out = '';
+  blocks.forEach(([x,w,h,c],bi)=>{
+    const top = 262 - h;
+    out += `<rect x="${x}" y="${top}" width="${w}" height="${h}" fill="${c}"/><rect x="${x+w-12}" y="${top}" width="12" height="${h}" fill="#000" opacity=".08"/><rect x="${x}" y="${top}" width="${w}" height="4" fill="#fff" opacity=".4"/>`;
+    for (let yy = top + 14; yy < 248; yy += 15){
+      for (let xx = x + 10; xx < x + w - 20; xx += 16){
+        const lit = r() > .7, mark = hi && bi === 2 && yy === top + 14 + 15*6 && xx === x + 10 + 16*4;
+        out += mark ? `<circle cx="${xx+4}" cy="${yy+3}" r="14" fill="#F6D77A" opacity=".45"/><rect x="${xx}" y="${yy}" width="9" height="7" fill="#C8312A"/>`
+                    : `<rect x="${xx}" y="${yy}" width="9" height="7" fill="${lit?'#F6D77A':'#5E6E73'}" opacity="${lit?1:.5}"/>`;
+      }
+    }
+  });
+  return `<rect width="800" height="300" fill="url(#gDusk)"/>
+   <circle cx="600" cy="186" r="44" fill="#F8DDA8"/>
+   <path d="M0 150h60v-30h50v40h70v-20h60V262H0Z" fill="#B7C5CC"/><path d="M560 262V130h70v20h60v-40h50v40h60V262Z" fill="#B7C5CC"/>
+   ${out}<rect y="260" width="800" height="40" fill="#6F8F7B"/>
+   <g fill="#3F6B4A"><circle cx="180" cy="262" r="20"/><circle cx="200" cy="252" r="16"/><circle cx="512" cy="262" r="18"/><circle cx="760" cy="264" r="22"/></g>
+   ${fig(470, 286, 54)}`;
+}
+
+const PICS = { village:()=>picVillage(false), war:picWar, sea:picSea, house:picHouse, letter:picLetter,
+  altar:picAltar, opera:picOpera, procession:picProcession, estate:()=>picEstate(false) };
+const svgWrap = (inner, label) => `<div class="pic-pan"><svg viewBox="0 0 800 300" preserveAspectRatio="xMidYMid meet" role="img" aria-label="${label}">${inner}</svg></div><span class="pan-hint" aria-hidden="true">↔ 左右滑動看全景</span>`;
+
+function braidSVG(p){
+  const W = 470, seg = 10, n = Math.floor(W/seg), filled = Math.max(2, Math.round(n*p));
+  let s = '';
+  for (let i = 0; i < filled; i++){ const x = 4 + i*seg;
+    s += `<ellipse cx="${x+3}" cy="8.5" rx="6.5" ry="3.6" transform="rotate(28 ${x+3} 8.5)" fill="#1B1B1B"/><ellipse cx="${x+8}" cy="13" rx="6.5" ry="3.6" transform="rotate(-28 ${x+8} 13)" fill="#333"/>`; }
+  const e = 4 + filled*seg + 4;
+  s += `<rect x="${e}" y="6" width="6" height="10" rx="1" fill="#C8312A"/><path d="M${e+6} 11q8 0 13 7M${e+6} 11q9-2 15 1" stroke="#C8312A" stroke-width="1.8" fill="none"/>`;
+  if (e + 30 < W + 20) s += `<path d="M${e+30} 11H${W+24}" stroke="#1B1B1B" stroke-opacity=".28" stroke-dasharray="2 6"/>`;
+  return s;
+}
+
+/* ================= 劇情 ================= */
+const SCENES = [
+{
+  id:'t1', type:'choice', ch:0, year:1938, place:'順德', pic:'village',
+  title:'絲廠關門了',
+  text:()=>'<p>村裡的絲廠一間接一間關門。阿媽說，弟妹還小，家裡要靠你了。</p><p>同村的姊妹早已出外{{打住家工}}，每月寄錢回鄉；也有人「包{{水腳}}」下南洋。你收拾好一個藤箱。</p>',
+  prompt:'你往哪裡去？',
+  choices:[
+    {label:'經廣州，南下香港', fx:{home:1,self:1}, set:s=>{s.path='hk'}, log:'經廣州南下香港',
+     who:'劉婆婆、張婆婆', echo:'劉婆婆先寄住在佛山的舅舅家，約 1947 年才到香港；來自番禺紫坭的張婆婆，約 1949 年來港。'},
+    {label:'「包水腳」下南洋，去越南堤岸', fx:{self:2}, set:s=>{s.path='vn'}, log:'「包水腳」去越南堤岸',
+     who:'黃婆婆', echo:'十七歲由番禺同鄉免息墊支「水腳」去越南堤岸（找到工再慢慢還），一去三十多年。她在堤岸養成了喝咖啡的習慣，說沒咖啡喝就糟了。'},
+    {label:'跟同村姊妹，先去澳門', fx:{sis:2}, set:s=>{s.path='mo'}, log:'隨姊妹先到澳門',
+     who:'訪談整理', echo:'離鄉的路不只一條：有人經廣州到香港，有人下南洋，也有人先落腳澳門，再輾轉南下。'}
+  ]
+},
+{
+  id:'war', type:'choice', ch:0, year:1942, place:s=>({hk:'香港',vn:'堤岸',mo:'澳門'})[s.path], pic:'war',
+  title:'戰火',
+  text:s=>({
+    hk:'<p>1941 年 12 月，日軍佔領香港。米糧配給，物價飛漲，不少大戶人家逃難離港，你這份工也朝不保夕。</p>',
+    vn:'<p>太平洋戰爭爆發，日軍進駐越南。堤岸的華人商號人心惶惶，事頭也在盤算去留。</p>',
+    mo:'<p>澳門雖然中立，卻擠滿了逃難的人。工難找，米更貴。</p>'
+  })[s.path] + '<p>鄉下來信：家裡快斷糧了。</p>',
+  prompt:'你怎樣應對？',
+  choices:[
+    {label:'把僅有的積蓄全部寄回鄉', fx:{home:2,sav:-1}, log:'戰時把積蓄寄回鄉',
+     who:'訪談整理', echo:'寄錢回鄉，是媽姐與原鄉最長久的連繫：有人到郵政局或銀行匯款，也有人託{{水客}}把錢帶回去。'},
+    {label:'先保住這份工，咬緊牙關儲錢', fx:{sav:1,self:1}, log:'戰時保住工作、儲錢',
+     who:'郭婆婆、鄭婆婆', echo:'戰爭打亂了許多人的路。郭婆婆約在日佔時期（1941–1945）來到香港，鄭婆婆約在 1942–1944 年間抵港。'}
+  ]
+},
+{
+  id:'mo2hk', type:'choice', ch:0, year:1946, place:'澳門', pic:'sea', when:s=>s.path==='mo',
+  title:'香港重光',
+  text:()=>'<p>戰爭結束，香港百業復甦，大戶人家重新請人。澳門的姊妹對你說：「落香港啦，嗰邊人工好啲。」</p>',
+  choices:[
+    {label:'跟姊妹一起坐船去香港', fx:{sis:1}, set:s=>{s.path='hk'; s.flags.fromMo=true}, log:'隨姊妹由澳門到香港',
+     who:'時代背景', echo:'1945–1948 年，香港重光，百業復甦；1949 年後，又有一波移民潮南下。'}
+  ]
+},
+{ id:'m1', type:'myth', ch:0, myth:'t1' },
+{
+  id:'t2a', type:'choice', ch:1, year:1950, wage:15, place:workPlace, pic:'house',
+  title:'一腳踢',
+  text:s=> s.path==='vn'
+    ? '<p>你在堤岸一戶華商家中{{打住家工}}，{{一腳踢}}：煮飯、洗衫、打掃、{{湊仔}}，全部一手包辦，包食包住。</p><p>{{事頭婆}}待你不薄。可是同鄉姊妹說，西貢有戶人家肯出高一倍的人工。</p>'
+    : '<p>你在九龍塘一戶人家{{打住家工}}，{{一腳踢}}：煮飯、洗衫、打掃、{{湊仔}}，全部一手包辦。月薪十五元，包食包住。</p><p>{{事頭婆}}待你不薄。可是同鄉姊妹說，半山有戶人家肯出高一倍的人工。</p>',
+  prompt:'留，還是走？',
+  choices:[
+    {label:'留下，守住這頭家', fx:{boss:2}, set:s=>{s.flags.loyal=true}, log:'留在原僱主家',
+     who:'何婆婆、吳婆婆', echo:'何婆婆在又一村同一戶人家做了約五十年；吳婆婆從七天大帶少爺到三十歲，少爺成親時仍堅持不讓對方跪下敬茶：「你有錢請我呀。」'},
+    {label:'轉工，向更高的人工走', fx:{sav:2,self:1}, set:s=>{s.flags.moved=true}, log:'轉工求高薪',
+     who:'郭婆婆、劉婆婆', echo:'郭婆婆在淺水灣只做兩個月便走，再由金馬倫道七十五元跳到黃泥涌峽道一百元；劉婆婆則由同鄉在巷口接頭，一口氣從十五元跳到五十元。'}
+  ]
+},
+{
+  id:'t2b', type:'choice', ch:1, year:1958, wage:50, place:workPlace, pic:'letter',
+  title:'出糧',
+  text:()=>'<p>月底出糧。錢握在手裡，怎樣用，由你自己決定。</p>',
+  prompt:'你怎樣分配這份人工？',
+  choices:[
+    {label:'大部分寄回鄉', fx:{home:2}, log:'每月寄錢回鄉',
+     who:'劉婆婆', echo:'劉婆婆定期到郵政局或銀行，把錢寄回鄉下。'},
+    {label:'跟姊妹「埋會」，合力儲錢', fx:{sis:2,sav:1}, set:s=>{s.flags.hui=true}, log:'與姊妹埋會',
+     who:'訪談整理', echo:'{{埋會}}是姊妹之間的互助儲蓄。六十多位姊妹靠埋會合資，買下了黃大仙一間磚屋。'},
+    {label:'自己存進銀行', fx:{sav:2,self:1}, log:'自己存錢',
+     who:'吳婆婆、凌婆婆', echo:'吳婆婆 1944 年初薪二十元加米票，專買一毫兩個的隔夜麵包省錢；凌婆婆出糧全寄回鄉，靠客人賞的「下欄」小費存錢防病。'}
+  ]
+},
+{ id:'m2', type:'myth', ch:1, myth:'t2' },
+{
+  id:'t3', type:'choice', ch:2, year:1962, place:workPlace, pic:'altar',
+  title:'提親',
+  text:()=>'<p>鄉下阿媽託人捎信：替你說了一門親事，對方要你辭工回鄉。</p><p>同屋的姊妹卻說：「不如{{梳起}}，同我哋一樣。」</p>',
+  prompt:'你怎樣回覆？',
+  choices:[
+    {label:'擺酒梳起：挽髻、簪花、神前立誓', fx:{sis:2,self:1}, set:s=>{s.flags.combed=true}, log:'擺酒梳起',
+     who:'何婆婆', echo:'儀式中在髻邊{{簪花}}，是禮成的一環。不過九位受訪者中，只有兩三位有正式儀式；何婆婆約七十歲才拜神梳起，那套衣服她一直保留著。'},
+    {label:'不擺儀式，推掉婚事，繼續打工', fx:{self:2,sav:1}, log:'不擺儀式，決定不嫁',
+     who:'郭婆婆', echo:'郭婆婆被姐姐安排相親，一個打破茶杯賴她、另一個要她婚後賣涼茶，她乾脆拒絕：「我有工作，住得好，又沒有人管我，喜歡花多些可以，少一點又可以。」'},
+    {label:'答應婚事，辭工回鄉',
+     alt:'你辭了工，回鄉成親。從此，工錢不再由自己支配。幾位婆婆都說過，嫁了人，就要交出收入、失去自由。這是另一種人生，但不是這些媽姐選擇的路。'}
+  ]
+},
+{ id:'m3', type:'myth', ch:2, myth:'t3' },
+{
+  id:'t5a', type:'choice', ch:3, year:1966, wage:100, place:workPlace, pic:s=>s.path==='vn'?'house':'opera',
+  title:'放假日',
+  text:s=> s.path==='vn'
+    ? '<p>難得放一天假。你換上一身乾淨整齊的衣裳出門，街角的咖啡店已經開門。</p>'
+    : '<p>難得放一天假。你換上一身乾淨整齊的衣裳出門。</p>',
+  prompt:'這一天，你怎樣過？',
+  choices:[
+    {label:'去戲院看大戲', when:s=>s.path!=='vn', fx:{sis:1,sav:-1}, log:'去戲院看大戲',
+     who:'郭婆婆、張婆婆', echo:'郭婆婆下班後步行到普慶戲院看任劍輝；張婆婆常到高陞、太平戲院看{{大戲}}，散場沒車，就走路回家。'},
+    {label:'坐七個鐘頭車，去大叻度假', when:s=>s.path==='vn', fx:{self:1,sav:-1}, log:'去大叻度假',
+     who:'黃婆婆', echo:'黃婆婆常坐七小時車去大叻度假。說起在越南養成的咖啡癮，她說：「沒咖啡喝就糟了。」'},
+    {label:'約姊妹飲茶、去旅行', fx:{sis:2,sav:-1}, log:'與姊妹飲茶、旅行',
+     who:'張婆婆', echo:'張婆婆與六十多位姊妹合買青山「淨苑」，放假便聚在一起炒粉、煲粥、煮齋、打麻雀，有時連老闆也一同帶去走走。'},
+    {label:'跟老爺一家去看戲', when:s=>s.path!=='vn', fx:{boss:1}, log:'隨僱主一家看戲',
+     who:'何婆婆', echo:'何婆婆記得利舞臺，是老爺買票帶她去看的。親密與階序，坐在同一個戲院裡。'},
+    {label:'不出門了，把錢省下來', fx:{sav:1}, log:'省錢不出門',
+     who:'鄭婆婆、何婆婆', echo:'鄭婆婆一輩子不打牌，放工買布自學裁大襟衫、捲盤扣；何婆婆也不愛逛街，做完家務便雙冷織毛衣寄回鄉、縫餐椅套。'}
+  ]
+},
+{
+  id:'t5b', type:'choice', ch:3, year:1970, place:workPlace, pic:'house',
+  title:'長辮',
+  text:()=>'<p>不少姊妹剪了辮，說方便。你的長辮已經垂過腰，每天天未光就要起身梳頭。</p>',
+  prompt:'留，還是剪？',
+  choices:[
+    {label:'留住長辮，繼續穿白衫黑褲', fx:{sis:1}, set:s=>{s.flags.braid=true}, log:'留住長辮',
+     who:'鄭婆婆、張婆婆', echo:'鄭婆婆說昔日買清油塗頭髮，長辮會烏黑發亮；張婆婆說有些姊妹嫌辮子不夠厚，還會去水坑口買頭髮來駁。'},
+    {label:'剪掉長辮', fx:{self:1}, log:'剪掉長辮',
+     who:'鄭婆婆、張婆婆', echo:'鄭婆婆的大鬆辮曾垂到腳踝，後來不流行便剪了；張婆婆長到屁股的辮子剪下後一直留到年老，直到約十年前見水坑口再無人整頭，才把它丟掉。'}
+  ]
+},
+{
+  id:'funeral', type:'choice', ch:3, year:1972, place:'掃桿埔', pic:'procession', when:s=>s.path!=='vn',
+  title:'送殯',
+  text:()=>'<p>王姐過身了。出殯那天，六十多位媽姐穿上白衣黑褲，一同送她到掃桿埔。</p>',
+  choices:[
+    {label:'穿上白衫黑褲，一同送殯', fx:{sis:1}, log:'為姊妹送殯',
+     who:'張婆婆', echo:'說起那天的場面，張婆婆只有一句：「一班媽姐，好威呀。」'}
+  ]
+},
+{ id:'m5', type:'myth', ch:3, myth:'t5' },
+{
+  id:'vn2hk', type:'choice', ch:4, year:1975, place:'堤岸', pic:'sea', when:s=>s.path==='vn',
+  title:'離開堤岸',
+  text:()=>'<p>越戰結束，堤岸的華人陸續離開。你在越南住了三十多年，決定到香港投靠姊妹。</p>',
+  choices:[
+    {label:'收拾行李，坐船去香港', fx:{sis:1},
+     set:s=>{s.path='hk'; s.flags.fromVn=true; s.flags.moved=true; s.stats.boss=Math.min(s.stats.boss,1);},
+     log:'由堤岸到香港',
+     who:'時代背景', echo:'1970 年代，香港推行十年建屋計劃（1972–1982），公屋一座座落成。到了香港，你要從頭找僱主。'}
+  ]
+},
+{
+  id:'homeReq', type:'choice', ch:4, year:1976, wage:200, place:workPlace, pic:'letter',
+  title:'鄉下來信',
+  text:()=>'<p>鄉下又來信：弟弟想在江門買屋，問你能不能出一份力。</p>',
+  prompt:'你怎樣回信？',
+  choices:[
+    {label:'寄一大筆錢，替家人買屋', fx:{home:2,sav:-2}, set:s=>{s.flags.boughtHome=true}, log:'替鄉下家人買屋',
+     who:'黃婆婆', echo:'黃婆婆在江門為侄子買了屋，產權卻登記在弟弟名下。「我也在江門買了房子給他們。」'},
+    {label:'婉拒，把錢留給自己養老', fx:{sav:1,self:1}, log:'把錢留給自己養老',
+     who:'劉婆婆', echo:'劉婆婆形容，人工由十五、五十、一百升到兩百元，像一級一級上樓梯。'}
+  ]
+},
+{
+  id:'loan', type:'choice', ch:4, year:1978, place:workPlace, pic:'estate', when:s=>s.stats.boss>=3,
+  title:'事頭婆的提議',
+  text:()=>'<p>{{事頭婆}}知道你想有個自己的地方，對你說：「我無息借筆錢俾你買樓花，每個月喺人工度扣。」</p>',
+  prompt:'你接受嗎？',
+  choices:[
+    {label:'接受，借錢買樓', fx:{sav:2,boss:1}, set:s=>{s.flags.loan=true}, log:'接受無息借款買樓',
+     who:'郭婆婆', echo:'郭婆婆靠自己的積蓄加上事頭婆的無息借款（每月扣工資、再靠做會存錢還清），買下灣仔蘭杜街約四百呎的兩房單位，放租給港大學生十四年。'},
+    {label:'謝過好意，不想欠人情', fx:{self:1}, log:'婉拒借款',
+     who:'訪談整理', echo:'工資上升、姊妹埋會、僱主借貸，不同的路，都可能通往一個自己的居所。'}
+  ]
+},
+{ id:'m6', type:'myth', ch:4, myth:'money' },
+{
+  id:'retire', type:'choice', ch:5, year:1985, place:workPlace, pic:'house',
+  title:'做到幾時',
+  text:()=>'<p>1980 年代，外傭政策開放，菲傭越來越多，媽姐越來越少。</p><p>{{事頭婆}}問你：「你打算做到幾時？」</p>',
+  choices:[
+    {label:'做下去，住家工本來就沒有退休', fx:{sav:2,boss:1}, set:s=>{s.retireAge=80}, log:'一直做到八十歲',
+     who:'凌婆婆、劉婆婆', echo:'住家工沒有退休制度。凌婆婆做到八十歲，劉婆婆一做三十八年。'},
+    {label:'退休，再做幾年半日散工', fx:{sav:1,self:1}, set:s=>{s.retireAge=66}, log:'退休後再做半日工',
+     who:'郭婆婆', echo:'郭婆婆退休後，又做了兩三年半日清潔工作。'}
+  ]
+},
+{
+  id:'housing', type:'final', ch:5, year:s=>s.retireAge===80?2002:1991, place:'香港', pic:'estate',
+  title:'晚年住在哪裡',
+  text:s=>`<p>你已經${numCN(s.year-BORN)}歲，要離開主人家了。一生寄住在別人家裡，現在要替自己找一個家。</p>`,
+  prompt:'能走哪條路，看你一路上的選擇。',
+  choices:[
+    {label:'用姊妹的身份證，合資申請公屋', req:s=>s.stats.sis>=3, reqText:'需要姊妹 3 點', ending:'lau'},
+    {label:'搬進姊妹埋會合資的磚屋', req:s=>s.flags.hui && s.stats.sis>=3, reqText:'需要曾與姊妹埋會，而且姊妹 3 點', ending:'hui'},
+    {label:'住進用無息借款買下的單位', req:s=>s.flags.loan, reqText:'需要接受過事頭婆的無息借款', ending:'kwok'},
+    {label:'用一生積蓄，自置單位', req:s=>s.stats.sav>=4, reqText:'需要積蓄 4 點', ending:'cheung'},
+    {label:'由老爺買樓安置', req:s=>s.stats.boss>=4, reqText:'需要僱主 4 點', ending:'ho'},
+    {label:'投靠齋堂，再轉入安老院', ending:'temple'}
+  ]
+}
+];
+
+/* ================= 狀態 ================= */
+let S;
+const fresh = () => ({i:-1, ch:0, year:null, place:'', path:null, wage:null, retireAge:null,
+  stats:{sav:0, home:1, sis:0, self:0, boss:0}, flags:{}, log:[], ending:null});
+const val = x => typeof x === 'function' ? x(S) : x;
+const clamp = n => Math.max(0, Math.min(MAX, n));
+
+const $ = id => document.getElementById(id);
+const stage = $('stage'), hud = $('hud'), tip = $('tip');
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rich = t => t.replace(/\{\{(.+?)\}\}/g, (m,w) => GLOSS[w] ? `<span class="term" role="button" tabindex="0" data-term="${w}">${w}</span>` : w);
+const icon = (k, cls='') => `<svg class="${cls}" aria-hidden="true"><use href="#i-${k}"/></svg>`;
+
+/* ---------- HUD ---------- */
+function renderHUD(changed = {}){
+  hud.hidden = false;
+  $('chap').textContent = `第${CN[S.ch+1]}章　${CHAPTERS[S.ch]}`;
+  $('braid').innerHTML = braidSVG(S.ending ? 1 : Math.max(.04, (S.i + 1) / SCENES.length));
+  $('stats').innerHTML = STATS.map(([k,name,desc])=>{
+    const v = S.stats[k], d = changed[k] || 0;
+    const dots = Array.from({length:MAX},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('');
+    return `<li class="stat${d>0?' up':d<0?' down':''}" title="${name}：${desc}">${icon(k)}<span class="lbl">${name}</span><span class="dots" role="img" aria-label="${name} ${v}／${MAX}">${dots}</span></li>`;
+  }).join('');
+  if (Object.keys(changed).length) setTimeout(()=>document.querySelectorAll('.stat.up,.stat.down').forEach(el=>el.classList.remove('up','down')), 1500);
+}
+
+function caption(){
+  const inVn = S.path === 'vn', step = inVn ? -1 : WAGES.indexOf(S.wage);
+  const wage = (!inVn && S.wage != null && !S.ending)
+    ? `<span>月薪${numCN(S.wage)}元<span class="stair" aria-hidden="true">${WAGES.map((w,i)=>`<i class="${i<=step?'on':''}" style="height:${4+i*3}px"></i>`).join('')}</span></span>` : '';
+  return `<p class="cap"><b>${S.place}</b><span>${yearCN(S.year)}年</span><span>${numCN(S.year-BORN)}歲</span>${wage}</p>`;
+}
+
+/* ---------- 流程 ---------- */
+function advance(){
+  for (let j = S.i + 1; j < SCENES.length; j++){
+    const sc = SCENES[j];
+    if (!sc.when || sc.when(S)){ S.i = j; renderScene(sc, true); return; }
+  }
+}
+
+function renderScene(sc, isNew){
+  hideTip();
+  S.ch = sc.ch;
+  if (sc.type === 'myth'){ renderHUD(); renderMyth(sc); after(true); return; }
+  S.year = val(sc.year);
+  S.place = val(sc.place) || S.place;
+  let raise = null;
+  if (isNew && sc.wage && S.path !== 'vn' && sc.wage !== S.wage){ if (S.wage != null) raise = sc.wage; S.wage = sc.wage; }
+  renderHUD();
+  const list = sc.choices.filter(c => !c.when || c.when(S));
+  let n = 0;
+  const items = list.map((c,idx)=>{
+    const ok = !c.req || c.req(S);
+    return `<li><button type="button" class="opt" data-i="${idx}"${ok?'':' disabled'}><span class="k" aria-hidden="true">${ok?++n:''}</span><span>${c.label}${ok||!c.reqText?'':`<span class="req">${c.reqText}</span>`}</span></button></li>`;
+  }).join('');
+  stage.innerHTML =
+   `<article class="card">
+      <figure class="pic">${svgWrap(PICS[val(sc.pic)](), sc.title)}${raise?`<span class="stamp">人工加到${numCN(raise)}元</span>`:''}</figure>
+      <div class="paper">${caption()}<h2 class="t">${sc.title}</h2>${rich(val(sc.text))}${sc.prompt?`<p class="ask">${sc.prompt}</p>`:''}</div>
+      <div class="pants" id="pants"><ul class="opts">${items}</ul></div>
+    </article>`;
+  stage.querySelectorAll('.opt').forEach(b=>b.addEventListener('click', ()=>choose(sc, list[+b.dataset.i])));
+  after(true);
+}
+
+function choose(sc, c){
+  hideTip();
+  if (c.alt){
+    $('pants').innerHTML = `<div class="echo"><p class="picked">${c.label}</p><div class="slip era"><p class="by">另一種人生</p><p class="say">${c.alt}</p></div><button type="button" class="go line" id="back">回到這個抉擇</button></div>`;
+    $('back').addEventListener('click', ()=>renderScene(sc, false));
+    focusFirst(); return;
+  }
+  if (c.ending){
+    S.ending = c.ending;
+    S.log.push({year:S.year, text:'晚年：' + ENDINGS[c.ending].place});
+    renderEnding(); return;
+  }
+  const before = {...S.stats};
+  if (c.fx) for (const k in c.fx) S.stats[k] = clamp(S.stats[k] + c.fx[k]);
+  if (c.set) c.set(S);
+  for (const k in S.stats) S.stats[k] = clamp(S.stats[k]);
+  const changed = {};
+  STATS.forEach(([k])=>{ const d = S.stats[k] - before[k]; if (d) changed[k] = d; });
+  S.log.push({year:S.year, text:c.log});
+  renderHUD(changed);
+  const era = c.who === '時代背景', person = !['訪談整理','時代背景'].includes(c.who);
+  const ds = STATS.filter(([k])=>changed[k]).map(([k,name])=>{ const d = changed[k];
+    return `<li class="${d>0?'up':'down'}">${icon(k)}${name} ${d>0?'+':'−'}${Math.abs(d)}</li>`; }).join('');
+  $('pants').innerHTML =
+   `<div class="echo">
+      <p class="picked">${c.label}</p>
+      <div class="slip${era?' era':''}"><p class="by">${person ? c.who + '的口述' : c.who}</p><p class="say">${rich(c.echo)}</p></div>
+      ${ds?`<ul class="ds" aria-label="數值變化">${ds}</ul>`:''}
+      <button type="button" class="go" id="next">繼續</button>
+    </div>`;
+  $('next').addEventListener('click', advance);
+  focusFirst();
+}
+
+/* ---------- 迷思卡 ---------- */
+const mythHTML = m => `<div class="flip" id="flipBox" role="button" tabindex="0" aria-pressed="false" aria-label="迷思翻轉卡，點擊可正反翻面"><div class="flip-in" id="flipIn">
+   <div class="face f"><span class="seal">迷思</span><p class="mq">${rich(m.q)}</p><p class="rehint">點卡片或下方按鈕翻面 ↻</p></div>
+   <div class="face b" aria-hidden="true"><span class="seal">實況</span><p class="ma">${rich(m.a)}</p><p class="rehint">再點一下可翻回題目 ↻</p></div></div></div>`;
+function toggleFlip(){
+  const f = $('flipIn'), box = $('flipBox');
+  if (!f) return false;
+  const on = f.classList.toggle('on');
+  if (box) box.setAttribute('aria-pressed', on ? 'true' : 'false');
+  f.querySelector('.f').setAttribute('aria-hidden', on ? 'true' : 'false');
+  f.querySelector('.b').setAttribute('aria-hidden', on ? 'false' : 'true');
+  return on;
+}
+function bindFlipCard(onToggle){
+  const box = $('flipBox');
+  if (!box) return;
+  const run = e => {
+    if (e.target && e.target.closest && e.target.closest('.term')) return;
+    const on = toggleFlip();
+    if (onToggle) onToggle(on);
+  };
+  box.addEventListener('click', run);
+  box.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' '){
+      if (e.target && e.target.classList && e.target.classList.contains('term')) return;
+      e.preventDefault(); run(e);
+    }
+  });
+}
+
+function renderMyth(sc){
+  let seen = false;
+  stage.innerHTML =
+   `<article class="card myth">
+      <div class="paper">${mythHTML(MYTHS[sc.myth])}</div>
+      <div class="pants" id="pants"><p class="hint">你也這樣以為嗎？翻過來，看口述怎麼說。</p><button type="button" class="go" id="flipBtn">翻過來</button></div>
+    </article>`;
+  const updatePants = on => {
+    if (!seen && on){
+      seen = true;
+      $('pants').innerHTML = `<p class="hint">「${CHAPTERS[sc.ch]}」一章完。</p><div class="acts"><button type="button" class="go" id="next">下一章</button><button type="button" class="go line" id="reflipBtn">翻回題目 ↻</button></div>`;
+      $('next').addEventListener('click', advance);
+      $('reflipBtn').addEventListener('click', () => updatePants(toggleFlip()));
+      focusFirst();
+    } else if (seen){
+      const rb = $('reflipBtn');
+      if (rb) rb.textContent = on ? '翻回題目 ↻' : '再看實況 ↻';
+    }
+  };
+  $('flipBtn').addEventListener('click', () => updatePants(toggleFlip()));
+  bindFlipCard(updatePants);
+}
+
+/* ---------- 開場 ---------- */
+function renderIntro(){
+  hud.hidden = true;
+  stage.innerHTML =
+   `<article class="card intro">
+      <figure class="pic tall">${svgWrap(picVillage(true), '順德的桑基魚塘，一位提著藤箱的媽姐')}</figure>
+      <div class="paper">
+        <h1 class="t hero">一個媽姐的一生</h1>
+        <p class="lede">她們一生寄人籬下，卻養出了自己的獨立。</p>
+        <p>1930 年代，珠江三角洲的蠶絲業衰落，大批女工離鄉，到廣州、香港、澳門和南洋${rich('{{打住家工}}')}，人稱「媽姐」。這一次，由你走她們走過的路。每一段回聲，都來自 2018–2019 年的口述訪談。</p>
+      </div>
+      <div class="pants">
+        <ul class="legend">${STATS.map(([k,n,d])=>`<li>${icon(k)}<b>${n}</b><span>${d}</span></li>`).join('')}</ul>
+        <p class="small">約四分鐘。點選作答，也可以按選項前的數字鍵。紅色虛線的粵語詞，點一下看解釋。</p>
+        <button type="button" class="go" id="start">開始</button>
+      </div>
+    </article>`;
+  $('start').addEventListener('click', ()=>{ S = fresh(); advance(); });
+  after(false);
+}
+
+/* ---------- 結局 ---------- */
+function loadFound(){ try { return JSON.parse(localStorage.getItem(STORE_KEY)) || []; } catch(e){ return []; } }
+function saveFound(a){ try { localStorage.setItem(STORE_KEY, JSON.stringify(a)); } catch(e){} }
+
+function renderEnding(){
+  const E = ENDINGS[S.ending], st = S.stats;
+  const found = loadFound(); if (!found.includes(S.ending)) found.push(S.ending); saveFound(found);
+  S.place = E.place;
+  renderHUD();
+  const earned = [];
+  if (st.sav >= 4)  earned.push('一筆自己掙來的積蓄');
+  if (st.sis >= 3)  earned.push('一群可以互相照應的姊妹');
+  if (st.home >= 4) earned.push('一份對鄉下家人的承擔');
+  if (st.self >= 4) earned.push('一個由自己作主的人生');
+  if (st.boss >= 4) earned.push('一段既親近、又有分寸的主僱情');
+  earned.push('一個晚年的居所：' + E.place);
+  const years = (S.retireAge === 80 ? 2002 : 1988) - 1938;
+  const extra = [];
+  if (S.flags.fromVn) extra.push('你從堤岸帶回來的，還有一輩子的咖啡癮。');
+  if (S.flags.boughtHome) extra.push('江門那間屋，是你一份一份人工寄回去的。');
+  if (S.flags.braid) extra.push('那條長辮，你一直留著。');
+  if (st.home >= 4) extra.push('像吳婆婆一樣，你一生牽掛著鄉下親人，鄉里與後輩也都記著你的情分。');
+  stage.innerHTML =
+   `<article class="card">
+      <figure class="pic">${svgWrap(picEstate(true), '黃昏的屋邨，其中一扇窗亮著')}</figure>
+      <div class="paper">
+        ${caption()}
+        <p class="pre">你的晚年，最像</p>
+        <h2 class="t big">${E.name}</h2>
+        <p>${rich(E.story)}</p>
+        <p class="you">${E.you}從十六歲離鄉算起，你在別人的家裡住了大約${numCN(years)}年。${extra.join('')}</p>
+        <div class="mini">${mythHTML(MYTHS.t4)}<button type="button" class="go" id="flipBtn">翻過來看實況</button></div>
+      </div>
+      <div class="pants">
+        <p class="h3">你這一生</p>
+        <ul class="life">${S.log.map(l=>`<li><span class="y">${l.year}</span><span>${l.text}</span></li>`).join('')}</ul>
+        <p class="h3">寄人籬下的一生，你替自己掙到</p>
+        <ul class="earned">${earned.map(e=>`<li>${e}</li>`).join('')}</ul>
+        <p class="h3">六種晚年，你找到了${numCN(found.length)}種</p>
+        <ul class="found">${ENDING_ORDER.map(k=>{ const got = found.includes(k);
+          return `<li class="${k===S.ending?'got now':got?'got':''}">${icon('house')}<span>${got?ENDINGS[k].name:'還未找到'}</span></li>`; }).join('')}</ul>
+        <div class="acts"><button type="button" class="go" id="again">再走一次</button><button type="button" class="go line" id="toCoda">前往結論 ↓</button></div>
+      </div>
+    </article>`;
+  const syncEndFlip = on => {
+    const fb = $('flipBtn');
+    if (fb) fb.textContent = on ? '翻回題目 ↻' : '翻過來看實況';
+  };
+  $('flipBtn').addEventListener('click', () => syncEndFlip(toggleFlip()));
+  bindFlipCard(syncEndFlip);
+  $('again').addEventListener('click', ()=>{ S = fresh(); advance(); });
+  $('toCoda').addEventListener('click', ()=>{
+    if (window.parent !== window) post({type:'mamajie-coda'});
+    else location.href = './#coda';
+  });
+  after(true);
+}
+
+/* ---------- 共用 ---------- */
+function focusFirst(){ const el = stage.querySelector('.opt:not([disabled]), .go'); if (el) el.focus({preventScroll:true}); }
+function syncPanSize(figEl){
+  const pan = figEl && figEl.querySelector('.pic-pan');
+  const svg = pan && pan.querySelector('svg');
+  if (!pan || !svg) return null;
+  const h = pan.clientHeight;
+  if (h > 0) svg.style.width = Math.max(pan.clientWidth, Math.round(h * 8 / 3)) + 'px';
+  const maxScroll = pan.scrollWidth - pan.clientWidth;
+  figEl.classList.toggle('can-pan', maxScroll > 4);
+  return { pan, maxScroll };
+}
+
+function initPan(){
+  const figEl = stage.querySelector('.pic');
+  if (!figEl) return;
+  const info = syncPanSize(figEl);
+  if (!info || info.maxScroll <= 4) return;
+  const { pan, maxScroll } = info;
+  const center = Math.round(maxScroll / 2);
+  let cancelled = false, rafId = 0;
+  const cancel = () => {
+    if (!cancelled){ cancelled = true; cancelAnimationFrame(rafId); }
+    figEl.classList.add('panned');
+  };
+  // 桌機滑鼠拖曳支援
+  let dragging = false, dragX = 0, dragScroll = 0;
+  pan.addEventListener('pointerdown', e => {
+    cancel();
+    if (e.pointerType !== 'mouse') return;
+    dragging = true; dragX = e.clientX; dragScroll = pan.scrollLeft;
+    pan.setPointerCapture(e.pointerId);
+  });
+  pan.addEventListener('pointermove', e => {
+    if (!dragging) return;
+    pan.scrollLeft = dragScroll - (e.clientX - dragX);
+  });
+  const endDrag = () => { dragging = false; };
+  pan.addEventListener('pointerup', endDrag);
+  pan.addEventListener('pointercancel', endDrag);
+  pan.addEventListener('touchstart', cancel, {once:true, passive:true});
+  pan.addEventListener('wheel', cancel, {once:true, passive:true});
+  if (reduceMotion){ pan.scrollLeft = center; return; }
+  // 開場由偏左處平緩平移並停在中心，同時暗示可左右滑動
+  const startX = Math.max(0, center - Math.min(center, 95));
+  pan.scrollLeft = startX;
+  const t0 = performance.now(), dur = 1350;
+  const easeOut = p => 1 - Math.pow(1 - p, 3);
+  function tick(t){
+    if (cancelled) return;
+    const p = Math.min(1, (t - t0) / dur);
+    pan.scrollLeft = startX + (center - startX) * easeOut(p);
+    if (p < 1) rafId = requestAnimationFrame(tick);
+    else pan.addEventListener('scroll', () => figEl.classList.add('panned'), {once:true, passive:true});
+  }
+  rafId = requestAnimationFrame(tick);
+}
+
+function after(user){
+  requestAnimationFrame(initPan);
+  if (user){ window.scrollTo({top:0, behavior: reduceMotion ? 'auto' : 'smooth'}); focusFirst(); post({type:'mamajie-scroll'}); }
+  postHeight();
+}
+function post(msg){ if (window.parent !== window) try { window.parent.postMessage(msg, '*'); } catch(e){} }
+function postHeight(){ post({type:'mamajie-height', h: document.documentElement.scrollHeight}); }
+if ('ResizeObserver' in window){ const ro = new ResizeObserver(postHeight); ro.observe(document.body); }
+
+document.addEventListener('keydown', e=>{
+  if (e.key === 'Escape'){ hideTip(); post({type:'mamajie-esc'}); return; }
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('term')){ e.preventDefault(); showTip(e.target); return; }
+  if (e.altKey || e.ctrlKey || e.metaKey) return;
+  const n = parseInt(e.key, 10); if (!n) return;
+  const btns = [...stage.querySelectorAll('.opt:not([disabled])')];
+  if (btns[n-1]){ e.preventDefault(); btns[n-1].click(); }
+});
+
+let tipFor = null;
+function showTip(el){
+  const g = GLOSS[el.dataset.term]; if (!g) return;
+  tip.textContent = g; tip.hidden = false;
+  const r = el.getBoundingClientRect(), tw = tip.offsetWidth, vw = document.documentElement.clientWidth;
+  let x = r.left + scrollX + r.width/2 - tw/2;
+  x = Math.max(scrollX + 8, Math.min(x, scrollX + vw - tw - 8));
+  tip.style.left = x + 'px'; tip.style.top = (r.bottom + scrollY + 8) + 'px';
+  el.setAttribute('aria-describedby','tip'); tipFor = el;
+}
+function hideTip(){ tip.hidden = true; if (tipFor) tipFor.removeAttribute('aria-describedby'); tipFor = null; }
+const canHover = matchMedia('(hover: hover)').matches;
+document.addEventListener('click', e=>{ const t = e.target.closest('.term'); if (t) showTip(t); else hideTip(); });
+document.addEventListener('focusin', e=>{ const t = e.target.closest('.term'); if (t) showTip(t); else hideTip(); });
+if (canHover){
+  document.addEventListener('mouseover', e=>{ const t = e.target.closest('.term'); if (t) showTip(t); });
+  document.addEventListener('mouseout', e=>{ const t = e.target.closest('.term'); if (t && document.activeElement !== t) hideTip(); });
+}
+addEventListener('resize', () => {
+  hideTip();
+  const figEl = stage.querySelector('.pic');
+  if (figEl){
+    const info = syncPanSize(figEl);
+    if (info && info.maxScroll > 4 && !figEl.classList.contains('panned'))
+      info.pan.scrollLeft = Math.round(info.maxScroll / 2);
+  }
+});
+
+S = fresh();
+renderIntro();
+window.__mj = { get state(){ return S; }, SCENES, ENDINGS };
+}
+</script>
+<!--
+  嵌入範例（貼在 index.html 想放遊戲的位置，例如「結論」之前）：
+
+  <section id="game">
+    <iframe id="mjGame" src="game.html" title="一個媽姐的一生：互動抉擇遊戲"
+            style="width:100%;height:820px;border:0;display:block" loading="lazy"></iframe>
+  </section>
+  <script>
+    (function(){
+      var f = document.getElementById('mjGame');
+      addEventListener('message', function(e){
+        if (e.source !== f.contentWindow || !e.data) return;
+        if (e.data.type === 'mamajie-height') f.style.height = e.data.h + 'px';
+        if (e.data.type === 'mamajie-scroll' && f.getBoundingClientRect().top < 0)
+          f.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    })();
+  </script>
+-->
+</body>
+</html>
