@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港最後一代廣東「媽姐」口述歷史文字雲｜晚年身體與居住</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Shippori Mincho (明體) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-ming: 'Noto Serif TC', 'Shippori Mincho', 'PMingLiU', 'MingLiU', 'Songti TC', serif;
+    }
+
+    * {
+      font-family: var(--font-ming);
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-ming);
+      background-color: #FAF8F5;
+      color: #2A2C0C;
+      overflow-x: hidden;
+    }
+
+    /* 隱藏同步尺寸量測沙盒 */
+    #measureSandbox {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* 響應式 1100 x 660 文字雲畫布容器 */
+    .cloud-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 1100 / 660;
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 36px -6px rgba(42, 44, 12, 0.07), 0 4px 12px -2px rgba(54, 0, 1, 0.04);
+      border: 1px solid #e7e2da;
+      margin: 0 auto;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* 文字雲詞語基礎樣式：全水平橫排、適中緊湊密度 */
+    .wc-word {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      writing-mode: horizontal-tb;
+      line-height: 0.94;
+      padding: 0;
+      margin: 0;
+      white-space: nowrap;
+      font-family: var(--font-ming);
+      font-weight: 600;
+      letter-spacing: 0.004em;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, opacity 0.22s ease;
+    }
+
+    /* 非互動背景詞彙 */
+    .wc-deco {
+      pointer-events: none;
+      opacity: 0.96;
+    }
+
+    /* 七大核心互動關鍵詞 */
+    .wc-target {
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 20;
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    }
+
+    .wc-target:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      filter: drop-shadow(0 3px 10px rgba(8, 34, 74, 0.22));
+      text-decoration-color: currentColor;
+      z-index: 30;
+    }
+
+    .wc-target:active {
+      transform: translate(-50%, -50%) scale(1.01);
+    }
+
+    /* 標示互動詞語提示模式 */
+    .highlight-targets .wc-target {
+      outline: 1.5px dashed currentColor;
+      outline-offset: 2px;
+      border-radius: 4px;
+      text-decoration: none;
+      animation: gentlePulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.035);
+      }
+    }
+
+    /* 彈窗淡入與卡片過渡動畫 */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      transform: translateY(16px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* 彈窗內部自訂捲軸 */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between py-5 px-3 sm:px-6 lg:px-8">
+
+  <!-- 隱藏同步尺寸量測沙盒 -->
+  <div id="measureSandbox" aria-hidden="true"></div>
+
+  <!-- 學術頁首與快速篩選導覽列 -->
+  <header class="max-w-6xl w-full mx-auto mb-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3.5 border-b border-stone-200/90">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#360001] bg-white border border-stone-200 px-2.5 py-0.5 rounded-full mb-1.5 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-[#7A284B]"></span>
+          晚年身體與居住｜口述歷史數位檔案
+        </span>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-[#2A2C0C] tracking-tight">
+          香港最後一代廣東「媽姐」口述歷史文字雲
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-600 mt-1">
+          點擊文字雲中有劃線的關鍵詞或下方導覽標籤，細閲受訪者的晚年生活。
+        </p>
+      </div>
+
+      <!-- 切換顯示互動詞語提示按鈕 -->
+      <div class="flex items-center gap-2 self-start md:self-end shrink-0">
+        <button
+          id="toggleHighlightBtn"
+          type="button"
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-[#2A2C0C] hover:bg-stone-50 active:scale-95 transition shadow-2xs"
+          title="為八大可點擊關鍵詞加上虛線外框與微脈動提示"
+        >
+          <svg class="w-4 h-4 text-[#7A284B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="toggleHighlightText">標示互動詞語</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- 七大核心關鍵詞快速篩選欄 -->
+    <div class="flex flex-wrap items-center gap-2 mt-3" id="keywordPills" aria-label="核心關鍵詞快速篩選欄">
+      <span class="text-xs font-medium text-stone-500 mr-0.5">核心關鍵詞：</span>
+      <!-- 由 JS 同步產生按鈕 -->
+    </div>
+  </header>
+
+    <!-- 主要文字雲舞台區 -->
+  <main class="w-full max-w-6xl mx-auto my-auto">
+    <div id="cloudStage" class="cloud-stage" role="region" aria-label="香港最後一代廣東媽姐口述歷史文字雲">
+      <!-- 由 JS 同步量測並以零重疊橢圓螺旋演算法繪製詞彙 -->
+    </div>
+    <p class="text-center text-xs text-stone-500 mt-2.5">
+      提示：點擊文字雲中「香港、買、喜歡、退休、政府、介紹、鄉下、認識」即可開啟口述歷史原句視窗。
+    </p>
+  </main>
+
+  <!-- 頁尾 -->
+  <footer class="max-w-6xl w-full mx-auto mt-6 pt-3.5 border-t border-stone-200/80 text-center text-xs text-stone-400">
+    口述歷史訪談文本整理｜凌婆婆、何婆婆、劉婆婆、吳婆婆、鄭婆婆、張婆婆、郭婆婆、黃婆婆、桃姐（李先生受訪）
+  </footer>
+
+  <!-- 互動引文彈窗遮罩 -->
+  <div
+    id="quoteModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-card relative w-full max-w-2xl bg-[#FAF8F5] rounded-2xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[85vh]">
+      <!-- 頂部主題色條 -->
+      <div id="modalAccentBar" class="h-2 w-full bg-[#7A284B] transition-colors duration-300"></div>
+
+      <!-- 彈窗標題列 -->
+      <div class="flex items-center justify-between px-6 pt-5 pb-4 border-b border-stone-200/80 bg-white">
+        <div class="flex items-center gap-3">
+          <span
+            id="modalWordBadge"
+            class="text-2xl sm:text-3xl font-bold px-3.5 py-1 rounded-xl border"
+          >
+            香港
+          </span>
+          <div>
+            <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-[#2A2C0C]">
+              關鍵詞「香港」｜口述歷史原句
+            </h2>
+            <p id="modalSubtitle" class="text-xs text-stone-500">
+              共收錄 3 段代表性口述記憶
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-300"
+          aria-label="關閉視窗"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- 彈窗內容：原句卡片列表 -->
+      <div id="modalQuotesContainer" class="modal-scroll p-6 space-y-4 overflow-y-auto">
+        <!-- 由 JS 動態注入 -->
+      </div>
+
+      <!-- 彈窗頁尾：關鍵詞快速切換與上／下一個導覽 -->
+      <div class="px-6 py-3.5 bg-white border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="modalNavPills">
+          <!-- 快速切換標籤 -->
+        </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button
+            id="prevWordBtn"
+            type="button"
+            class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] text-[#2A2C0C] border border-stone-300 hover:bg-stone-100 transition"
+            title="切換至上一個關鍵詞 (←)"
+          >
+            ← 上一個
+          </button>
+          <button
+            id="nextWordBtn"
+            type="button"
+            class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] text-[#2A2C0C] border border-stone-300 hover:bg-stone-100 transition"
+            title="切換至下一個關鍵詞 (→)"
+          >
+            下一個 →
+          </button>
+          <button
+            id="modalDoneBtn"
+            type="button"
+            class="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-lg bg-[#08224A] text-white hover:opacity-90 transition"
+          >
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 嚴格十色古典色票：
+     * #C96B7A, #7A284B, #360001, #2A2C0C, #565B2F, #807411, #DF950B, #C74D03, #69A0B8, #08224A
+     */
+    const PALETTE = {
+      dustyRose: "#C96B7A",
+      deepPlum: "#7A284B",
+      darkMaroon: "#360001",
+      deepOlive: "#2A2C0C",
+      mossGreen: "#565B2F",
+      oliveGold: "#807411",
+      amberOchre: "#DF950B",
+      burntOrange: "#C74D03",
+      slateBlue: "#69A0B8",
+      deepNavy: "#08224A"
+    };
+
+    /**
+     * 八大核心互動關鍵詞的口述歷史原句資料
+     */
+    const TARGET_DATA = {
+      "香港": {
+        color: PALETTE.deepNavy,
+        bgLight: "#eef3f9",
+        borderLight: "#b6c6dc",
+        quotes: [
+          {
+            speaker: "李先生",
+            text: "你回到冰玉堂，整群人都是姊妹，不會被歧視。但如果生活在香港，你的鄰居可能知道你的身份和他們不同。"
+          },
+          {
+            speaker: "黃婆婆",
+            text: "算托賴吧。回來香港也很少做事了。你知道我們「自梳女」有人進齋堂，我現在就住在齋堂裡面。"
+          },
+          {
+            speaker: "鄭婆婆",
+            text: "在香港，他（以前雇主的孩子）知道我在這裡上班，他過一段時間就來看我。那我就一直在這裡住，進了老人院，自己年紀大了，還想到哪裏工作？是等離開這世界的時候了。"
+          }
+        ]
+      },
+      "買": {
+        color: PALETTE.amberOchre,
+        bgLight: "#fcf6e8",
+        borderLight: "#e8cf96",
+        quotes: [
+          {
+            speaker: "郭婆婆",
+            text: "事頭好。他的親家興建的（郭婆婆現在住的樓）。拆了舊樓，舊時很矮的，建新樓。本來想買九龍樓，有一個姊妹買了，文苑樓、文輝樓那些，在佐敦道那兒。"
+          },
+          {
+            speaker: "吳婆婆",
+            text: "我都說，你看我家中的侄兒很有本心，現在我大哥的兒子買了一間屋給我。"
+          }
+        ]
+      },
+      "喜歡": {
+        color: PALETTE.mossGreen,
+        bgLight: "#f1f3ec",
+        borderLight: "#c5cab7",
+        quotes: [
+          {
+            speaker: "何婆婆",
+            text: "他們（雇主）叫那個夥計過來，買了房子我都不知，夥計叫我們過來這邊看，問我們喜不喜歡，真的很開心，新樓，向甚麼方位都好。"
+          },
+          {
+            speaker: "劉婆婆",
+            text: "老人中心有時候也會打電話給我找「五女」，我説「怎麽了？」對方就提醒我記得明天幾點去那裏，問我喜不喜歡，我説喜歡喜歡，我就去了。如果你説不喜歡，就不會再打電話給你，所以我一定說喜歡，不喜歡也説喜歡，不會拒絕。"
+          }
+        ]
+      },
+      "退休": {
+        color: PALETTE.deepPlum,
+        bgLight: "#f9eff3",
+        borderLight: "#dbb3c4",
+        quotes: [
+          {
+            speaker: "郭婆婆",
+            text: "退休，不過我退休後，仍去太古那兒做半日清潔。太古廣場，金鐘那兒，做寫字樓。"
+          },
+          {
+            speaker: "吳婆婆",
+            text: "我退休的時候，七十歲左右，七十五歲。"
+          },
+          {
+            speaker: "劉婆婆",
+            text: "我們工作到七十八歲，也不讓退休，真的不讓我退，把我叫去了校長室，問我爲甚麽要走，我説我年紀大了。"
+          }
+        ]
+      },
+      "政府": {
+        color: PALETTE.oliveGold,
+        bgLight: "#f6f5ea",
+        borderLight: "#d4cfa5",
+        quotes: [
+          {
+            speaker: "凌婆婆",
+            text: "我現在也很滿足，有政府供給，這樣就算了，那些年輕人都平平安安。妹妹的子女出來也能自己養活自己，她間中和我去吃茶，找東西吃。"
+          },
+          {
+            speaker: "劉婆婆",
+            text: "沒有（退休金）。甚麽都沒有，他跟政府說甚麽都沒有，退休之後怎麽辦？只剩下我一個人，鄉下的親人都不在了，所以只能靠政府。"
+          },
+          {
+            speaker: "鄭婆婆",
+            text: "不管那麼多了，自己年紀大，在那裡有吃有住。他們現在幫我申請政府津貼。那現在就等回去「大村」了，不能管那麼多了，對不對。"
+          }
+        ]
+      },
+      "介紹": {
+        color: PALETTE.slateBlue,
+        bgLight: "#eef6f9",
+        borderLight: "#b4d2df",
+        quotes: [
+          {
+            speaker: "郭婆婆",
+            text: "我最初搬來住那時，租給一個學生。鄰居介紹的，住了十四年。"
+          },
+          {
+            speaker: "張婆婆",
+            text: "李姑娘認識韓姑娘。他說：她介紹我來的，我說好，他就每個月給我米，米粉。"
+          }
+        ]
+      },
+      "鄉下": {
+        color: PALETTE.burntOrange,
+        bgLight: "#fbf1eb",
+        borderLight: "#e5bfa8",
+        quotes: [
+          {
+            speaker: "何婆婆",
+            text: "這些家具是我鄉下侄兒的老婆買給我的。剛開始的時候不是這樣的，不是這些款式。"
+          },
+          {
+            speaker: "吳婆婆",
+            text: "我一個人住，鄉下有人過來都會住。旁邊的人都說，你雖然一個人住，你經常有那麼多子子侄侄來。那些侄兒不來，又有弟弟啊，妹妹啊，妹夫啊來。那些姨甥啊，姨甥孫啊，一班人過來，有時睡滿在地上。"
+          }
+        ]
+      },
+      "認識": {
+        color: PALETTE.darkMaroon,
+        bgLight: "#f7eded",
+        borderLight: "#d8b4b4",
+        quotes: [
+          {
+            speaker: "郭婆婆",
+            text: "沒有回去（家鄉），都沒有人在，不認識的，全部都是年輕人。"
+          },
+          {
+            speaker: "張婆婆",
+            text: "（回鄉）只認識姪兒，鄰居都沒有了。"
+          }
+        ]
+      }
+    };
+
+    /**
+     * 完整保留 70 個指定詞彙（已嚴格排除 29 個刪除詞語）與原圖權重字級階層
+     */
+    const WORD_ITEMS = [
+      // === 第一層：最高頻核心詞 (104px - 114px) ===
+      { text: "退休", size: 114, color: "#7A284B", target: true },
+      { text: "喜歡", size: 108, color: "#565B2F", target: true },
+      { text: "香港", size: 104, color: "#08224A", target: true },
+
+      // === 第二層：次高頻核心詞 (82px - 92px) ===
+      { text: "認識", size: 92, color: "#360001", target: true },
+      { text: "政府", size: 88, color: "#807411", target: true },
+      { text: "介紹", size: 84, color: "#69A0B8", target: true },
+      { text: "鄉下", size: 82, color: "#C74D03", target: true },
+      { text: "買", size: 82, color: "#DF950B", target: true },
+
+      // === 第三層：中大型詞彙 (52px - 62px) ===
+      { text: "地方", size: 62, color: "#807411" },
+      { text: "別人", size: 60, color: "#2A2C0C" },
+      { text: "錢", size: 58, color: "#C96B7A" },
+      { text: "江門", size: 56, color: "#08224A" },
+      { text: "結婚", size: 54, color: "#565B2F" },
+      { text: "死", size: 52, color: "#69A0B8" },
+
+      // === 第四層：中型詞彙 (38px - 46px) ===
+      { text: "打電話", size: 46, color: "#C96B7A" },
+      { text: "照顧", size: 44, color: "#08224A" },
+      { text: "弟弟", size: 42, color: "#69A0B8" },
+      { text: "旅行", size: 42, color: "#69A0B8" },
+      { text: "身體", size: 40, color: "#C96B7A" },
+      { text: "申請", size: 38, color: "#565B2F" },
+
+      // === 第五層：中小型詞彙 (28px - 36px) ===
+      { text: "米", size: 36, color: "#807411" },
+      { text: "經營", size: 35, color: "#DF950B" },
+      { text: "房子", size: 34, color: "#7A284B" },
+      { text: "五女", size: 34, color: "#C74D03" },
+      { text: "姊妹", size: 32, color: "#807411" },
+      { text: "朋友", size: 32, color: "#69A0B8" },
+      { text: "飯", size: 31, color: "#7A284B" },
+      { text: "妹妹", size: 30, color: "#7A284B" },
+      { text: "日本人", size: 30, color: "#C96B7A" },
+      { text: "姪兒", size: 29, color: "#C96B7A" },
+      { text: "年紀", size: 28, color: "#2A2C0C" },
+
+      // === 第六層：小型詞彙 (20px - 26px) ===
+      { text: "疼", size: 26, color: "#08224A" },
+      { text: "醫生", size: 25, color: "#807411" },
+      { text: "事頭", size: 24, color: "#08224A" },
+      { text: "小鳥天堂", size: 23, color: "#565B2F" },
+      { text: "老人", size: 22, color: "#2A2C0C" },
+      { text: "聖雅各", size: 21, color: "#565B2F" },
+      { text: "韓姑娘", size: 21, color: "#2A2C0C" },
+      { text: "阿蚊", size: 20, color: "#C74D03" },
+      { text: "身份證", size: 20, color: "#08224A" },
+      { text: "生意", size: 20, color: "#08224A" },
+
+      // === 第七層：微縮詞彙 (14px - 19px) ===
+      { text: "飛機", size: 19, color: "#7A284B" },
+      { text: "青山", size: 19, color: "#565B2F" },
+      { text: "輪椅", size: 19, color: "#565B2F" },
+      { text: "十八年", size: 18, color: "#7A284B" },
+      { text: "睡覺", size: 18, color: "#69A0B8" },
+      { text: "津貼", size: 18, color: "#7A284B" },
+      { text: "漂亮", size: 18, color: "#565B2F" },
+      { text: "運動", size: 18, color: "#C74D03" },
+      { text: "編輯", size: 18, color: "#C96B7A" },
+      { text: "主任", size: 17, color: "#69A0B8" },
+      { text: "明報", size: 17, color: "#2A2C0C" },
+      { text: "搬", size: 17, color: "#C96B7A" },
+      { text: "賣", size: 17, color: "#7A284B" },
+      { text: "中心", size: 17, color: "#DF950B" },
+      { text: "租", size: 16, color: "#69A0B8" },
+      { text: "醫院", size: 16, color: "#7A284B" },
+      { text: "街", size: 16, color: "#08224A" },
+      { text: "煮", size: 16, color: "#360001" },
+      { text: "鄉", size: 16, color: "#DF950B" },
+      { text: "睡", size: 16, color: "#69A0B8" },
+      { text: "血壓", size: 15, color: "#7A284B" },
+      { text: "眼睛", size: 15, color: "#807411" },
+      { text: "妹姐", size: 15, color: "#565B2F" },
+      { text: "滿足", size: 15, color: "#7A284B" },
+      { text: "罵", size: 15, color: "#08224A" },
+      { text: "腳", size: 15, color: "#C74D03" },
+      { text: "怕", size: 14, color: "#69A0B8" },
+      { text: "菜", size: 14, color: "#565B2F" },
+      { text: "麻煩", size: 14, color: "#69A0B8" }
+    ];
+
+    const TARGET_KEYS = Object.keys(TARGET_DATA);
+
+    const measureSandbox = document.getElementById("measureSandbox");
+    const cloudStage = document.getElementById("cloudStage");
+    const keywordPills = document.getElementById("keywordPills");
+    const toggleHighlightBtn = document.getElementById("toggleHighlightBtn");
+    const toggleHighlightText = document.getElementById("toggleHighlightText");
+
+    // 彈窗 DOM 元素
+    const quoteModal = document.getElementById("quoteModal");
+    const modalAccentBar = document.getElementById("modalAccentBar");
+    const modalWordBadge = document.getElementById("modalWordBadge");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalQuotesContainer = document.getElementById("modalQuotesContainer");
+    const modalNavPills = document.getElementById("modalNavPills");
+    const prevWordBtn = document.getElementById("prevWordBtn");
+    const nextWordBtn = document.getElementById("nextWordBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalDoneBtn = document.getElementById("modalDoneBtn");
+
+    let isHighlightMode = false;
+    let currentWord = "香港";
+    let cachedLayout = null;
+
+    /**
+     * 隱藏沙盒內同步量測詞語實際渲染寬高
+     */
+    function measureWordSynchronous(item) {
+      const span = document.createElement("span");
+      span.textContent = item.text;
+      span.style.fontFamily = "'Noto Serif TC', 'Shippori Mincho', 'PMingLiU', 'MingLiU', serif";
+      span.style.fontSize = `${item.size}px`;
+      span.style.fontWeight = item.target ? "700" : "600";
+      span.style.lineHeight = "0.94";
+      span.style.letterSpacing = "0.004em";
+      span.style.display = "inline-block";
+      span.style.padding = "0";
+      span.style.margin = "0";
+
+      measureSandbox.innerHTML = "";
+      measureSandbox.appendChild(span);
+
+      const measuredW = span.offsetWidth;
+      const measuredH = span.offsetHeight;
+
+      return {
+        w: measuredW > 0 ? measuredW : item.size * item.text.length * 1.02,
+        h: measuredH > 0 ? measuredH : item.size * 0.94
+      };
+    }
+
+    /**
+     * 自然有機叢聚零重疊排版演算法 (1100 x 660 基準空間)
+     * 取消刻意的橢圓外框限制，參考自然錯落的有機輪廓，讓大小詞彙自然嵌合
+     */
+    function computeEllipticalLayout() {
+      const BASE_W = 1100;
+      const BASE_H = 660;
+      const CX = 550;
+      const CY = 330;
+      const ASPECT_RATIO = 1.52;
+
+      // 依字級由大至小排序，確保核心大字自然分布並由中小字填補縫隙
+      const sortedItems = [...WORD_ITEMS].sort((a, b) => b.size - a.size);
+
+      const placedBoxes = [];
+      const results = [];
+
+      function getStartAngle(idx) {
+        // 使用黄金角搭配微擾，避免所有詞語沿同一方向螺旋而形成生硬幾何形
+        const golden = idx * 2.399963229728653;
+        const jitter = Math.sin(idx * 17.31 + 3.7) * 0.65;
+        return golden + jitter;
+      }
+
+      for (let idx = 0; idx < sortedItems.length; idx++) {
+        const item = sortedItems[idx];
+        const { w, h } = measureWordSynchronous(item);
+
+        // 適度呼吸留白，讓大字與中小字呈現自然錯落感
+        const padX = item.target ? 5.5 : 3.5;
+        const padY = item.target ? 4 : 3;
+
+        const boxW = w + padX * 2;
+        const boxH = h + padY * 2;
+        const startAngle = getStartAngle(idx);
+
+        // 核心大字給予微幅錯落的起始偏移，打破同心圓對稱感
+        const seedOffsetR = idx < 10 ? (idx % 3) * 26 : 0;
+        const originX = CX + Math.cos(startAngle) * seedOffsetR * ASPECT_RATIO;
+        const originY = CY + Math.sin(startAngle) * seedOffsetR;
+
+        let placed = null;
+        const maxSteps = 90000;
+        const dTheta = 0.095;
+        const dr = 1.25 / (Math.PI * 2);
+
+        for (let step = 0; step < maxSteps; step++) {
+          const theta = step * dTheta;
+          const angle = startAngle + theta;
+          const r = dr * theta;
+
+          const cx = originX + r * ASPECT_RATIO * Math.cos(angle);
+          const cy = originY + r * Math.sin(angle);
+
+          const left = cx - boxW / 2;
+          const right = cx + boxW / 2;
+          const top = cy - boxH / 2;
+          const bottom = cy + boxH / 2;
+
+          // 僅保留畫布安全邊界，不設生硬橢圓裁切，形成自然參差的雲朵邊緣
+          if (left < 24 || right > BASE_W - 24 || top < 20 || bottom > BASE_H - 20) {
+            continue;
+          }
+
+          let collides = false;
+          for (let j = 0; j < placedBoxes.length; j++) {
+            const b = placedBoxes[j];
+            if (
+              left < b.right &&
+              right > b.left &&
+              top < b.bottom &&
+              bottom > b.top
+            ) {
+              collides = true;
+              break;
+            }
+          }
+
+          if (!collides) {
+            placed = { left, right, top, bottom, cx, cy };
+            break;
+          }
+        }
+
+        if (placed) {
+          placedBoxes.push(placed);
+          results.push({
+            ...item,
+            cx: placed.cx,
+            cy: placed.cy
+          });
+        }
+      }
+
+      // 整體邊界框自動置中校正
+      if (placedBoxes.length > 0) {
+        let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+        for (const b of placedBoxes) {
+          if (b.left < minX) minX = b.left;
+          if (b.right > maxX) maxX = b.right;
+          if (b.top < minY) minY = b.top;
+          if (b.bottom > maxY) maxY = b.bottom;
+        }
+        const shiftX = CX - (minX + maxX) / 2;
+        const shiftY = CY - (minY + maxY) / 2;
+
+        for (const r of results) {
+          r.xPct = ((r.cx + shiftX) / BASE_W) * 100;
+          r.yPct = ((r.cy + shiftY) / BASE_H) * 100;
+        }
+      }
+
+      measureSandbox.innerHTML = "";
+      return results;
+    }
+
+    /**
+     * 立即渲染全部詞彙至響應式文字雲舞台
+     */
+    function renderWordCloud(forceRecompute = false) {
+      if (!cachedLayout || forceRecompute) {
+        cachedLayout = computeEllipticalLayout();
+      }
+
+      cloudStage.innerHTML = "";
+      const stageWidth = cloudStage.clientWidth || 1100;
+      const scale = stageWidth / 1100;
+
+      for (let i = 0; i < cachedLayout.length; i++) {
+        const item = cachedLayout[i];
+        const el = item.target ? document.createElement("button") : document.createElement("span");
+
+        if (item.target) {
+          el.type = "button";
+          el.setAttribute("aria-label", `查看「${item.text}」的口述歷史引文`);
+          el.title = `點擊查看「${item.text}」的訪談原句`;
+        }
+
+        el.textContent = item.text;
+        el.className = `wc-word ${item.target ? "wc-target" : "wc-deco"}`;
+        el.style.left = `${item.xPct}%`;
+        el.style.top = `${item.yPct}%`;
+        el.style.color = item.color;
+
+        const computedPx = Math.max(8, item.size * scale);
+        el.style.fontSize = `${computedPx}px`;
+
+        if (item.target) {
+          el.addEventListener("click", () => openModal(item.text));
+        }
+
+        cloudStage.appendChild(el);
+      }
+    }
+
+    /**
+     * 渲染頂部核心關鍵詞快速篩選按鈕列
+     */
+    function renderTopPills() {
+      keywordPills.innerHTML = '<span class="text-xs font-medium text-stone-500 mr-0.5">核心關鍵詞：</span>';
+      TARGET_KEYS.forEach((word) => {
+        const info = TARGET_DATA[word];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = word;
+        btn.className =
+          "text-xs sm:text-sm font-semibold px-3 py-1 rounded-full transition transform hover:-translate-y-0.5 active:scale-95 shadow-2xs border";
+        btn.style.color = info.color;
+        btn.style.backgroundColor = info.bgLight;
+        btn.style.borderColor = info.borderLight;
+        btn.addEventListener("click", () => openModal(word));
+        keywordPills.appendChild(btn);
+      });
+    }
+
+    /**
+     * 開啟引文彈窗並高亮標示關鍵詞
+     */
+    function openModal(word) {
+      const data = TARGET_DATA[word];
+      if (!data) return;
+
+      currentWord = word;
+
+      modalAccentBar.style.backgroundColor = data.color;
+      modalWordBadge.textContent = word;
+      modalWordBadge.style.color = data.color;
+      modalWordBadge.style.backgroundColor = data.bgLight;
+      modalWordBadge.style.borderColor = data.borderLight;
+
+      modalTitle.textContent = `關鍵詞「${word}」｜口述歷史原句`;
+      modalSubtitle.textContent = `共收錄 ${data.quotes.length} 段代表性口述記憶`;
+
+      modalQuotesContainer.innerHTML = "";
+      data.quotes.forEach((q, idx) => {
+        const card = document.createElement("article");
+        card.className =
+          "p-4 sm:p-5 rounded-xl bg-white border border-stone-200/90 shadow-2xs hover:border-stone-300 transition";
+
+        const highlightedText = q.text.replaceAll(
+          word,
+          `<mark class="px-1.5 py-0.5 rounded font-bold" style="background-color: ${data.bgLight}; color: ${data.color}; border-bottom: 2px solid ${data.color};">${word}</mark>`
+        );
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border" style="background-color: ${data.bgLight}; color: ${data.color}; border-color: ${data.borderLight};">
+              <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${data.color};"></span>
+              ${q.speaker}
+            </span>
+            <span class="text-xs text-stone-400">引文 #${idx + 1}</span>
+          </div>
+          <p class="text-base sm:text-lg leading-relaxed text-stone-800">
+            ${highlightedText}
+          </p>
+        `;
+        modalQuotesContainer.appendChild(card);
+      });
+
+      modalNavPills.innerHTML = "";
+      TARGET_KEYS.forEach((k) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = k;
+        const isCurrent = k === word;
+        const kData = TARGET_DATA[k];
+        pill.className = "text-xs px-2.5 py-1 rounded-lg font-semibold transition border";
+        if (isCurrent) {
+          pill.style.backgroundColor = kData.color;
+          pill.style.color = "#FFFFFF";
+          pill.style.borderColor = kData.color;
+        } else {
+          pill.style.backgroundColor = "#FAF8F5";
+          pill.style.color = "#44403c";
+          pill.style.borderColor = "#e7e5e4";
+        }
+        pill.addEventListener("click", () => openModal(k));
+        modalNavPills.appendChild(pill);
+      });
+
+      quoteModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    /**
+     * 彈窗內切換上／下一個關鍵詞
+     */
+    function stepKeyword(delta) {
+      const idx = TARGET_KEYS.indexOf(currentWord);
+      const nextIdx = (idx + delta + TARGET_KEYS.length) % TARGET_KEYS.length;
+      openModal(TARGET_KEYS[nextIdx]);
+    }
+
+    /**
+     * 關閉引文彈窗
+     */
+    function closeModal() {
+      quoteModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // 事件監聽綁定
+    toggleHighlightBtn.addEventListener("click", () => {
+      isHighlightMode = !isHighlightMode;
+      cloudStage.classList.toggle("highlight-targets", isHighlightMode);
+      toggleHighlightText.textContent = isHighlightMode ? "隱藏互動邊框" : "標示互動詞語";
+      toggleHighlightBtn.classList.toggle("ring-2", isHighlightMode);
+      toggleHighlightBtn.classList.toggle("ring-[#7A284B]", isHighlightMode);
+    });
+
+    prevWordBtn.addEventListener("click", () => stepKeyword(-1));
+    nextWordBtn.addEventListener("click", () => stepKeyword(1));
+    closeModalBtn.addEventListener("click", closeModal);
+    modalDoneBtn.addEventListener("click", closeModal);
+
+    quoteModal.addEventListener("click", (e) => {
+      if (e.target === quoteModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!quoteModal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeModal();
+      } else if (e.key === "ArrowLeft") {
+        stepKeyword(-1);
+      } else if (e.key === "ArrowRight") {
+        stepKeyword(1);
+      }
+    });
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderWordCloud(false), 60);
+    });
+
+    // 頁面載入立即執行同步量測與繪製，並於字型就緒後微調一次
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTopPills();
+      renderWordCloud(true);
+
+      if (document.fonts && document.fonts.ready) {
+        let settled = false;
+        const timer = setTimeout(() => {
+          settled = true;
+        }, 800);
+
+        document.fonts.ready.then(() => {
+          clearTimeout(timer);
+          if (!settled) {
+            renderWordCloud(true);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>

@@ -340,7 +340,7 @@
   .embed .embfig figcaption { font-size:10.5px; color:var(--muted); text-align:center; margin-top:5px; line-height:1.5; }
   .embed .embnote { font-size:11.5px; color:var(--muted); margin:9px 0 0; line-height:1.6; }
   .vosbtn { display:inline-block; margin-top:10px; padding:8px 14px; border-radius:8px;
-    background:#5a4632; color:#f5efe2 !important; font-size:12.5px; text-decoration:none; letter-spacing:.02em; }
+    background:#5a4632; color:#fffdf9 !important; font-size:13.5px; text-decoration:none; letter-spacing:.02em; font:600 12.5px/1.2 inherit; }
   .vosbtn:hover { background:#6d5730; }
   .t5table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
   .t5table th, .t5table td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
@@ -548,6 +548,44 @@
   .fgcard .fnote a.chph-link { font-weight:700; color:var(--seal); }
   @media (prefers-reduced-motion: reduce) { .mcard, .mfront, .mback { transition:none; } }
   .quotecol .mythrow { margin:0; width:100%; }
+
+  /* ---- 互動文字雲縮圖、按鈕與燈箱（方案一） ---- */
+  .embed .embfig a.wc-thumb { position:relative; cursor:pointer; overflow:hidden; border-radius:8px; }
+  .embed .embfig a.wc-thumb img { transition:transform .25s ease; }
+  .embed .embfig a.wc-thumb:hover img { transform:scale(1.025); }
+  .embed .embfig a.wc-thumb::after { content:"點擊互動 ✦"; position:absolute; right:7px; bottom:7px;
+    background:rgba(163,60,47,.90); color:#fff; font-size:10.5px; font-weight:700; letter-spacing:.06em;
+    padding:2px 8px; border-radius:999px; box-shadow:0 2px 8px rgba(43,38,32,.22); pointer-events:none; }
+  .emb-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:10px; align-items:center; }
+  .emb-actions .vosbtn { margin-top:0; }
+  .wcbtn { display:inline-flex; align-items:center; gap:5px; padding:8px 14px; border-radius:8px;
+    border:none; background:var(--seal); color:#fffdf9; font:600 12.5px/1.2 inherit; cursor:pointer;
+    letter-spacing:.02em; transition:background .18s, transform .15s; }
+  .wcbtn:hover { background:#872d22; transform:translateY(-1px); }
+  .wcbtn:focus-visible { outline:2px solid var(--seal); outline-offset:2px; }
+  #wcModal { position:fixed; inset:0; z-index:2500; display:none; align-items:center; justify-content:center;
+    background:rgba(28,22,16,.78); backdrop-filter:blur(4px); padding:18px; }
+  #wcModal.open { display:flex; }
+  #wcModal .wc-dialog { width:min(1160px, 96vw); height:min(860px, 92dvh); background:#FAF8F5;
+    border:1px solid var(--line); border-radius:14px; overflow:hidden; display:flex; flex-direction:column;
+    box-shadow:0 24px 60px rgba(15,10,6,.45); }
+  #wcModal .wc-head { display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding:10px 16px; background:#f4efe6; border-bottom:1px solid var(--line); flex:none; }
+  #wcModal .wc-title { font-family:"Noto Serif TC",serif; font-weight:700; font-size:15px; color:var(--ink); }
+  #wcModal .wc-sub { font-size:12px; color:var(--muted); margin-left:8px; }
+  #wcModal .wc-ctl { display:flex; align-items:center; gap:8px; flex-shrink:0; }
+  #wcModal .wc-ext { font-size:12px; color:var(--accent); text-decoration:none; padding:5px 10px;
+    border:1px solid var(--line); border-radius:6px; background:var(--card); white-space:nowrap; }
+  #wcModal .wc-ext:hover { background:#efe7d8; }
+  #wcModal .wc-close { border:1px solid var(--seal); background:var(--seal); color:#fff; border-radius:6px;
+    padding:5px 12px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  #wcModal .wc-close:hover { background:#872d22; }
+  #wcFrame { flex:1 1 auto; width:100%; height:100%; border:0; display:block; background:#FAF8F5; }
+  @media (max-width:700px){
+    #wcModal { padding:0; }
+    #wcModal .wc-dialog { width:100%; height:100dvh; border-radius:0; border:0; }
+    #wcModal .wc-sub { display:none; }
+  }
 </style>
 </head>
 <body>
@@ -646,8 +684,8 @@
       <div class="chph-title">詞彙圖譜：Voyant 詞雲＋VOSviewer 網絡</div>
       <div class="embimgs">
         <figure class="embfig">
-          <a class="lbimg-link" data-src="img/voyant/voyant_t1.png" data-cap="Voyant Cirrus 詞雲（章節子語料）" data-cred="Voyant Tools 截圖" title="點擊放大"><img src="img/voyant/voyant_t1.png" alt="Voyant Cirrus 詞雲" loading="lazy"></a>
-          <figcaption>Voyant Cirrus 詞雲</figcaption>
+          <a class="wc-open wc-thumb" href="wordcloud/t1.html" data-wc="wordcloud/t1.html" data-wctitle="T1・原鄉家族與遷移｜互動文字雲" title="點擊開啟互動文字雲・細讀口述原句"><img src="img/voyant/voyant_t1.png" alt="T1・原鄉家族與遷移｜互動文字雲" loading="lazy"></a>
+          <figcaption>互動文字雲（點擊開啟・細讀原句）</figcaption>
         </figure>
         <figure class="embfig">
           <a class="lbimg-link" data-src="img/voyant/vos_t1.png" data-cap="VOSviewer 詞共現網絡（互動版點下方按鈕）" data-cred="VOSviewer 網絡截圖" title="點擊放大"><img src="img/voyant/vos_t1.png" alt="VOSviewer 詞共現網絡" loading="lazy"></a>
@@ -655,7 +693,10 @@
         </figure>
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T1 子語料・只保留受訪者）。VOSviewer 群一 43 詞：回鄉、家鄉、日本人、廣州、越南……「寄錢」落在此群＝錢線從原鄉開始。</p>
-      <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1PRYcOI2h8kYQSdvhZHKTchhSqxWuQ0sx" target="_blank" rel="noopener">VOSviewer 互動網絡：群一・原鄉家族與遷移 ↗</a>
+      <div class="emb-actions">
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t1.html" data-wctitle="T1・原鄉家族與遷移｜互動文字雲">互動文字雲：點擊看原句</button>
+        <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1PRYcOI2h8kYQSdvhZHKTchhSqxWuQ0sx" target="_blank" rel="noopener">VOSviewer 互動網絡：群一・原鄉家族與遷移 ↗</a>
+      </div>
     </div>
     <div class="col quotecol" style="display:flex;flex-direction:column;gap:12px">
       <div class="mythrow">
@@ -719,8 +760,8 @@
       <div class="chph-title">詞彙圖譜：Voyant 詞雲＋VOSviewer 網絡</div>
       <div class="embimgs">
         <figure class="embfig">
-          <a class="lbimg-link" data-src="img/voyant/voyant_t2.png" data-cap="Voyant Cirrus 詞雲（章節子語料）" data-cred="Voyant Tools 截圖" title="點擊放大"><img src="img/voyant/voyant_t2.png" alt="Voyant Cirrus 詞雲" loading="lazy"></a>
-          <figcaption>Voyant Cirrus 詞雲</figcaption>
+          <a class="wc-open wc-thumb" href="wordcloud/t2.html" data-wc="wordcloud/t2.html" data-wctitle="T2・僱傭勞動與主僕｜互動文字雲" title="點擊開啟互動文字雲・細讀口述原句"><img src="img/voyant/voyant_t2.png" alt="T2・僱傭勞動與主僕｜互動文字雲" loading="lazy"></a>
+          <figcaption>互動文字雲（點擊開啟・細讀原句）</figcaption>
         </figure>
         <figure class="embfig">
           <a class="lbimg-link" data-src="img/voyant/vos_t2.png" data-cap="VOSviewer 詞共現網絡（互動版點下方按鈕）" data-cred="VOSviewer 網絡截圖" title="點擊放大"><img src="img/voyant/vos_t2.png" alt="VOSviewer 詞共現網絡" loading="lazy"></a>
@@ -728,7 +769,10 @@
         </figure>
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T2 子語料）。群二 23 詞：工作、照顧、僱主、工資、煮飯、服侍……「工資」出現 25 次、覆蓋 7 篇，是全網高頻節點。</p>
-      <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1PTU4tmKDxmM3QQULEsSlJVj4NVHG-sNS" target="_blank" rel="noopener">VOSviewer 互動網絡：群二・僱傭勞動與主僕 ↗</a>
+      <div class="emb-actions">
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t2.html" data-wctitle="T2・僱傭勞動與主僕｜互動文字雲">互動文字雲：點擊看原句</button>
+        <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1PTU4tmKDxmM3QQULEsSlJVj4NVHG-sNS" target="_blank" rel="noopener">VOSviewer 互動網絡：群二・僱傭勞動與主僕 ↗</a>
+      </div>
     </div>
     <div class="col quotecol" style="display:flex;flex-direction:column;gap:12px">
       <div class="col card quote"><span class="qfl qtr" aria-hidden="true"></span><span class="qfl qbl" aria-hidden="true"></span><p>工資由 15 元、50 元、100 元「逐層逐層上」到 200 元。勞動是有價的。</p><span class="who">—— 劉婆婆</span></div>
@@ -750,8 +794,8 @@
       <div class="chph-title">詞彙圖譜：Voyant 詞雲＋VOSviewer 網絡</div>
       <div class="embimgs">
         <figure class="embfig">
-          <a class="lbimg-link" data-src="img/voyant/voyant_t3.png" data-cap="Voyant Cirrus 詞雲（章節子語料）" data-cred="Voyant Tools 截圖" title="點擊放大"><img src="img/voyant/voyant_t3.png" alt="Voyant Cirrus 詞雲" loading="lazy"></a>
-          <figcaption>Voyant Cirrus 詞雲</figcaption>
+          <a class="wc-open wc-thumb" href="wordcloud/t3.html" data-wc="wordcloud/t3.html" data-wctitle="T3・獨身信仰與姊妹｜互動文字雲" title="點擊開啟互動文字雲・細讀口述原句"><img src="img/voyant/voyant_t3.png" alt="T3・獨身信仰與姊妹｜互動文字雲" loading="lazy"></a>
+          <figcaption>互動文字雲（點擊開啟・細讀原句）</figcaption>
         </figure>
         <figure class="embfig">
           <a class="lbimg-link" data-src="img/voyant/vos_t3.png" data-cap="VOSviewer 詞共現網絡（互動版點下方按鈕）" data-cred="VOSviewer 網絡截圖" title="點擊放大"><img src="img/voyant/vos_t3.png" alt="VOSviewer 詞共現網絡" loading="lazy"></a>
@@ -759,7 +803,10 @@
         </figure>
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T3 子語料）。群三 12 詞：梳起—拜神—結婚是「不嫁」論述的核心三角；做會／會頭／會份／借錢在此群＝互助金融是姊妹網絡的一部分。</p>
-      <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1Ee0KR8vg_jklViA9t9OUzx5wH-pSaePD" target="_blank" rel="noopener">VOSviewer 互動網絡：群三・獨身信仰與姊妹 ↗</a>
+      <div class="emb-actions">
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t3.html" data-wctitle="T3・獨身信仰與姊妹｜互動文字雲">互動文字雲：點擊看原句</button>
+        <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1Ee0KR8vg_jklViA9t9OUzx5wH-pSaePD" target="_blank" rel="noopener">VOSviewer 互動網絡：群三・獨身信仰與姊妹 ↗</a>
+      </div>
     </div>
     <div class="col quotecol" style="display:flex;flex-direction:column;gap:12px">
       <div class="mythrow">
@@ -794,8 +841,8 @@
       <div class="chph-title">詞彙圖譜：Voyant 詞雲＋VOSviewer 網絡</div>
       <div class="embimgs">
         <figure class="embfig">
-          <a class="lbimg-link" data-src="img/voyant/voyant_t4.png" data-cap="Voyant Cirrus 詞雲（章節子語料）" data-cred="Voyant Tools 截圖" title="點擊放大"><img src="img/voyant/voyant_t4.png" alt="Voyant Cirrus 詞雲" loading="lazy"></a>
-          <figcaption>Voyant Cirrus 詞雲</figcaption>
+          <a class="wc-open wc-thumb" href="wordcloud/t4.html" data-wc="wordcloud/t4.html" data-wctitle="T4・晚年身體與居住｜互動文字雲" title="點擊開啟互動文字雲・細讀口述原句"><img src="img/voyant/voyant_t4.png" alt="T4・晚年身體與居住｜互動文字雲" loading="lazy"></a>
+          <figcaption>互動文字雲（點擊開啟・細讀原句）</figcaption>
         </figure>
         <figure class="embfig">
           <a class="lbimg-link" data-src="img/voyant/vos_t4.png" data-cap="VOSviewer 詞共現網絡（互動版點下方按鈕）" data-cred="VOSviewer 網絡截圖" title="點擊放大"><img src="img/voyant/vos_t4.png" alt="VOSviewer 詞共現網絡" loading="lazy"></a>
@@ -803,7 +850,10 @@
         </figure>
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T4 子語料）。群四 11 詞：退休、老人院、申請、政府、身體……「買樓／租金」落在此群＝錢線的終點是晚年居所。</p>
-      <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1rLcl4Mjd6zM9CWRmUTjEdeyDckdiQBeL" target="_blank" rel="noopener">VOSviewer 互動網絡：群四・晚年身體與居住 ↗</a>
+      <div class="emb-actions">
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t4.html" data-wctitle="T4・晚年身體與居住｜互動文字雲">互動文字雲：點擊看原句</button>
+        <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1rLcl4Mjd6zM9CWRmUTjEdeyDckdiQBeL" target="_blank" rel="noopener">VOSviewer 互動網絡：群四・晚年身體與居住 ↗</a>
+      </div>
     </div>
     <div class="col quotecol" style="display:flex;flex-direction:column;gap:12px">
       <div class="mythrow">
@@ -1091,8 +1141,8 @@
       <div class="chph-title">詞彙圖譜：Voyant 詞雲＋VOSviewer 網絡</div>
       <div class="embimgs">
         <figure class="embfig">
-          <a class="lbimg-link" data-src="img/voyant/voyant_money.png" data-cap="Voyant Cirrus 詞雲（章節子語料）" data-cred="Voyant Tools 截圖" title="點擊放大"><img src="img/voyant/voyant_money.png" alt="Voyant Cirrus 詞雲" loading="lazy"></a>
-          <figcaption>Voyant Cirrus 詞雲</figcaption>
+          <a class="wc-open wc-thumb" href="wordcloud/money.html" data-wc="wordcloud/money.html" data-wctitle="暗線・錢｜互動文字雲" title="點擊開啟互動文字雲・細讀口述原句"><img src="img/voyant/voyant_money.png" alt="暗線・錢｜互動文字雲" loading="lazy"></a>
+          <figcaption>互動文字雲（點擊開啟・細讀原句）</figcaption>
         </figure>
         <figure class="embfig">
           <a class="lbimg-link" data-src="img/voyant/vos_money.png" data-cap="VOSviewer 詞共現網絡（互動版點下方按鈕）" data-cred="VOSviewer 網絡截圖" title="點擊放大"><img src="img/voyant/vos_money.png" alt="VOSviewer 詞共現網絡" loading="lazy"></a>
@@ -1100,7 +1150,10 @@
         </figure>
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（錢暗線子語料）。金錢詞在 VOSviewer 網絡橫跨四群：寄錢（群一）→工資（群二）→做會／借錢（群三）→買樓／租金（群四）——「錢串起四章」的網絡證據。</p>
-      <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1_Jx8p-MVmC26FxIUJVwvAH9bSfuCaX-I" target="_blank" rel="noopener">VOSviewer 互動網絡：錢暗線（T0）↗</a>
+      <div class="emb-actions">
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/money.html" data-wctitle="暗線・錢｜互動文字雲">互動文字雲：點擊看原句</button>
+        <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1_Jx8p-MVmC26FxIUJVwvAH9bSfuCaX-I" target="_blank" rel="noopener">VOSviewer 互動網絡：錢暗線（T0）↗</a>
+      </div>
     </div>
     <div class="col quotecol" style="display:flex;flex-direction:column;gap:12px">
       <div class="mythrow">
@@ -2224,6 +2277,67 @@ document.querySelectorAll('.stats, .thesis, .card, .placeholder')
   }
   THEMES.forEach(t => document.getElementById(t.key).addEventListener('change', rebuild));
   rebuild();
+})();
+</script>
+
+<!-- 互動文字雲燈箱（方案一：點擊章節詞雲縮圖或按鈕開啟） -->
+<div id="wcModal" role="dialog" aria-modal="true" aria-labelledby="wcModalTitle" aria-hidden="true">
+  <div class="wc-dialog">
+    <div class="wc-head">
+      <div>
+        <span class="wc-title" id="wcModalTitle">互動文字雲</span>
+        <span class="wc-sub">點擊劃線關鍵詞可查看口述歷史原句</span>
+      </div>
+      <div class="wc-ctl">
+        <a id="wcExtLink" class="wc-ext" href="#" target="_blank" rel="noopener">新分頁開啟 ↗</a>
+        <button type="button" id="wcCloseBtn" class="wc-close" aria-label="關閉互動文字雲">✕ 關閉</button>
+      </div>
+    </div>
+    <iframe id="wcFrame" src="about:blank" title="互動文字雲視窗"></iframe>
+  </div>
+</div>
+<script>
+(function(){
+  var modal = document.getElementById('wcModal');
+  var frame = document.getElementById('wcFrame');
+  var titleEl = document.getElementById('wcModalTitle');
+  var extLink = document.getElementById('wcExtLink');
+  var closeBtn = document.getElementById('wcCloseBtn');
+  if (!modal || !frame) return;
+  var lastFocus = null;
+
+  function openWC(src, title){
+    lastFocus = document.activeElement;
+    titleEl.textContent = title || '互動文字雲';
+    extLink.href = src;
+    frame.src = src;
+    modal.classList.add('open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    if (closeBtn) closeBtn.focus();
+  }
+  function closeWC(){
+    if (!modal.classList.contains('open')) return;
+    modal.classList.remove('open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    frame.src = 'about:blank';
+    if (lastFocus && lastFocus.focus) lastFocus.focus();
+  }
+
+  document.addEventListener('click', function(e){
+    var trg = e.target.closest ? e.target.closest('.wc-open') : null;
+    if (trg){
+      e.preventDefault();
+      openWC(trg.dataset.wc || trg.getAttribute('href'), trg.dataset.wctitle);
+      return;
+    }
+    if (e.target === modal) closeWC();
+  });
+  if (closeBtn) closeBtn.addEventListener('click', closeWC);
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && modal.classList.contains('open')) closeWC();
+  });
 })();
 </script>
 </body>

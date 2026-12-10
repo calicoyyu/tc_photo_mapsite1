@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>香港最後一代廣東「媽姐」口述歷史文字雲｜獨身信仰與姊妹</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif TC & Shippori Mincho (明體) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;500;600;700;900&family=Shippori+Mincho:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-ming: 'Noto Serif TC', 'Shippori Mincho', 'PMingLiU', 'MingLiU', 'Songti TC', serif;
+    }
+
+    * {
+      font-family: var(--font-ming);
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: var(--font-ming);
+      background-color: #FAF8F5;
+      color: #2A2C0C;
+      overflow-x: hidden;
+    }
+
+    /* Hidden synchronous measurement sandbox */
+    #measureSandbox {
+      position: fixed;
+      top: -9999px;
+      left: -9999px;
+      visibility: hidden;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    /* Responsive 1100 x 660 Word Cloud Canvas Container */
+    .cloud-stage {
+      position: relative;
+      width: 100%;
+      max-width: 1100px;
+      aspect-ratio: 1100 / 660;
+      background: #FFFFFF;
+      border-radius: 1.25rem;
+      box-shadow: 0 12px 36px -6px rgba(42, 44, 12, 0.07), 0 4px 12px -2px rgba(54, 0, 1, 0.04);
+      border: 1px solid #e7e2da;
+      margin: 0 auto;
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Base word styling: 100% horizontal, balanced medium-tight density */
+    .wc-word {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      writing-mode: horizontal-tb;
+      line-height: 0.94;
+      padding: 0;
+      margin: 0;
+      white-space: nowrap;
+      font-family: var(--font-ming);
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease, opacity 0.22s ease;
+    }
+
+    /* Decorative non-interactive words */
+    .wc-deco {
+      pointer-events: none;
+      opacity: 0.96;
+    }
+
+    /* Interactive 8 target words */
+    .wc-target {
+      cursor: pointer;
+      pointer-events: auto;
+      z-index: 20;
+      background: transparent;
+      border: none;
+      font-weight: 700;
+      text-decoration: underline;
+      text-decoration-thickness: 1.5px;
+      text-underline-offset: 4px;
+      text-decoration-color: color-mix(in srgb, currentColor 35%, transparent);
+    }
+
+    .wc-target:hover {
+      transform: translate(-50%, -50%) scale(1.06);
+      filter: drop-shadow(0 3px 10px rgba(8, 34, 74, 0.22));
+      text-decoration-color: currentColor;
+      z-index: 30;
+    }
+
+    .wc-target:active {
+      transform: translate(-50%, -50%) scale(1.01);
+    }
+
+    /* Subtle dashed outline & gentle pulse mode for the 8 interactive words */
+    .highlight-targets .wc-target {
+      outline: 1.5px dashed currentColor;
+      outline-offset: 2px;
+      border-radius: 4px;
+      text-decoration: none;
+      animation: gentlePulse 2.4s infinite ease-in-out;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+      }
+      50% {
+        transform: translate(-50%, -50%) scale(1.035);
+      }
+    }
+
+    /* Modal Backdrop & Card Transition */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      transform: translateY(16px) scale(0.97);
+      opacity: 0;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open .modal-card {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    /* Custom scrollbar inside modal */
+    .modal-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .modal-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .modal-scroll::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between py-5 px-3 sm:px-6 lg:px-8">
+
+  <!-- Hidden synchronous measurement sandbox -->
+  <div id="measureSandbox" aria-hidden="true"></div>
+
+  <!-- Academic Header & Compact Quick-Filter Bar -->
+  <header class="max-w-6xl w-full mx-auto mb-4">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 pb-3.5 border-b border-stone-200/90">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-xs font-semibold tracking-wider text-[#360001] bg-white border border-stone-200 px-2.5 py-0.5 rounded-full mb-1.5 shadow-2xs">
+          <span class="w-2 h-2 rounded-full bg-[#7A284B]"></span>
+          獨身信仰與姊妹｜口述歷史數位檔案
+        </span>
+        <h1 class="text-xl sm:text-2xl lg:text-3xl font-bold text-[#2A2C0C] tracking-tight">
+          香港最後一代廣東「媽姐」口述歷史文字雲
+        </h1>
+        <p class="text-xs sm:text-sm text-stone-600 mt-1">
+          點擊文字雲中有劃線的關鍵詞或下方導覽標籤，了解受訪者的自梳過程、信仰與婚姻觀。
+        </p>
+      </div>
+
+      <!-- Toggle button to highlight interactive words -->
+      <div class="flex items-center gap-2 self-start md:self-end shrink-0">
+        <button
+          id="toggleHighlightBtn"
+          type="button"
+          class="inline-flex items-center gap-2 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl border border-stone-300 bg-white text-[#2A2C0C] hover:bg-stone-50 active:scale-95 transition shadow-2xs"
+          title="為八大可點擊關鍵詞加上虛線外框與微脈動提示"
+        >
+          <svg class="w-4 h-4 text-[#7A284B]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+          </svg>
+          <span id="toggleHighlightText">標示互動詞語</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Compact Quick-Filter Bar for the 8 Clickable Keywords -->
+    <div class="flex flex-wrap items-center gap-2 mt-3" id="keywordPills" aria-label="核心關鍵詞快速篩選欄">
+      <span class="text-xs font-medium text-stone-500 mr-0.5">核心關鍵詞：</span>
+      <!-- Pills injected synchronously via JS -->
+    </div>
+  </header>
+
+  <!-- Main Word Cloud Stage -->
+  <main class="w-full max-w-6xl mx-auto my-auto">
+    <div id="cloudStage" class="cloud-stage" role="region" aria-label="香港最後一代廣東媽姐口述歷史文字雲">
+      <!-- Words synchronously measured and rendered with zero-overlap elliptical packing -->
+    </div>
+    <p class="text-center text-xs text-stone-500 mt-2.5">
+      提示：點擊文字雲中「結婚、拜、喜歡、拜神、香港、姊妹、鄉下、梳起」即可開啟口述歷史原句視窗。
+    </p>
+  </main>
+
+  <!-- Footer -->
+  <footer class="max-w-6xl w-full mx-auto mt-6 pt-3.5 border-t border-stone-200/80 text-center text-xs text-stone-400">
+    口述歷史訪談文本整理｜何婆婆、吳婆婆、桃姐（李先生受訪）、凌婆婆、張婆婆、郭婆婆、黃婆婆、劉婆婆、鄭婆婆
+  </footer>
+
+  <!-- Interactive Modal Overlay -->
+  <div
+    id="quoteModal"
+    class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center bg-stone-900/50 backdrop-blur-xs p-4 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="modal-card relative w-full max-w-2xl bg-[#FAF8F5] rounded-2xl shadow-2xl border border-stone-200 overflow-hidden flex flex-col max-h-[85vh]">
+      <!-- Colored Top Accent Bar -->
+      <div id="modalAccentBar" class="h-2 w-full bg-[#08224A] transition-colors duration-300"></div>
+
+      <!-- Modal Header -->
+      <div class="flex items-center justify-between px-6 pt-5 pb-4 border-b border-stone-200/80 bg-white">
+        <div class="flex items-center gap-3">
+          <span
+            id="modalWordBadge"
+            class="text-2xl sm:text-3xl font-bold px-3.5 py-1 rounded-xl border"
+          >
+            結婚
+          </span>
+          <div>
+            <h2 id="modalTitle" class="text-base sm:text-lg font-bold text-[#2A2C0C]">
+              關鍵詞「結婚」｜口述歷史原句
+            </h2>
+            <p id="modalSubtitle" class="text-xs text-stone-500">
+              共收錄 3 段代表性口述記憶
+            </p>
+          </div>
+        </div>
+
+        <button
+          id="closeModalBtn"
+          type="button"
+          class="p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition focus:outline-none focus:ring-2 focus:ring-stone-300"
+          aria-label="關閉視窗"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal Body: Quotes List -->
+      <div id="modalQuotesContainer" class="modal-scroll p-6 space-y-4 overflow-y-auto">
+        <!-- Quotes injected dynamically -->
+      </div>
+
+      <!-- Modal Footer: Quick Switch + Prev/Next Keyword Navigation -->
+      <div class="px-6 py-3.5 bg-white border-t border-stone-200/80 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-1.5" id="modalNavPills">
+          <!-- Quick switch pills -->
+        </div>
+        <div class="flex items-center gap-2 ml-auto">
+          <button
+            id="prevWordBtn"
+            type="button"
+            class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] text-[#2A2C0C] border border-stone-300 hover:bg-stone-100 transition"
+            title="切換至上一個關鍵詞 (←)"
+          >
+            ← 上一個
+          </button>
+          <button
+            id="nextWordBtn"
+            type="button"
+            class="text-xs font-semibold px-2.5 py-1.5 rounded-lg bg-[#FAF8F5] text-[#2A2C0C] border border-stone-300 hover:bg-stone-100 transition"
+            title="切換至下一個關鍵詞 (→)"
+          >
+            下一個 →
+          </button>
+          <button
+            id="modalDoneBtn"
+            type="button"
+            class="text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-lg bg-[#08224A] text-white hover:opacity-90 transition"
+          >
+            關閉
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * Strict 10-color archival palette:
+     * #C96B7A, #7A284B, #360001, #2A2C0C, #565B2F, #807411, #DF950B, #C74D03, #69A0B8, #08224A
+     */
+    const PALETTE = {
+      dustyRose: "#C96B7A",
+      deepPlum: "#7A284B",
+      darkMaroon: "#360001",
+      deepOlive: "#2A2C0C",
+      mossGreen: "#565B2F",
+      oliveGold: "#807411",
+      amberOchre: "#DF950B",
+      burntOrange: "#C74D03",
+      slateBlue: "#69A0B8",
+      deepNavy: "#08224A"
+    };
+
+    /**
+     * Exact Oral History Quotes for the 8 Core Interactive Keywords
+     */
+    const TARGET_DATA = {
+      "結婚": {
+        color: PALETTE.deepNavy,
+        bgLight: "#eef3f9",
+        borderLight: "#b6c6dc",
+        quotes: [
+          {
+            speaker: "郭婆婆",
+            text: "不用。梳起就好像別人結婚般，要上頭。早上要到廟宇那兒拜神。拜神。"
+          },
+          {
+            speaker: "郭婆婆",
+            text: "我不喜歡結婚，沒有文化呀。我看到有些姊妹結婚，去上海街租一個中間房，生孩子，很辛苦。"
+          },
+          {
+            speaker: "劉婆婆",
+            text: "我心想：幸好我沒結婚，結婚的話就完蛋了。"
+          }
+        ]
+      },
+      "拜": {
+        color: PALETTE.mossGreen,
+        bgLight: "#f1f3ec",
+        borderLight: "#c5cab7",
+        quotes: [
+          {
+            speaker: "黃婆婆",
+            text: "對呀，（梳起的時候）拜觀音，拜當天這樣。有朋友，很熟的，要請他們吃飯。"
+          },
+          {
+            speaker: "何婆婆",
+            text: "（梳起時有沒有去廟拜神？）沒有，就在這裏拜，也沒拜過菩薩。就在這裏拜。"
+          }
+        ]
+      },
+      "喜歡": {
+        color: PALETTE.darkMaroon,
+        bgLight: "#f7eded",
+        borderLight: "#d8b4b4",
+        quotes: [
+          {
+            speaker: "桃姐（李先生受訪）",
+            text: "其實你叫這些女士做「媽姐」，她們有抗拒的，她們不喜歡被稱為「媽姐」。例如我們多數稱她們為「打住家工」，「媽姐」有貶義，一個貶詞。"
+          },
+          {
+            speaker: "劉婆婆",
+            text: "不結婚，就是這樣，能告訴誰人？你想結婚也行，也有很多人喜歡，但是你要為你自己着想。"
+          }
+        ]
+      },
+      "拜神": {
+        color: PALETTE.burntOrange,
+        bgLight: "#fbf1eb",
+        borderLight: "#e5bfa8",
+        quotes: [
+          {
+            speaker: "郭婆婆",
+            text: "（梳起的儀式）不是發誓，而是拜神、擺酒那些。"
+          },
+          {
+            speaker: "凌婆婆",
+            text: "人家就跟我去拜神，都說我又不結婚又是大人了，不知道了，那些熟悉的和我去拜神。"
+          },
+          {
+            speaker: "何婆婆",
+            text: "（「梳起」的衣服）是新衫，到現在還掛着，沒有穿過，那天拜神的時候穿了一下。"
+          }
+        ]
+      },
+      "香港": {
+        color: PALETTE.amberOchre,
+        bgLight: "#fcf6ea",
+        borderLight: "#ebd19f",
+        quotes: [
+          {
+            speaker: "吳婆婆",
+            text: "那時在香港（梳起）。馬馬虎虎就算了。"
+          },
+          {
+            speaker: "凌婆婆",
+            text: "不知道了，去了隨便的廟堂去拜一下就算了......在香港啊。我又沒有人心，又沒有神心。真的，我沒有人心，又沒有神心，就是有一個掛父母的心，只得那一個心。"
+          }
+        ]
+      },
+      "姊妹": {
+        color: PALETTE.deepOlive,
+        bgLight: "#f2f3ec",
+        borderLight: "#c4c6b3",
+        quotes: [
+          {
+            speaker: "郭婆婆",
+            text: "有幾個（姊妹陪着）。又要造一套新的底衫。又請人吃飯。請親戚，自己人。"
+          },
+          {
+            speaker: "黃婆婆",
+            text: "對呀，都梳起的，一班姊妹都是這樣喇，沒什麼。人人都要糊口，各自分頭去工作。放假約好回去住一下，聊一下天，我們就是這樣喇，覺得很開心。"
+          },
+          {
+            speaker: "桃姐（李先生受訪）",
+            text: "她不會和一班姊妹一齊。......她一直都不是媽姐一族，但她年幼時有梳辮。"
+          }
+        ]
+      },
+      "鄉下": {
+        color: PALETTE.dustyRose,
+        bgLight: "#fcf2f4",
+        borderLight: "#e8bcc4",
+        quotes: [
+          {
+            speaker: "黃婆婆",
+            text: "對呀。不管人家在哪裡，不管鄉下在哪，總之在這裡認識。"
+          }
+        ]
+      },
+      "梳起": {
+        color: PALETTE.oliveGold,
+        bgLight: "#f6f5ea",
+        borderLight: "#d4cfa5",
+        quotes: [
+          {
+            speaker: "張婆婆",
+            text: "不過梳起的，拜不拜神都不知道，沒有講。沒結婚就知道，但拜不拜神就不知道。"
+          },
+          {
+            speaker: "黃婆婆",
+            text: "（梳起時有沒有儀式？）在香港，在紅磡觀音廟。梳起才去的。"
+          }
+        ]
+      }
+    };
+
+    /**
+     * Exact remaining 63 words strictly aligned with the reference word cloud (with 「買」 removed)
+     * Base Stage: 1100 x 660 (Center CX = 550, CY = 330)
+     */
+    const WORD_ITEMS = [
+      // === 核心大字與八大互動關鍵詞 ===
+      { text: "結婚", size: 114, color: "#08224A", target: true, seedX: 695, seedY: 325, seedAngle: 0 },
+      { text: "拜", size: 110, color: "#565B2F", target: true, seedX: 525, seedY: 295, seedAngle: -Math.PI * 0.5 },
+      { text: "喜歡", size: 98, color: "#360001", target: true, seedX: 530, seedY: 435, seedAngle: Math.PI * 0.5 },
+      { text: "拜神", size: 94, color: "#C74D03", target: true, seedX: 465, seedY: 185, seedAngle: -Math.PI * 0.65 },
+      { text: "住", size: 92, color: "#565B2F", seedX: 410, seedY: 430 },
+      { text: "香港", size: 88, color: "#DF950B", target: true, seedX: 395, seedY: 295, seedAngle: Math.PI },
+      { text: "姊妹", size: 78, color: "#2A2C0C", target: true, seedX: 325, seedY: 485, seedAngle: Math.PI * 0.85 },
+      { text: "鄉下", size: 76, color: "#C96B7A", target: true, seedX: 315, seedY: 185, seedAngle: -Math.PI * 0.85 },
+      { text: "認識", size: 68, color: "#69A0B8", seedX: 255, seedY: 375 },
+      { text: "地方", size: 64, color: "#7A284B", seedX: 695, seedY: 445 },
+      { text: "照顧", size: 56, color: "#08224A", seedX: 225, seedY: 465 },
+      { text: "梳起", size: 54, color: "#807411", target: true, seedX: 465, seedY: 100, seedAngle: -Math.PI * 0.5 },
+
+      // === 保留的其餘裝飾詞語 (依指定字級階層排序) ===
+      { text: "上香", size: 52, color: "#C74D03", seedX: 575, seedY: 95 },
+      { text: "隨便", size: 50, color: "#C96B7A", seedX: 835, seedY: 420 },
+      { text: "死", size: 50, color: "#08224A" },
+      { text: "女兒", size: 48, color: "#69A0B8", seedX: 845, seedY: 215 },
+      { text: "齋堂", size: 46, color: "#565B2F" },
+      { text: "觀音", size: 44, color: "#69A0B8" },
+      { text: "媽媽", size: 42, color: "#69A0B8" },
+      { text: "去世", size: 40, color: "#08224A", seedX: 795, seedY: 95 },
+      { text: "聯絡", size: 40, color: "#807411" },
+      { text: "政府", size: 38, color: "#69A0B8" },
+      { text: "介紹", size: 38, color: "#807411" },
+      { text: "菜", size: 38, color: "#C96B7A" },
+      { text: "大嶼山", size: 36, color: "#7A284B" },
+      { text: "老闆", size: 34, color: "#08224A" },
+      { text: "錢", size: 34, color: "#69A0B8" },
+      { text: "契", size: 32, color: "#807411" },
+      { text: "家裡", size: 28, color: "#565B2F" },
+      { text: "家姐", size: 28, color: "#69A0B8" },
+      { text: "習慣", size: 26, color: "#08224A" },
+      { text: "捱", size: 24, color: "#807411" },
+      { text: "請", size: 24, color: "#08224A" },
+      { text: "工人", size: 20, color: "#69A0B8" },
+      { text: "麻煩", size: 20, color: "#C96B7A" },
+      { text: "便宜", size: 18, color: "#7A284B" },
+      { text: "打工", size: 18, color: "#565B2F" },
+      { text: "拜龍母", size: 18, color: "#08224A" },
+      { text: "打電話", size: 18, color: "#565B2F" },
+      { text: "黃大仙", size: 18, color: "#DF950B" },
+      { text: "家", size: 18, color: "#DF950B" },
+      { text: "茶杯", size: 17, color: "#807411" },
+      { text: "朋友", size: 17, color: "#565B2F" },
+      { text: "黃霑", size: 17, color: "#DF950B" },
+      { text: "日本人", size: 17, color: "#C96B7A" },
+      { text: "煮", size: 16, color: "#C74D03" },
+      { text: "飯", size: 16, color: "#08224A" },
+      { text: "梳", size: 16, color: "#DF950B" },
+      { text: "觀音廟", size: 16, color: "#7A284B" },
+      { text: "香塔", size: 16, color: "#807411" },
+      { text: "青山", size: 16, color: "#69A0B8" },
+      { text: "年輕", size: 16, color: "#2A2C0C" },
+      { text: "放假", size: 16, color: "#08224A" },
+      { text: "幾十年", size: 16, color: "#807411" },
+      { text: "凄涼", size: 16, color: "#565B2F" },
+      { text: "老人院", size: 15, color: "#08224A" },
+      { text: "時間", size: 15, color: "#C96B7A" },
+      { text: "小朋友", size: 15, color: "#69A0B8" },
+      { text: "年紀", size: 15, color: "#2A2C0C" },
+      { text: "睡覺", size: 15, color: "#7A284B" },
+      { text: "媽姐", size: 15, color: "#69A0B8" },
+      { text: "桃姐", size: 15, color: "#C96B7A" },
+      { text: "識字", size: 15, color: "#C96B7A" }
+    ];
+
+    const TARGET_KEYS = Object.keys(TARGET_DATA);
+
+    const measureSandbox = document.getElementById("measureSandbox");
+    const cloudStage = document.getElementById("cloudStage");
+    const keywordPills = document.getElementById("keywordPills");
+    const toggleHighlightBtn = document.getElementById("toggleHighlightBtn");
+    const toggleHighlightText = document.getElementById("toggleHighlightText");
+
+    // Modal DOM Elements
+    const quoteModal = document.getElementById("quoteModal");
+    const modalAccentBar = document.getElementById("modalAccentBar");
+    const modalWordBadge = document.getElementById("modalWordBadge");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalSubtitle = document.getElementById("modalSubtitle");
+    const modalQuotesContainer = document.getElementById("modalQuotesContainer");
+    const modalNavPills = document.getElementById("modalNavPills");
+    const prevWordBtn = document.getElementById("prevWordBtn");
+    const nextWordBtn = document.getElementById("nextWordBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+    const modalDoneBtn = document.getElementById("modalDoneBtn");
+
+    let isHighlightMode = false;
+    let currentWord = "結婚";
+    let cachedLayout = null;
+
+    /**
+     * Synchronous DOM offsetWidth/offsetHeight measurement in hidden sandbox
+     * Includes fallback character width calculation if width is 0 so rendering NEVER fails.
+     */
+    function measureWordSynchronous(item) {
+      const span = document.createElement("span");
+      span.textContent = item.text;
+      span.style.fontFamily = "'Noto Serif TC', 'Shippori Mincho', 'PMingLiU', 'MingLiU', serif";
+      span.style.fontSize = `${item.size}px`;
+      span.style.fontWeight = item.target ? "700" : "600";
+      span.style.lineHeight = "0.94";
+      span.style.letterSpacing = "0.005em";
+      span.style.display = "inline-block";
+      span.style.padding = "0";
+      span.style.margin = "0";
+
+      measureSandbox.innerHTML = "";
+      measureSandbox.appendChild(span);
+
+      const measuredW = span.offsetWidth;
+      const measuredH = span.offsetHeight;
+
+      return {
+        w: measuredW > 0 ? measuredW : item.size * item.text.length * 1.02,
+        h: measuredH > 0 ? measuredH : item.size * 0.94
+      };
+    }
+
+    /**
+     * Pure Synchronous Spiral Collision-Free Elliptical Packing (1100 x 660 base space)
+     * Medium-tight density: 4.5px-5px padding around core words, 2.5px around smaller words.
+     */
+    function computeEllipticalLayout() {
+      const BASE_W = 1100;
+      const BASE_H = 660;
+      const CX = 550;
+      const CY = 330;
+      const ASPECT_RATIO = 1.66;
+      const ELLIPSE_RY = 306;
+      const ELLIPSE_RX = ELLIPSE_RY * ASPECT_RATIO;
+
+      const placedBoxes = [];
+      const results = [];
+
+      function getStartAngle(idx, item) {
+        if (typeof item.seedAngle === "number") return item.seedAngle;
+        const raw = Math.sin(idx * 27.41 + 13.7) * 43758.5453;
+        return (raw - Math.floor(raw)) * Math.PI * 2;
+      }
+
+      for (let idx = 0; idx < WORD_ITEMS.length; idx++) {
+        const item = WORD_ITEMS[idx];
+        const { w, h } = measureWordSynchronous(item);
+
+        // Balanced medium-tight inter-word padding
+        const padX = item.target ? 4.5 : 2.5;
+        const padY = item.target ? 4 : 2.5;
+
+        const boxW = w + padX * 2;
+        const boxH = h + padY * 2;
+
+        const originX = typeof item.seedX === "number" ? item.seedX : CX;
+        const originY = typeof item.seedY === "number" ? item.seedY : CY;
+        const startAngle = getStartAngle(idx, item);
+
+        let placed = null;
+        const maxSteps = 26000;
+        const dTheta = 0.088;
+        const dr = 1.08 / (Math.PI * 2);
+
+        for (let step = 0; step < maxSteps; step++) {
+          const theta = step * dTheta;
+          const angle = startAngle + theta;
+          const r = dr * theta;
+
+          const cx = originX + r * ASPECT_RATIO * Math.cos(angle);
+          const cy = originY + r * Math.sin(angle);
+
+          const left = cx - boxW / 2;
+          const right = cx + boxW / 2;
+          const top = cy - boxH / 2;
+          const bottom = cy + boxH / 2;
+
+          // Keep safe margin inside stage edges
+          if (left < 16 || right > BASE_W - 16 || top < 12 || bottom > BASE_H - 12) {
+            continue;
+          }
+
+          // Maintain compact balanced horizontal oval boundary
+          const normDist =
+            Math.pow((cx - CX) / ELLIPSE_RX, 2) + Math.pow((cy - CY) / ELLIPSE_RY, 2);
+          if (normDist > 1.0 && step < 18000) {
+            continue;
+          }
+
+          let collides = false;
+          for (let j = 0; j < placedBoxes.length; j++) {
+            const b = placedBoxes[j];
+            if (
+              left < b.right &&
+              right > b.left &&
+              top < b.bottom &&
+              bottom > b.top
+            ) {
+              collides = true;
+              break;
+            }
+          }
+
+          if (!collides) {
+            placed = { left, right, top, bottom, cx, cy };
+            break;
+          }
+        }
+
+        if (placed) {
+          placedBoxes.push(placed);
+          results.push({
+            ...item,
+            xPct: (placed.cx / BASE_W) * 100,
+            yPct: (placed.cy / BASE_H) * 100
+          });
+        }
+      }
+
+      measureSandbox.innerHTML = "";
+      return results;
+    }
+
+    /**
+     * Render all words immediately into the responsive 1100x660 stage
+     */
+    function renderWordCloud(forceRecompute = false) {
+      if (!cachedLayout || forceRecompute) {
+        cachedLayout = computeEllipticalLayout();
+      }
+
+      cloudStage.innerHTML = "";
+      const stageWidth = cloudStage.clientWidth || 1100;
+      const scale = stageWidth / 1100;
+
+      for (let i = 0; i < cachedLayout.length; i++) {
+        const item = cachedLayout[i];
+        const el = item.target ? document.createElement("button") : document.createElement("span");
+
+        if (item.target) {
+          el.type = "button";
+          el.setAttribute("aria-label", `查看「${item.text}」的口述歷史引文`);
+          el.title = `點擊查看「${item.text}」的訪談原句`;
+        }
+
+        el.textContent = item.text;
+        el.className = `wc-word ${item.target ? "wc-target" : "wc-deco"}`;
+        el.style.left = `${item.xPct}%`;
+        el.style.top = `${item.yPct}%`;
+        el.style.color = item.color;
+
+        const computedPx = Math.max(8, item.size * scale);
+        el.style.fontSize = `${computedPx}px`;
+
+        if (item.target) {
+          el.addEventListener("click", () => openModal(item.text));
+        }
+
+        cloudStage.appendChild(el);
+      }
+    }
+
+    /**
+     * Render top quick-filter keyword pill buttons
+     */
+    function renderTopPills() {
+      keywordPills.innerHTML = '<span class="text-xs font-medium text-stone-500 mr-0.5">核心關鍵詞：</span>';
+      TARGET_KEYS.forEach((word) => {
+        const info = TARGET_DATA[word];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.textContent = word;
+        btn.className =
+          "text-xs sm:text-sm font-semibold px-3 py-1 rounded-full transition transform hover:-translate-y-0.5 active:scale-95 shadow-2xs border";
+        btn.style.color = info.color;
+        btn.style.backgroundColor = info.bgLight;
+        btn.style.borderColor = info.borderLight;
+        btn.addEventListener("click", () => openModal(word));
+        keywordPills.appendChild(btn);
+      });
+    }
+
+    /**
+     * Highlight target keyword naturally inside quote text
+     * Handles single-character 「拜」 cleanly without breaking 「拜神」 phrasing while highlighting all occurrences.
+     */
+    function highlightKeywordInText(text, word, data) {
+      const escaped = word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(escaped, "g");
+      return text.replace(
+        regex,
+        `<mark class="px-1.5 py-0.5 rounded font-bold" style="background-color: ${data.bgLight}; color: ${data.color}; border-bottom: 2px solid ${data.color};">${word}</mark>`
+      );
+    }
+
+    /**
+     * Open modal and populate oral history quotes for the chosen keyword
+     */
+    function openModal(word) {
+      const data = TARGET_DATA[word];
+      if (!data) return;
+
+      currentWord = word;
+
+      modalAccentBar.style.backgroundColor = data.color;
+      modalWordBadge.textContent = word;
+      modalWordBadge.style.color = data.color;
+      modalWordBadge.style.backgroundColor = data.bgLight;
+      modalWordBadge.style.borderColor = data.borderLight;
+
+      modalTitle.textContent = `關鍵詞「${word}」｜口述歷史原句`;
+      modalSubtitle.textContent = data.note
+        ? `${data.note} 共 ${data.quotes.length} 段`
+        : `共收錄 ${data.quotes.length} 段代表性口述記憶`;
+
+      modalQuotesContainer.innerHTML = "";
+      data.quotes.forEach((q, idx) => {
+        const card = document.createElement("article");
+        card.className =
+          "p-4 sm:p-5 rounded-xl bg-white border border-stone-200/90 shadow-2xs hover:border-stone-300 transition";
+
+        const highlightedText = highlightKeywordInText(q.text, word, data);
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-0.5 rounded-full border" style="background-color: ${data.bgLight}; color: ${data.color}; border-color: ${data.borderLight};">
+              <span class="w-1.5 h-1.5 rounded-full" style="background-color: ${data.color};"></span>
+              ${q.speaker}
+            </span>
+            <span class="text-xs text-stone-400">引文 #${idx + 1}</span>
+          </div>
+          <p class="text-base sm:text-lg leading-relaxed text-stone-800">
+            ${highlightedText}
+          </p>
+        `;
+        modalQuotesContainer.appendChild(card);
+      });
+
+      modalNavPills.innerHTML = "";
+      TARGET_KEYS.forEach((k) => {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.textContent = k;
+        const isCurrent = k === word;
+        const kData = TARGET_DATA[k];
+        pill.className = "text-xs px-2.5 py-1 rounded-lg font-semibold transition border";
+        if (isCurrent) {
+          pill.style.backgroundColor = kData.color;
+          pill.style.color = "#FFFFFF";
+          pill.style.borderColor = kData.color;
+        } else {
+          pill.style.backgroundColor = "#FAF8F5";
+          pill.style.color = "#44403c";
+          pill.style.borderColor = "#e7e5e4";
+        }
+        pill.addEventListener("click", () => openModal(k));
+        modalNavPills.appendChild(pill);
+      });
+
+      quoteModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    /**
+     * Navigate to previous or next keyword inside modal
+     */
+    function stepKeyword(delta) {
+      const idx = TARGET_KEYS.indexOf(currentWord);
+      const nextIdx = (idx + delta + TARGET_KEYS.length) % TARGET_KEYS.length;
+      openModal(TARGET_KEYS[nextIdx]);
+    }
+
+    /**
+     * Close modal
+     */
+    function closeModal() {
+      quoteModal.classList.remove("open");
+      document.body.style.overflow = "";
+    }
+
+    // Event Listeners
+    toggleHighlightBtn.addEventListener("click", () => {
+      isHighlightMode = !isHighlightMode;
+      cloudStage.classList.toggle("highlight-targets", isHighlightMode);
+      toggleHighlightText.textContent = isHighlightMode ? "隱藏互動邊框" : "標示互動詞語";
+      toggleHighlightBtn.classList.toggle("ring-2", isHighlightMode);
+      toggleHighlightBtn.classList.toggle("ring-[#7A284B]", isHighlightMode);
+    });
+
+    prevWordBtn.addEventListener("click", () => stepKeyword(-1));
+    nextWordBtn.addEventListener("click", () => stepKeyword(1));
+    closeModalBtn.addEventListener("click", closeModal);
+    modalDoneBtn.addEventListener("click", closeModal);
+
+    quoteModal.addEventListener("click", (e) => {
+      if (e.target === quoteModal) {
+        closeModal();
+      }
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (!quoteModal.classList.contains("open")) return;
+      if (e.key === "Escape") {
+        closeModal();
+      } else if (e.key === "ArrowLeft") {
+        stepKeyword(-1);
+      } else if (e.key === "ArrowRight") {
+        stepKeyword(1);
+      }
+    });
+
+    let resizeTimer;
+    window.addEventListener("resize", () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => renderWordCloud(false), 60);
+    });
+
+    // Immediate synchronous render on DOMContentLoaded + non-blocking 800ms webfont refinement
+    window.addEventListener("DOMContentLoaded", () => {
+      renderTopPills();
+      renderWordCloud(true);
+
+      if (document.fonts && document.fonts.ready) {
+        let settled = false;
+        const timer = setTimeout(() => {
+          settled = true;
+        }, 800);
+
+        document.fonts.ready.then(() => {
+          clearTimeout(timer);
+          if (!settled) {
+            renderWordCloud(true);
+          }
+        });
+      }
+    });
+  </script>
+</body>
+</html>
