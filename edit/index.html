@@ -1,0 +1,1679 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ProseLens — Grammar, Readability & Word Frequency Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Editorial wavy underlines for Highlighted Review Mode */
+    .issue-mark {
+      cursor: pointer;
+      border-radius: 3px;
+      padding: 1px 0;
+      transition: background-color 0.15s ease;
+      text-decoration-line: underline;
+      text-decoration-style: wavy;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1.5px;
+    }
+    .issue-spelling {
+      text-decoration-color: #ef4444;
+      background-color: rgba(239, 68, 68, 0.10);
+    }
+    .issue-spelling:hover { background-color: rgba(239, 68, 68, 0.22); }
+
+    .issue-grammar {
+      text-decoration-color: #f59e0b;
+      background-color: rgba(245, 158, 11, 0.12);
+    }
+    .issue-grammar:hover { background-color: rgba(245, 158, 11, 0.24); }
+
+    .issue-punctuation {
+      text-decoration-color: #3b82f6;
+      background-color: rgba(59, 130, 246, 0.12);
+    }
+    .issue-punctuation:hover { background-color: rgba(59, 130, 246, 0.24); }
+
+    .issue-style {
+      text-decoration-color: #8b5cf6;
+      background-color: rgba(139, 92, 246, 0.12);
+    }
+    .issue-style:hover { background-color: rgba(139, 92, 246, 0.24); }
+
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.55); }
+  </style>
+</head>
+<body class="bg-stone-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-30 bg-white/85 dark:bg-slate-900/85 backdrop-blur-md border-b border-stone-200 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-indigo-500 text-white flex items-center justify-center shadow-sm">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.862 4.487l1.687-1.688a1.875 1.875 0 112.652 2.652L10.582 16.07a4.5 4.5 0 01-1.897 1.13L6 18l.8-2.685a4.5 4.5 0 011.13-1.897l8.932-8.931zm0 0L19.5 7.125M18 14v4.75A2.25 2.25 0 0115.75 21H5.25A2.25 2.25 0 013 18.75V8.25A2.25 2.25 0 015.25 6H10" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">ProseLens</h1>
+          <p class="text-xs text-slate-500 dark:text-slate-400 hidden sm:block">Editorial Grammar, Readability & Frequency Studio</p>
+        </div>
+      </div>
+
+      <!-- Right Header Controls -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Export Dropdown -->
+        <div class="relative" id="exportDropdownWrap">
+          <button id="exportBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-slate-700 transition shadow-sm">
+            <svg class="w-4 h-4 text-slate-500 dark:text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Export</span>
+          </button>
+          <div id="exportMenu" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 shadow-lg py-1.5 z-40">
+            <button id="exportMdBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-slate-700 flex items-center justify-between">
+              <span>Markdown Report</span>
+              <span class="text-xs text-slate-400">.md</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-slate-700 dark:text-slate-200 hover:bg-stone-100 dark:hover:bg-slate-700 flex items-center justify-between">
+              <span>CSV Data</span>
+              <span class="text-xs text-slate-400">.csv</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button id="themeToggle" type="button" aria-label="Toggle dark mode" class="p-2 rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-slate-700 transition shadow-sm">
+          <svg id="sunIcon" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <svg id="moonIcon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Two-Column Editorial Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT COLUMN: Writing Workspace (7 cols on desktop) -->
+    <section class="lg:col-span-7 flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <!-- Workspace Toolbar -->
+      <div class="px-4 py-3 border-b border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/60 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <!-- Sample Text Selector -->
+          <select id="sampleSelect" aria-label="Load sample text" class="text-xs sm:text-sm font-medium rounded-xl border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500/40 cursor-pointer">
+            <option value="">Load Sample Text...</option>
+            <option value="editorial">Editorial Draft (With Issues)</option>
+            <option value="business">Business Memo (Wordy & Passive)</option>
+            <option value="technical">Technical Essay (Complex)</option>
+            <option value="story">Short Story (Easy Read)</option>
+          </select>
+
+          <!-- Mode Toggle: Edit vs Highlighted Review -->
+          <div class="inline-flex rounded-xl bg-stone-200/70 dark:bg-slate-800 p-0.5 border border-stone-200 dark:border-slate-700">
+            <button id="editModeBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition">
+              Edit Mode
+            </button>
+            <button id="reviewModeBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition">
+              Review Mode
+            </button>
+          </div>
+        </div>
+
+        <!-- Copy & Clear -->
+        <div class="flex items-center gap-1.5">
+          <button id="copyBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg text-slate-600 dark:text-slate-300 hover:bg-stone-200/70 dark:hover:bg-slate-800 transition" title="Copy text">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+            </svg>
+            <span class="hidden sm:inline">Copy</span>
+          </button>
+          <button id="clearBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium rounded-lg text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition" title="Clear text">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+            </svg>
+            <span class="hidden sm:inline">Clear</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Editor / Highlighted Review Container -->
+      <div class="relative flex-1 min-h-[420px] lg:min-h-[540px] flex flex-col">
+        <textarea
+          id="editorTextarea"
+          spellcheck="false"
+          placeholder="Start typing or paste your text here to analyze grammar, readability, and word frequency..."
+          class="w-full flex-1 p-5 sm:p-7 bg-transparent text-slate-800 dark:text-slate-100 font-serif text-base sm:text-[17px] leading-relaxed resize-none focus:outline-none placeholder:text-slate-400 dark:placeholder:text-slate-500"
+        ></textarea>
+
+        <!-- Highlighted Review Mode View -->
+        <div
+          id="reviewContainer"
+          class="hidden w-full flex-1 p-5 sm:p-7 font-serif text-base sm:text-[17px] leading-relaxed whitespace-pre-wrap break-words overflow-y-auto text-slate-800 dark:text-slate-100"
+        ></div>
+
+        <!-- Review Mode Legend Bar -->
+        <div id="reviewLegend" class="hidden px-5 py-2 border-t border-stone-100 dark:border-slate-800 bg-stone-50/80 dark:bg-slate-900/80 flex flex-wrap items-center gap-4 text-xs text-slate-500 dark:text-slate-400">
+          <span class="font-medium text-slate-700 dark:text-slate-300">Click any underline to inspect or fix:</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-red-500"></span>Spelling</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Grammar</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>Punctuation</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-violet-500"></span>Style/Clarity</span>
+        </div>
+      </div>
+
+      <!-- Live Bottom Summary Bar -->
+      <div class="px-4 py-3 border-t border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/60 grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+        <div class="px-2 py-1 rounded-lg">
+          <div id="statWords" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Words</div>
+        </div>
+        <div class="px-2 py-1 rounded-lg">
+          <div id="statChars" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Chars</div>
+        </div>
+        <div class="px-2 py-1 rounded-lg">
+          <div id="statSentences" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Sentences</div>
+        </div>
+        <div class="px-2 py-1 rounded-lg">
+          <div id="statParagraphs" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">0</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Paragraphs</div>
+        </div>
+        <div class="px-2 py-1 rounded-lg">
+          <div id="statReadTime" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">0s</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Read Time</div>
+        </div>
+        <div class="px-2 py-1 rounded-lg">
+          <div id="statSpeakTime" class="text-sm sm:text-base font-bold text-slate-900 dark:text-white">0s</div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400">Speak Time</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT COLUMN: Tabbed Analytics Dashboard (5 cols on desktop) -->
+    <aside class="lg:col-span-5 flex flex-col bg-white dark:bg-slate-900 rounded-2xl border border-stone-200 dark:border-slate-800 shadow-sm overflow-hidden">
+      <!-- Dashboard Tabs -->
+      <div class="grid grid-cols-3 border-b border-stone-200 dark:border-slate-800 bg-stone-50/70 dark:bg-slate-900/60 p-1.5 gap-1">
+        <button data-tab="grammar" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm">
+          <span>Grammar</span>
+          <span id="badgeGrammar" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300">0</span>
+        </button>
+        <button data-tab="readability" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <span>Readability</span>
+          <span id="badgeReadability" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">—</span>
+        </button>
+        <button data-tab="frequency" class="tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white">
+          <span>Frequency</span>
+          <span id="badgeFrequency" class="px-1.5 py-0.5 text-[11px] font-bold rounded-full bg-emerald-100 text-emerald-800 dark:bg-emerald-900/50 dark:text-emerald-300">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: Grammar & Style -->
+      <div id="tab-grammar" class="tab-panel p-4 sm:p-5 space-y-4 max-h-[640px] overflow-y-auto">
+        <!-- Filter Pills & Fix All -->
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="grammarFilters" class="flex flex-wrap gap-1.5">
+            <button data-filter="all" class="filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition">All</button>
+            <button data-filter="spelling" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 transition">Spelling</button>
+            <button data-filter="grammar" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 transition">Grammar</button>
+            <button data-filter="punctuation" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 transition">Punctuation</button>
+            <button data-filter="style" class="filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 transition">Style</button>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="resetDismissedBtn" type="button" class="hidden text-xs font-medium text-slate-500 hover:text-slate-800 dark:text-slate-400 dark:hover:text-slate-200 underline">Restore dismissed</button>
+            <button id="fixAllBtn" type="button" class="hidden inline-flex items-center gap-1 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-sm transition">
+              Fix All (<span id="fixAllCount">0</span>)
+            </button>
+          </div>
+        </div>
+
+        <!-- Issues List -->
+        <div id="issuesList" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: Readability -->
+      <div id="tab-readability" class="tab-panel hidden p-4 sm:p-5 space-y-5 max-h-[640px] overflow-y-auto">
+        <!-- Flesch Reading Ease Semicircular Gauge Card -->
+        <div class="p-4 rounded-2xl bg-stone-50 dark:bg-slate-800/60 border border-stone-200 dark:border-slate-700/70 flex flex-col items-center text-center">
+          <div class="w-full flex items-center justify-between mb-1">
+            <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">Flesch Reading Ease</span>
+            <span id="consensusBadge" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300">No text</span>
+          </div>
+
+          <div class="relative w-48 h-28 flex items-end justify-center mt-1">
+            <svg viewBox="0 0 200 110" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="easeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#ef4444" />
+                  <stop offset="45%" stop-color="#f59e0b" />
+                  <stop offset="100%" stop-color="#10b981" />
+                </linearGradient>
+              </defs>
+              <!-- Background Arc -->
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="currentColor" class="text-stone-200 dark:text-slate-700" stroke-width="14" stroke-linecap="round" />
+              <!-- Active Arc -->
+              <path id="gaugeArc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#easeGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" style="transition: stroke-dashoffset 0.5s ease;" />
+            </svg>
+            <div class="absolute bottom-1 text-center">
+              <div id="fleschEaseScore" class="text-3xl font-bold text-slate-900 dark:text-white leading-none">—</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-1">out of 100</div>
+            </div>
+          </div>
+          <p id="fleschEaseLabel" class="mt-2 text-sm font-medium text-slate-700 dark:text-slate-300">Enter text to compute readability</p>
+        </div>
+
+        <!-- Grade Level Indices Grid -->
+        <div class="grid grid-cols-2 gap-3">
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/50 border border-stone-200 dark:border-slate-700/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Flesch-Kincaid Grade</div>
+            <div id="metricFKGrade" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">—</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/50 border border-stone-200 dark:border-slate-700/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Gunning Fog Index</div>
+            <div id="metricFog" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">—</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/50 border border-stone-200 dark:border-slate-700/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Coleman-Liau Index</div>
+            <div id="metricColeman" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">—</div>
+          </div>
+          <div class="p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/50 border border-stone-200 dark:border-slate-700/60">
+            <div class="text-xs text-slate-500 dark:text-slate-400">Automated Readability</div>
+            <div id="metricARI" class="text-xl font-bold text-slate-900 dark:text-white mt-0.5">—</div>
+          </div>
+        </div>
+
+        <!-- Structural Breakdown -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Structural Breakdown</h3>
+          <div class="grid grid-cols-2 gap-2.5 text-sm">
+            <div class="p-3 rounded-xl border border-stone-200 dark:border-slate-800 flex justify-between items-center">
+              <span class="text-slate-600 dark:text-slate-400 text-xs">Avg Words / Sent</span>
+              <span id="structAvgWords" class="font-bold text-slate-900 dark:text-white">0</span>
+            </div>
+            <div class="p-3 rounded-xl border border-stone-200 dark:border-slate-800 flex justify-between items-center">
+              <span class="text-slate-600 dark:text-slate-400 text-xs">Avg Syllables / Word</span>
+              <span id="structAvgSyl" class="font-bold text-slate-900 dark:text-white">0</span>
+            </div>
+            <div class="p-3 rounded-xl border border-stone-200 dark:border-slate-800 flex justify-between items-center">
+              <span class="text-slate-600 dark:text-slate-400 text-xs">Complex Words (3+)</span>
+              <span id="structComplex" class="font-bold text-slate-900 dark:text-white">0 (0%)</span>
+            </div>
+            <div class="p-3 rounded-xl border border-stone-200 dark:border-slate-800 flex justify-between items-center">
+              <span class="text-slate-600 dark:text-slate-400 text-xs">Lexical Diversity</span>
+              <span id="structDiversity" class="font-bold text-slate-900 dark:text-white">0%</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sentence Length Distribution Chart -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Sentence Length Distribution</h3>
+          <div class="space-y-2.5 p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/50 border border-stone-200 dark:border-slate-700/60">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-600 dark:text-slate-300 font-medium">Short (&lt;12 words)</span>
+                <span id="distShortLabel" class="font-semibold text-slate-800 dark:text-slate-200">0 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="distShortBar" class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-600 dark:text-slate-300 font-medium">Medium (12–24 words)</span>
+                <span id="distMedLabel" class="font-semibold text-slate-800 dark:text-slate-200">0 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="distMedBar" class="h-full bg-indigo-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-slate-600 dark:text-slate-300 font-medium">Long (25+ words)</span>
+                <span id="distLongLabel" class="font-semibold text-slate-800 dark:text-slate-200">0 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 dark:bg-slate-700 rounded-full overflow-hidden">
+                <div id="distLongBar" class="h-full bg-amber-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: Word Frequency -->
+      <div id="tab-frequency" class="tab-panel hidden p-4 sm:p-5 space-y-4 max-h-[640px] overflow-y-auto">
+        <!-- Controls -->
+        <div class="space-y-3 p-3.5 rounded-xl bg-stone-50 dark:bg-slate-800/50 border border-stone-200 dark:border-slate-700/60">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <!-- N-gram selector -->
+            <div class="inline-flex rounded-lg bg-stone-200/80 dark:bg-slate-800 p-0.5 border border-stone-200 dark:border-slate-700">
+              <button data-ngram="1" class="ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm">1-Word</button>
+              <button data-ngram="2" class="ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-400">2-Word</button>
+              <button data-ngram="3" class="ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-400">3-Word</button>
+            </div>
+
+            <!-- Stop words toggle -->
+            <label class="inline-flex items-center gap-2 text-xs font-medium text-slate-700 dark:text-slate-300 cursor-pointer select-none">
+              <input id="hideStopWords" type="checkbox" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 border-stone-300 dark:border-slate-600" />
+              <span>Hide stop words</span>
+            </label>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <!-- Live search -->
+            <input id="freqSearch" type="text" placeholder="Filter words or phrases..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-stone-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            <!-- Min length -->
+            <div class="flex items-center gap-2">
+              <label for="minWordLen" class="text-xs text-slate-600 dark:text-slate-400 whitespace-nowrap">Min length:</label>
+              <input id="minWordLen" type="range" min="1" max="10" value="2" class="w-full accent-indigo-600" />
+              <span id="minWordLenVal" class="text-xs font-bold text-slate-800 dark:text-slate-200 w-4 text-right">2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top 15 Horizontal Bar Chart -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">Top 15 Terms</h3>
+          <div id="freqChart" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Sortable Frequency Table -->
+        <div>
+          <h3 class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2">All Terms</h3>
+          <div class="border border-stone-200 dark:border-slate-800 rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-stone-50 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300 border-b border-stone-200 dark:border-slate-700">
+                <tr>
+                  <th data-sort="term" class="sort-th px-3 py-2 font-semibold cursor-pointer hover:text-indigo-600 select-none">Term ↕</th>
+                  <th data-sort="count" class="sort-th px-3 py-2 font-semibold text-right cursor-pointer hover:text-indigo-600 select-none">Count ↕</th>
+                  <th data-sort="pct" class="sort-th px-3 py-2 font-semibold text-right cursor-pointer hover:text-indigo-600 select-none">Density ↕</th>
+                </tr>
+              </thead>
+              <tbody id="freqTableBody" class="divide-y divide-stone-100 dark:divide-slate-800"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Floating Popover for Highlighted Review Mode -->
+  <div id="reviewPopover" class="hidden fixed z-50 w-72 sm:w-80 p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-stone-200 dark:border-slate-700 shadow-xl text-sm">
+    <div class="flex items-center justify-between gap-2 mb-1.5">
+      <span id="popBadge" class="px-2 py-0.5 rounded-full text-[11px] font-semibold"></span>
+      <button id="popClose" type="button" class="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 text-xs">✕</button>
+    </div>
+    <p id="popMessage" class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed mb-3"></p>
+    <div class="flex items-center gap-2">
+      <button id="popFixBtn" type="button" class="hidden flex-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition"></button>
+      <button id="popDismissBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-stone-100 dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-600 transition">Dismiss</button>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. SAMPLE TEXTS
+      // =========================================================================
+      const SAMPLES = {
+        editorial: `the art of clear writing is often overlooked in our fast-paced digital world. When i recieve a long email that was written in a hurry, i notice alot of small mistakes that could of been avoided easily.
+
+In order to make your writing shine, you should check for an university-level vocabulary mismatch or a honest mistake in punctuation , such as extra  spaces. Sometimes the the same word is repeated twice without noticing. Due to the fact that readers scan quickly, your welcome to keep sentences crisp, because a very long sentence that stretches on and on with multiple clauses and unnecessary filler words at this point in time will inevitably fatigue the reader and dilute the core message you are trying to convey.
+
+It is neccessary to revise carefully. Good prose is crafted by editors who care about precision.`,
+
+        business: `Hi Team,
+
+At this point in time, the quarterly report is being reviewed by the leadership committee in order to evaluate our current trajectory. Due to the fact that a large number of stakeholders have requested updates on a daily basis, we must utilize every available channel for the purpose of sharing our progress.
+
+Prior to the meeting, please make sure that all slides are finalized by your respective leads. In the event that you encounter any blockers, please notify management immediately.`,
+
+        technical: `Asynchronous distributed consensus algorithms fundamentally rely on fault-tolerant state machine replication to maintain linearizability across geographically dispersed nodes. Notwithstanding intermittent network partitions and Byzantine failures, deterministic quorum intersections guarantee safety invariants while probabilistic leader election protocols preserve liveness under partially synchronous timing assumptions.
+
+Consequently, modern cloud-native databases implement hybrid logical clocks to reconcile causal ordering anomalies without incurring prohibitive cross-datacenter synchronization latency.`,
+
+        story: `Maya opened the wooden gate and stepped into the quiet garden. The morning air smelled like rain and fresh mint. A small orange cat sat on the warm stone wall, watching a blue jay hop across the grass.
+
+She picked up her watering can and walked down the narrow path. The tomatoes were finally turning red. She smiled, knowing that summer had truly arrived.`
+      };
+
+      // =========================================================================
+      // 2. DICTIONARIES & STOP WORDS
+      // =========================================================================
+      const COMMON_MISSPELLINGS = {
+        recieve: 'receive', seperate: 'separate', definately: 'definitely',
+        accomodate: 'accommodate', occured: 'occurred', untill: 'until',
+        wierd: 'weird', teh: 'the', beleive: 'believe', enviroment: 'environment',
+        goverment: 'government', independant: 'independent', maintenence: 'maintenance',
+        neccessary: 'necessary', publically: 'publicly', sucessful: 'successful',
+        tomorow: 'tomorrow', alot: 'a lot', becuase: 'because', calender: 'calendar',
+        commited: 'committed', concious: 'conscious', embarass: 'embarrass',
+        existance: 'existence', foward: 'forward', freind: 'friend',
+        gratefull: 'grateful', happend: 'happened', immediatly: 'immediately',
+        knowlege: 'knowledge', mispell: 'misspell', noticable: 'noticeable',
+        occassion: 'occasion', persistant: 'persistent', posession: 'possession',
+        priviledge: 'privilege', recomend: 'recommend', refered: 'referred',
+        rythm: 'rhythm', speach: 'speech', suprise: 'surprise', thier: 'their',
+        truely: 'truly', vaccuum: 'vacuum', writting: 'writing',
+        acheive: 'achieve', arguement: 'argument', begining: 'beginning',
+        buisness: 'business', collegue: 'colleague', dissapoint: 'disappoint',
+        febuary: 'February', foriegn: 'foreign', guarentee: 'guarantee',
+        humourous: 'humorous', irresistable: 'irresistible', millenium: 'millennium'
+      };
+
+      const AN_EXCEPTIONS_USE_A = new Set([
+        'university', 'unicorn', 'user', 'uniform', 'unique', 'unit', 'union',
+        'one', 'once', 'european', 'eulogy', 'utensil', 'use', 'useful',
+        'usual', 'ukulele', 'ubiquitous', 'uranium', 'utopia', 'unanimous'
+      ]);
+
+      const A_EXCEPTIONS_USE_AN = new Set([
+        'hour', 'hours', 'hourly', 'honest', 'honestly', 'honesty',
+        'heir', 'heirs', 'heiress', 'honor', 'honorable', 'honour', 'herb', 'herbal'
+      ]);
+
+      const PASSIVE_ADJECTIVE_EXCLUDES = new Set([
+        'tired', 'excited', 'interested', 'bored', 'worried', 'scared',
+        'confused', 'pleased', 'satisfied', 'married', 'related', 'located',
+        'based', 'supposed', 'used', 'finished', 'prepared', 'involved',
+        'crowded', 'broken', 'closed', 'open', 'dressed', 'drunk', 'lost',
+        'done', 'gone', 'born', 'aligned', 'focused', 'dedicated', 'committed'
+      ]);
+
+      const WORDY_PHRASES = [
+        { pattern: /\bin order to\b/gi, replacement: 'to', reason: 'Wordy phrase: "in order to" can usually be shortened to "to".' },
+        { pattern: /\bdue to the fact that\b/gi, replacement: 'because', reason: 'Wordy phrase: replace "due to the fact that" with "because".' },
+        { pattern: /\bat this point in time\b/gi, replacement: 'now', reason: 'Wordy phrase: replace "at this point in time" with "now".' },
+        { pattern: /\bfor the purpose of\b/gi, replacement: 'for', reason: 'Wordy phrase: replace "for the purpose of" with "for".' },
+        { pattern: /\ba large number of\b/gi, replacement: 'many', reason: 'Wordy phrase: replace "a large number of" with "many".' },
+        { pattern: /\bin the event that\b/gi, replacement: 'if', reason: 'Wordy phrase: replace "in the event that" with "if".' },
+        { pattern: /\bin spite of the fact that\b/gi, replacement: 'although', reason: 'Wordy phrase: replace "in spite of the fact that" with "although".' },
+        { pattern: /\bon a daily basis\b/gi, replacement: 'daily', reason: 'Wordy phrase: replace "on a daily basis" with "daily".' },
+        { pattern: /\bhas the ability to\b/gi, replacement: 'can', reason: 'Wordy phrase: replace "has the ability to" with "can".' },
+        { pattern: /\bat the present time\b/gi, replacement: 'currently', reason: 'Wordy phrase: replace "at the present time" with "currently".' },
+        { pattern: /\bprior to\b/gi, replacement: 'before', reason: 'Wordy phrase: consider using "before" instead of "prior to".' },
+        { pattern: /\bsubsequent to\b/gi, replacement: 'after', reason: 'Wordy phrase: consider using "after" instead of "subsequent to".' },
+        { pattern: /\butilize\b/gi, replacement: 'use', reason: 'Simpler word available: "use" is clearer than "utilize".' }
+      ];
+
+      const STOP_WORDS = new Set([
+        'a','about','above','after','again','against','all','am','an','and','any','are','as','at',
+        'be','because','been','before','being','below','between','both','but','by','can','cannot',
+        'could','did','do','does','doing','down','during','each','few','for','from','further',
+        'had','has','have','having','he','her','here','hers','herself','him','himself','his',
+        'how','i','if','in','into','is','it','its','itself','just','me','more','most','my',
+        'myself','no','nor','not','now','of','off','on','once','only','or','other','our','ours',
+        'ourselves','out','over','own','same','she','should','so','some','such','than','that',
+        'the','their','theirs','them','themselves','then','there','these','they','this','those',
+        'through','to','too','under','until','up','very','was','we','were','what','when','where',
+        'which','while','who','whom','why','will','with','would','you','your','yours','yourself'
+      ]);
+
+      // =========================================================================
+      // 3. STATE
+      // =========================================================================
+      const state = {
+        mode: 'edit', // 'edit' | 'review'
+        activeTab: 'grammar',
+        grammarFilter: 'all',
+        dismissedKeys: new Set(),
+        ngram: 1,
+        hideStopWords: true,
+        minWordLen: 2,
+        freqSearch: '',
+        sortBy: 'count', // 'term' | 'count' | 'pct'
+        sortDir: 'desc',
+        lastAnalysis: null,
+        activePopoverIssue: null
+      };
+
+      // =========================================================================
+      // 4. DOM ELEMENTS
+      // =========================================================================
+      const $ = (id) => document.getElementById(id);
+      const editorTextarea = $('editorTextarea');
+      const reviewContainer = $('reviewContainer');
+      const reviewLegend = $('reviewLegend');
+      const reviewPopover = $('reviewPopover');
+
+      // =========================================================================
+      // 5. HELPER UTILITIES
+      // =========================================================================
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function matchCase(source, target) {
+        if (!source) return target;
+        if (source === source.toUpperCase() && source.length > 1) return target.toUpperCase();
+        if (source[0] === source[0].toUpperCase()) return target[0].toUpperCase() + target.slice(1);
+        return target;
+      }
+
+      function formatDuration(seconds) {
+        if (seconds <= 0) return '0s';
+        if (seconds < 60) return `${Math.ceil(seconds)}s`;
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.round(seconds % 60);
+        return secs > 0 ? `${mins}m ${secs}s` : `${mins}m`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2200);
+      }
+
+      // =========================================================================
+      // 6. ACCURATE ENGLISH SYLLABLE COUNTER
+      // =========================================================================
+      function countSyllables(rawWord) {
+        const word = rawWord.toLowerCase().replace(/[^a-z]/g, '');
+        if (!word) return 0;
+        if (word.length <= 3) return 1;
+
+        let cleaned = word
+          .replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '')
+          .replace(/^y/, '');
+        const vowelGroups = cleaned.match(/[aeiouy]{1,2}/g);
+        let count = vowelGroups ? vowelGroups.length : 1;
+
+        // Handle trailing -le preceded by consonant (e.g., "table", "simple")
+        if (/[^aeiouy]le$/.test(word)) {
+          count = Math.max(count, (word.match(/[aeiouy]+/g) || []).length);
+        }
+        return Math.max(1, count);
+      }
+
+      // =========================================================================
+      // 7. GRAMMAR & STYLE ENGINE
+      // =========================================================================
+      function analyzeGrammar(text) {
+        if (!text.trim()) return [];
+        const issues = [];
+
+        const addIssue = ({ category, start, end, match, replacement, message, safeAutoFix = true }) => {
+          const key = `${category}:${start}:${end}:${match}`;
+          if (state.dismissedKeys.has(key)) return;
+          issues.push({
+            id: key,
+            category, // 'spelling' | 'grammar' | 'punctuation' | 'style'
+            start,
+            end,
+            match,
+            replacement, // null if not auto-fixable
+            message,
+            safeAutoFix: replacement !== null && safeAutoFix
+          });
+        };
+
+        let m;
+
+        // 1. Common Misspellings
+        const wordRegex = /\b([A-Za-z]+)\b/g;
+        while ((m = wordRegex.exec(text)) !== null) {
+          const lower = m[1].toLowerCase();
+          if (COMMON_MISSPELLINGS[lower]) {
+            const fixed = matchCase(m[1], COMMON_MISSPELLINGS[lower]);
+            addIssue({
+              category: 'spelling',
+              start: m.index,
+              end: m.index + m[1].length,
+              match: m[1],
+              replacement: fixed,
+              message: `Possible spelling mistake: "${m[1]}" should be "${fixed}".`
+            });
+          }
+        }
+
+        // 2. Repeated Consecutive Words (e.g., "the the")
+        const repeatRegex = /\b([A-Za-z]+)\s+\1\b/gi;
+        while ((m = repeatRegex.exec(text)) !== null) {
+          addIssue({
+            category: 'grammar',
+            start: m.index,
+            end: m.index + m[0].length,
+            match: m[0],
+            replacement: m[1],
+            message: `Repeated word detected: "${m[0]}". Remove the duplicate.`
+          });
+        }
+
+        // 3. Uncapitalized Start of Sentence
+        const capRegex = /(^|[.!?]\s+|\n\s*)([a-z])/g;
+        while ((m = capRegex.exec(text)) !== null) {
+          const charStart = m.index + m[1].length;
+          addIssue({
+            category: 'grammar',
+            start: charStart,
+            end: charStart + 1,
+            match: m[2],
+            replacement: m[2].toUpperCase(),
+            message: `Sentence should start with a capital letter ("${m[2].toUpperCase()}").`
+          });
+        }
+
+        // 4. Standalone lowercase "i" and contractions ("i'm", "i've", "i'll", "i'd")
+        const iRegex = /\b(i(?:'m|'ve|'ll|'d)?)\b/g;
+        while ((m = iRegex.exec(text)) !== null) {
+          if (m[1][0] === 'i') {
+            const fixed = 'I' + m[1].slice(1);
+            addIssue({
+              category: 'grammar',
+              start: m.index,
+              end: m.index + m[1].length,
+              match: m[1],
+              replacement: fixed,
+              message: `The pronoun "${m[1]}" should be capitalized as "${fixed}".`
+            });
+          }
+        }
+
+        // 5. Indefinite Article Checks ("a" vs "an")
+        const articleRegex = /\b(a|an)\s+([A-Za-z]+)/gi;
+        while ((m = articleRegex.exec(text)) !== null) {
+          const article = m[1];
+          const nextWord = m[2];
+          const artLower = article.toLowerCase();
+          const nextLower = nextWord.toLowerCase();
+
+          let expected = /^[aeiou]/i.test(nextLower) ? 'an' : 'a';
+          if (AN_EXCEPTIONS_USE_A.has(nextLower)) expected = 'a';
+          if (A_EXCEPTIONS_USE_AN.has(nextLower)) expected = 'an';
+
+          if (artLower !== expected) {
+            const fixed = matchCase(article, expected);
+            addIssue({
+              category: 'grammar',
+              start: m.index,
+              end: m.index + article.length,
+              match: article,
+              replacement: fixed,
+              message: `Use "${fixed}" instead of "${article}" before "${nextWord}".`
+            });
+          }
+        }
+
+        // 6. Common Grammar Mistakes & Confusables
+        const grammarPatterns = [
+          {
+            regex: /\b(could|should|would|must)\s+of\b/gi,
+            replace: (full, aux) => `${aux} have`,
+            msg: (full, aux) => `"${full}" is nonstandard. Use "${aux} have".`
+          },
+          {
+            regex: /\b(he|she|it)\s+don't\b/gi,
+            replace: (full, subj) => `${subj} doesn't`,
+            msg: (full, subj) => `Subject-verb agreement: use "${subj} doesn't".`
+          },
+          {
+            regex: /\b(they|we|you)\s+was\b/gi,
+            replace: (full, subj) => `${subj} were`,
+            msg: (full, subj) => `Subject-verb agreement: use "${subj} were".`
+          },
+          {
+            regex: /\bain't\b/gi,
+            replace: (full) => matchCase(full, "isn't"),
+            msg: () => `Informal contraction "ain't". Consider using "isn't" or "aren't".`
+          },
+          {
+            regex: /\birregardless\b/gi,
+            replace: (full) => matchCase(full, 'regardless'),
+            msg: () => `"irregardless" is nonstandard. Use "regardless".`
+          },
+          {
+            regex: /\byour\s+(welcome|right|wrong|going|doing|not|very|so)\b/gi,
+            replace: (full, next) => `${matchCase(full.split(/\s+/)[0], "you're")} ${next}`,
+            msg: (full, next) => `Did you mean "you're ${next}" (contraction of "you are")?`
+          },
+          {
+            regex: /\byou're\s+(own|house|car|name|email|work|team|time|life)\b/gi,
+            replace: (full, next) => `${matchCase(full.split(/\s+/)[0], 'your')} ${next}`,
+            msg: (full, next) => `Did you mean possessive "your ${next}"?`
+          },
+          {
+            regex: /\bits\s+(a|an|the|not|been|going|very|so|time|hard|easy|important)\b/gi,
+            replace: (full, next) => `${matchCase(full.split(/\s+/)[0], "it's")} ${next}`,
+            msg: (full, next) => `Did you mean "it's ${next}" (contraction of "it is" / "it has")?`
+          }
+        ];
+
+        for (const rule of grammarPatterns) {
+          while ((m = rule.regex.exec(text)) !== null) {
+            const fixed = rule.replace(m[0], m[1]);
+            addIssue({
+              category: 'grammar',
+              start: m.index,
+              end: m.index + m[0].length,
+              match: m[0],
+              replacement: fixed,
+              message: rule.msg(m[0], m[1])
+            });
+          }
+        }
+
+        // 7. Punctuation & Spacing Issues
+        // Multiple spaces
+        const multiSpaceRegex = / {2,}/g;
+        while ((m = multiSpaceRegex.exec(text)) !== null) {
+          addIssue({
+            category: 'punctuation',
+            start: m.index,
+            end: m.index + m[0].length,
+            match: m[0],
+            replacement: ' ',
+            message: `Multiple consecutive spaces (${m[0].length}) detected. Replace with a single space.`
+          });
+        }
+
+        // Space before punctuation
+        const spaceBeforePunct = / +([,.;:!?])/g;
+        while ((m = spaceBeforePunct.exec(text)) !== null) {
+          addIssue({
+            category: 'punctuation',
+            start: m.index,
+            end: m.index + m[0].length,
+            match: m[0],
+            replacement: m[1],
+            message: `Unnecessary space before "${m[1]}".`
+          });
+        }
+
+        // Missing space after punctuation
+        const missingSpaceAfter = /([,;:])([A-Za-z])/g;
+        while ((m = missingSpaceAfter.exec(text)) !== null) {
+          addIssue({
+            category: 'punctuation',
+            start: m.index,
+            end: m.index + m[0].length,
+            match: m[0],
+            replacement: `${m[1]} ${m[2]}`,
+            message: `Missing space after "${m[1]}".`
+          });
+        }
+
+        // Missing terminal punctuation at end of text
+        const trimmedEnd = text.trimEnd();
+        const wordCount = (trimmedEnd.match(/\b\w+\b/g) || []).length;
+        if (wordCount >= 4 && !/[.!?"')\]—]$/.test(trimmedEnd)) {
+          const lastIdx = trimmedEnd.length - 1;
+          addIssue({
+            category: 'punctuation',
+            start: lastIdx,
+            end: trimmedEnd.length,
+            match: trimmedEnd[lastIdx],
+            replacement: trimmedEnd[lastIdx] + '.',
+            message: 'Missing terminal punctuation at the end of the text.'
+          });
+        }
+
+        // 8. Style & Clarity: Passive Voice
+        const passiveRegex = /\b(am|is|are|was|were|be|been|being)\s+(?:[a-z]+ly\s+)?([a-z]{3,}ed|written|done|made|seen|taken|given|known|shown|found|told|built|sent|held|kept|left|brought|bought|thought|caught|taught|spoken|chosen|driven|eaten|fallen|forgotten|frozen|hidden|ridden|risen|shaken|stolen|sworn|torn|worn)\b/gi;
+        while ((m = passiveRegex.exec(text)) !== null) {
+          const participle = m[2].toLowerCase();
+          if (!PASSIVE_ADJECTIVE_EXCLUDES.has(participle)) {
+            addIssue({
+              category: 'style',
+              start: m.index,
+              end: m.index + m[0].length,
+              match: m[0],
+              replacement: null,
+              message: `Passive voice detected ("${m[0]}"). Consider rewriting in active voice for stronger clarity.`
+            });
+          }
+        }
+
+        // 9. Style & Clarity: Wordy Phrases
+        for (const wp of WORDY_PHRASES) {
+          wp.pattern.lastIndex = 0;
+          while ((m = wp.pattern.exec(text)) !== null) {
+            const fixed = matchCase(m[0], wp.replacement);
+            addIssue({
+              category: 'style',
+              start: m.index,
+              end: m.index + m[0].length,
+              match: m[0],
+              replacement: fixed,
+              message: wp.reason,
+              safeAutoFix: true
+            });
+          }
+        }
+
+        // 10. Style & Clarity: Very Long Sentences (>30 words)
+        const sentRegex = /[^.!?\n]+[.!?]?/g;
+        while ((m = sentRegex.exec(text)) !== null) {
+          const s = m[0].trim();
+          if (!s) continue;
+          const words = s.match(/\b[A-Za-z0-9'-]+\b/g) || [];
+          if (words.length > 30) {
+            const leadOffset = m[0].indexOf(s);
+            const start = m.index + leadOffset;
+            addIssue({
+              category: 'style',
+              start,
+              end: start + s.length,
+              match: s.slice(0, 60) + (s.length > 60 ? '…' : ''),
+              replacement: null,
+              message: `Very long sentence (${words.length} words). Consider splitting it into two shorter sentences for readability.`
+            });
+          }
+        }
+
+        // Sort by start offset
+        issues.sort((a, b) => a.start - b.start || (a.end - b.end));
+        return issues;
+      }
+
+      // =========================================================================
+      // 8. READABILITY & STRUCTURAL ANALYZER
+      // =========================================================================
+      function analyzeReadability(text) {
+        const trimmed = text.trim();
+        if (!trimmed) {
+          return {
+            words: 0, chars: text.length, sentences: 0, paragraphs: 0,
+            readTimeSec: 0, speakTimeSec: 0,
+            fleschEase: null, fkGrade: null, gunningFog: null, colemanLiau: null, ari: null,
+            consensusGrade: null, easeLabel: 'Enter text to compute readability',
+            avgWordsPerSent: 0, avgSylPerWord: 0, complexCount: 0, complexPct: 0,
+            lexicalDiversity: 0, dist: { short: 0, med: 0, long: 0 }
+          };
+        }
+
+        const wordTokens = trimmed.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || [];
+        const words = wordTokens.length;
+        const chars = text.length;
+        const letterCount = (trimmed.match(/[A-Za-z0-9]/g) || []).length;
+
+        const rawSentences = trimmed
+          .split(/(?<=[.!?])\s+|\n+/)
+          .map((s) => s.trim())
+          .filter((s) => /[A-Za-z0-9]/.test(s));
+        const sentences = Math.max(1, rawSentences.length);
+        const paragraphs = trimmed.split(/\n\s*\n/).filter((p) => p.trim().length > 0).length;
+
+        let totalSyllables = 0;
+        let complexCount = 0;
+        const uniqueWords = new Set();
+
+        for (const w of wordTokens) {
+          uniqueWords.add(w.toLowerCase());
+          const syl = countSyllables(w);
+          totalSyllables += syl;
+          if (syl >= 3) complexCount++;
+        }
+
+        // Sentence length distribution
+        const dist = { short: 0, med: 0, long: 0 };
+        for (const s of rawSentences) {
+          const sw = (s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+          if (sw < 12) dist.short++;
+          else if (sw <= 24) dist.med++;
+          else dist.long++;
+        }
+
+        const avgWordsPerSent = words / sentences;
+        const avgSylPerWord = words > 0 ? totalSyllables / words : 0;
+        const complexPct = words > 0 ? (complexCount / words) * 100 : 0;
+        const lexicalDiversity = words > 0 ? (uniqueWords.size / words) * 100 : 0;
+
+        // Readability Formulas
+        const fleschEase = words > 0
+          ? Math.max(0, Math.min(100, 206.835 - 1.015 * avgWordsPerSent - 84.6 * avgSylPerWord))
+          : 0;
+        const fkGrade = words > 0
+          ? Math.max(0, 0.39 * avgWordsPerSent + 11.8 * avgSylPerWord - 15.59)
+          : 0;
+        const gunningFog = words > 0
+          ? Math.max(0, 0.4 * (avgWordsPerSent + complexPct))
+          : 0;
+        const L = words > 0 ? (letterCount / words) * 100 : 0;
+        const S = words > 0 ? (sentences / words) * 100 : 0;
+        const colemanLiau = words > 0
+          ? Math.max(0, 0.0588 * L - 0.296 * S - 15.8)
+          : 0;
+        const ari = words > 0
+          ? Math.max(0, 4.71 * (letterCount / words) + 0.5 * avgWordsPerSent - 21.43)
+          : 0;
+
+        const consensusGrade = Math.round((fkGrade + gunningFog + colemanLiau + ari) / 4);
+
+        let easeLabel = 'Plain English — 8th–9th Grade';
+        if (fleschEase >= 90) easeLabel = 'Very Easy — 5th Grade';
+        else if (fleschEase >= 80) easeLabel = 'Easy — 6th Grade';
+        else if (fleschEase >= 70) easeLabel = 'Fairly Easy — 7th Grade';
+        else if (fleschEase >= 60) easeLabel = 'Plain English — 8th–9th Grade';
+        else if (fleschEase >= 50) easeLabel = 'Fairly Difficult — 10th–12th Grade';
+        else if (fleschEase >= 30) easeLabel = 'Difficult — College Level';
+        else easeLabel = 'Very Difficult — Graduate / Professional';
+
+        return {
+          words,
+          chars,
+          sentences: rawSentences.length,
+          paragraphs,
+          readTimeSec: (words / 225) * 60,
+          speakTimeSec: (words / 130) * 60,
+          fleschEase,
+          fkGrade,
+          gunningFog,
+          colemanLiau,
+          ari,
+          consensusGrade,
+          easeLabel,
+          avgWordsPerSent,
+          avgSylPerWord,
+          complexCount,
+          complexPct,
+          lexicalDiversity,
+          uniqueCount: uniqueWords.size,
+          dist
+        };
+      }
+
+      // =========================================================================
+      // 9. WORD FREQUENCY & N-GRAM ANALYZER
+      // =========================================================================
+      function analyzeFrequency(text) {
+        const tokens = (text.toLowerCase().match(/[a-z0-9]+(?:['-][a-z0-9]+)*/g) || []);
+        const n = state.ngram;
+        const counts = new Map();
+        let totalNgrams = 0;
+
+        if (n === 1) {
+          for (const t of tokens) {
+            if (t.length < state.minWordLen) continue;
+            if (state.hideStopWords && STOP_WORDS.has(t)) continue;
+            counts.set(t, (counts.get(t) || 0) + 1);
+            totalNgrams++;
+          }
+        } else {
+          for (let i = 0; i <= tokens.length - n; i++) {
+            const slice = tokens.slice(i, i + n);
+            if (state.hideStopWords && slice.every((w) => STOP_WORDS.has(w))) continue;
+            const phrase = slice.join(' ');
+            if (phrase.length < state.minWordLen) continue;
+            counts.set(phrase, (counts.get(phrase) || 0) + 1);
+            totalNgrams++;
+          }
+        }
+
+        let items = Array.from(counts.entries()).map(([term, count]) => ({
+          term,
+          count,
+          pct: totalNgrams > 0 ? (count / totalNgrams) * 100 : 0
+        }));
+
+        if (state.freqSearch.trim()) {
+          const q = state.freqSearch.trim().toLowerCase();
+          items = items.filter((item) => item.term.includes(q));
+        }
+
+        items.sort((a, b) => {
+          const dir = state.sortDir === 'asc' ? 1 : -1;
+          if (state.sortBy === 'term') return a.term.localeCompare(b.term) * dir;
+          if (state.sortBy === 'pct') return (a.pct - b.pct) * dir || a.term.localeCompare(b.term);
+          return (a.count - b.count) * dir || a.term.localeCompare(b.term);
+        });
+
+        return { items, totalNgrams, uniqueTerms: counts.size };
+      }
+
+      // =========================================================================
+      // 10. RENDERERS
+      // =========================================================================
+      const CATEGORY_STYLES = {
+        spelling: { label: 'Spelling', badge: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300', mark: 'issue-spelling' },
+        grammar: { label: 'Grammar', badge: 'bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-300', mark: 'issue-grammar' },
+        punctuation: { label: 'Punctuation', badge: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300', mark: 'issue-punctuation' },
+        style: { label: 'Style', badge: 'bg-violet-100 text-violet-700 dark:bg-violet-900/40 dark:text-violet-300', mark: 'issue-style' }
+      };
+
+      function renderSummaryBar(r) {
+        $('statWords').textContent = r.words.toLocaleString();
+        $('statChars').textContent = r.chars.toLocaleString();
+        $('statSentences').textContent = r.sentences.toLocaleString();
+        $('statParagraphs').textContent = r.paragraphs.toLocaleString();
+        $('statReadTime').textContent = formatDuration(r.readTimeSec);
+        $('statSpeakTime').textContent = formatDuration(r.speakTimeSec);
+      }
+
+      function renderGrammarTab(issues, text) {
+        $('badgeGrammar').textContent = issues.length;
+
+        const filtered = state.grammarFilter === 'all'
+          ? issues
+          : issues.filter((i) => i.category === state.grammarFilter);
+
+        const fixableCount = issues.filter((i) => i.safeAutoFix).length;
+        const fixAllBtn = $('fixAllBtn');
+        if (fixableCount > 0) {
+          fixAllBtn.classList.remove('hidden');
+          $('fixAllCount').textContent = fixableCount;
+        } else {
+          fixAllBtn.classList.add('hidden');
+        }
+
+        $('resetDismissedBtn').classList.toggle('hidden', state.dismissedKeys.size === 0);
+
+        const container = $('issuesList');
+        if (!text.trim()) {
+          container.innerHTML = `<div class="text-center py-10 text-sm text-slate-400 dark:text-slate-500">Enter or paste text on the left to check grammar and style.</div>`;
+          return;
+        }
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-10 px-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200/70 dark:border-emerald-900/50">
+              <div class="text-emerald-600 dark:text-emerald-400 font-semibold text-sm">Looking clean!</div>
+              <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">No ${state.grammarFilter === 'all' ? '' : state.grammarFilter + ' '}issues detected in your text.</p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = filtered.map((issue) => {
+          const st = CATEGORY_STYLES[issue.category];
+          const ctxStart = Math.max(0, issue.start - 22);
+          const ctxEnd = Math.min(text.length, issue.end + 22);
+          const before = escapeHtml(text.slice(ctxStart, issue.start));
+          const mid = escapeHtml(text.slice(issue.start, Math.min(issue.end, issue.start + 60)));
+          const after = escapeHtml(text.slice(issue.end, ctxEnd));
+
+          return `
+            <div class="p-3.5 rounded-xl border border-stone-200 dark:border-slate-800 bg-stone-50/50 dark:bg-slate-800/40 hover:border-stone-300 dark:hover:border-slate-700 transition">
+              <div class="flex items-center justify-between gap-2 mb-1.5">
+                <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${st.badge}">${st.label}</span>
+                <button data-dismiss="${escapeHtml(issue.id)}" class="dismiss-issue-btn text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition">Dismiss</button>
+              </div>
+              <div class="text-xs font-mono bg-white dark:bg-slate-900/80 border border-stone-200/80 dark:border-slate-700/70 rounded-lg px-2.5 py-1.5 mb-2 text-slate-500 dark:text-slate-400 overflow-x-auto whitespace-nowrap">
+                ${ctxStart > 0 ? '…' : ''}${before}<span class="font-semibold text-slate-900 dark:text-white underline decoration-wavy decoration-rose-500">${mid}${issue.end - issue.start > 60 ? '…' : ''}</span>${after}${ctxEnd < text.length ? '…' : ''}
+              </div>
+              <p class="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">${escapeHtml(issue.message)}</p>
+              ${issue.replacement !== null ? `
+                <div class="mt-2.5 flex items-center gap-2">
+                  <button data-fix="${escapeHtml(issue.id)}" class="apply-fix-btn inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">
+                    Apply: "${escapeHtml(issue.replacement.trim() || 'single space')}"
+                  </button>
+                </div>` : ''}
+            </div>`;
+        }).join('');
+      }
+
+      function renderReadabilityTab(r) {
+        const arcLength = 251.2;
+        if (r.words === 0) {
+          $('badgeReadability').textContent = '—';
+          $('consensusBadge').textContent = 'No text';
+          $('fleschEaseScore').textContent = '—';
+          $('fleschEaseLabel').textContent = r.easeLabel;
+          $('gaugeArc').style.strokeDashoffset = arcLength;
+          $('metricFKGrade').textContent = '—';
+          $('metricFog').textContent = '—';
+          $('metricColeman').textContent = '—';
+          $('metricARI').textContent = '—';
+          $('structAvgWords').textContent = '0';
+          $('structAvgSyl').textContent = '0';
+          $('structComplex').textContent = '0 (0%)';
+          $('structDiversity').textContent = '0%';
+          ['Short', 'Med', 'Long'].forEach((k) => {
+            $(`dist${k}Label`).textContent = '0 (0%)';
+            $(`dist${k}Bar`).style.width = '0%';
+          });
+          return;
+        }
+
+        const gradeText = `Grade ${r.consensusGrade}`;
+        $('badgeReadability').textContent = `G${r.consensusGrade}`;
+        $('consensusBadge').textContent = `Consensus: ${gradeText}`;
+        $('fleschEaseScore').textContent = r.fleschEase.toFixed(1);
+        $('fleschEaseLabel').textContent = r.easeLabel;
+        $('gaugeArc').style.strokeDashoffset = arcLength - (r.fleschEase / 100) * arcLength;
+
+        $('metricFKGrade').textContent = r.fkGrade.toFixed(1);
+        $('metricFog').textContent = r.gunningFog.toFixed(1);
+        $('metricColeman').textContent = r.colemanLiau.toFixed(1);
+        $('metricARI').textContent = r.ari.toFixed(1);
+
+        $('structAvgWords').textContent = r.avgWordsPerSent.toFixed(1);
+        $('structAvgSyl').textContent = r.avgSylPerWord.toFixed(2);
+        $('structComplex').textContent = `${r.complexCount} (${r.complexPct.toFixed(1)}%)`;
+        $('structDiversity').textContent = `${r.lexicalDiversity.toFixed(1)}%`;
+
+        const totalS = Math.max(1, r.sentences);
+        const setDist = (key, count) => {
+          const pct = Math.round((count / totalS) * 100);
+          $(`dist${key}Label`).textContent = `${count} (${pct}%)`;
+          $(`dist${key}Bar`).style.width = `${pct}%`;
+        };
+        setDist('Short', r.dist.short);
+        setDist('Med', r.dist.med);
+        setDist('Long', r.dist.long);
+      }
+
+      function renderFrequencyTab(freq) {
+        $('badgeFrequency').textContent = freq.uniqueTerms;
+
+        const chartEl = $('freqChart');
+        const tbody = $('freqTableBody');
+
+        if (freq.items.length === 0) {
+          chartEl.innerHTML = `<div class="text-xs text-slate-400 dark:text-slate-500 py-4 text-center">No matching terms found.</div>`;
+          tbody.innerHTML = `<tr><td colspan="3" class="px-3 py-6 text-center text-slate-400 dark:text-slate-500">No data to display</td></tr>`;
+          return;
+        }
+
+        const top15 = [...freq.items].sort((a, b) => b.count - a.count).slice(0, 15);
+        const maxCount = top15[0].count || 1;
+
+        chartEl.innerHTML = top15.map((item) => {
+          const widthPct = Math.max(4, (item.count / maxCount) * 100);
+          return `
+            <div class="flex items-center gap-2 text-xs">
+              <div class="w-24 sm:w-28 truncate font-medium text-slate-700 dark:text-slate-300" title="${escapeHtml(item.term)}">${escapeHtml(item.term)}</div>
+              <div class="flex-1 h-4 bg-stone-100 dark:bg-slate-800 rounded-md overflow-hidden">
+                <div class="h-full bg-indigo-500/85 dark:bg-indigo-400/85 rounded-md transition-all duration-300" style="width: ${widthPct}%"></div>
+              </div>
+              <div class="w-16 text-right font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${item.count} <span class="text-slate-400 font-normal">(${item.pct.toFixed(1)}%)</span></div>
+            </div>`;
+        }).join('');
+
+        tbody.innerHTML = freq.items.slice(0, 100).map((item) => `
+          <tr class="hover:bg-stone-50 dark:hover:bg-slate-800/50 transition">
+            <td class="px-3 py-2 font-medium text-slate-800 dark:text-slate-200">${escapeHtml(item.term)}</td>
+            <td class="px-3 py-2 text-right font-semibold text-slate-700 dark:text-slate-300 tabular-nums">${item.count}</td>
+            <td class="px-3 py-2 text-right text-slate-500 dark:text-slate-400 tabular-nums">${item.pct.toFixed(2)}%</td>
+          </tr>
+        `).join('');
+      }
+
+      function renderReviewMode(text, issues) {
+        if (!text) {
+          reviewContainer.innerHTML = `<span class="text-slate-400 dark:text-slate-500">Nothing to review yet. Switch to Edit Mode to type or paste text.</span>`;
+          return;
+        }
+
+        // Select non-overlapping issues for clean inline rendering (prefer shorter/specific issues)
+        const sorted = [...issues].sort((a, b) => a.start - b.start || (a.end - a.start) - (b.end - b.start));
+        const nonOverlapping = [];
+        let cursor = 0;
+        for (const issue of sorted) {
+          if (issue.start >= cursor) {
+            nonOverlapping.push(issue);
+            cursor = issue.end;
+          }
+        }
+
+        let html = '';
+        let pos = 0;
+        for (const issue of nonOverlapping) {
+          if (issue.start > pos) {
+            html += escapeHtml(text.slice(pos, issue.start));
+          }
+          const cls = CATEGORY_STYLES[issue.category].mark;
+          html += `<span class="issue-mark ${cls}" data-issue-id="${escapeHtml(issue.id)}">${escapeHtml(text.slice(issue.start, issue.end))}</span>`;
+          pos = issue.end;
+        }
+        if (pos < text.length) {
+          html += escapeHtml(text.slice(pos));
+        }
+
+        reviewContainer.innerHTML = html;
+      }
+
+      // =========================================================================
+      // 11. MAIN ANALYSIS PIPELINE
+      // =========================================================================
+      function runAnalysis() {
+        const text = editorTextarea.value;
+        const issues = analyzeGrammar(text);
+        const readability = analyzeReadability(text);
+        const frequency = analyzeFrequency(text);
+
+        state.lastAnalysis = { text, issues, readability, frequency };
+
+        renderSummaryBar(readability);
+        renderGrammarTab(issues, text);
+        renderReadabilityTab(readability);
+        renderFrequencyTab(frequency);
+
+        if (state.mode === 'review') {
+          renderReviewMode(text, issues);
+        }
+      }
+
+      let debounceTimer = null;
+      function scheduleAnalysis() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(runAnalysis, 120);
+      }
+
+      // =========================================================================
+      // 12. FIX & DISMISS ACTIONS
+      // =========================================================================
+      function applySingleFix(issueId) {
+        if (!state.lastAnalysis) return;
+        const issue = state.lastAnalysis.issues.find((i) => i.id === issueId);
+        if (!issue || issue.replacement === null) return;
+
+        const text = editorTextarea.value;
+        editorTextarea.value = text.slice(0, issue.start) + issue.replacement + text.slice(issue.end);
+        hidePopover();
+        runAnalysis();
+        showToast('Fix applied');
+      }
+
+      function applyAllSafeFixes() {
+        if (!state.lastAnalysis) return;
+        const fixable = state.lastAnalysis.issues
+          .filter((i) => i.safeAutoFix)
+          .sort((a, b) => a.start - b.start);
+
+        // Filter non-overlapping
+        const toApply = [];
+        let lastEnd = -1;
+        for (const issue of fixable) {
+          if (issue.start >= lastEnd) {
+            toApply.push(issue);
+            lastEnd = issue.end;
+          }
+        }
+
+        if (toApply.length === 0) return;
+
+        // Apply from end to start so indices remain valid
+        let text = editorTextarea.value;
+        for (let i = toApply.length - 1; i >= 0; i--) {
+          const iss = toApply[i];
+          text = text.slice(0, iss.start) + iss.replacement + text.slice(iss.end);
+        }
+
+        editorTextarea.value = text;
+        hidePopover();
+        runAnalysis();
+        showToast(`Applied ${toApply.length} fix${toApply.length > 1 ? 'es' : ''}`);
+      }
+
+      function dismissIssue(issueId) {
+        state.dismissedKeys.add(issueId);
+        hidePopover();
+        runAnalysis();
+      }
+
+      // =========================================================================
+      // 13. REVIEW MODE POPOVER
+      // =========================================================================
+      function showPopover(issue, anchorRect) {
+        state.activePopoverIssue = issue;
+        const st = CATEGORY_STYLES[issue.category];
+        const popBadge = $('popBadge');
+        popBadge.className = `px-2 py-0.5 rounded-full text-[11px] font-semibold ${st.badge}`;
+        popBadge.textContent = st.label;
+        $('popMessage').textContent = issue.message;
+
+        const fixBtn = $('popFixBtn');
+        if (issue.replacement !== null) {
+          fixBtn.classList.remove('hidden');
+          fixBtn.textContent = `Fix → "${issue.replacement.trim() || 'single space'}"`;
+        } else {
+          fixBtn.classList.add('hidden');
+        }
+
+        reviewPopover.classList.remove('hidden');
+        const popRect = reviewPopover.getBoundingClientRect();
+        let top = anchorRect.bottom + 8;
+        let left = anchorRect.left;
+
+        if (left + popRect.width > window.innerWidth - 12) {
+          left = window.innerWidth - popRect.width - 12;
+        }
+        if (top + popRect.height > window.innerHeight - 12) {
+          top = anchorRect.top - popRect.height - 8;
+        }
+        reviewPopover.style.top = `${Math.max(12, top)}px`;
+        reviewPopover.style.left = `${Math.max(12, left)}px`;
+      }
+
+      function hidePopover() {
+        reviewPopover.classList.add('hidden');
+        state.activePopoverIssue = null;
+      }
+
+      // =========================================================================
+      // 14. EXPORT (MARKDOWN & CSV)
+      // =========================================================================
+      function downloadFile(content, filename, mimeType) {
+        const blob = new Blob([content], { type: mimeType });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportMarkdown() {
+        if (!state.lastAnalysis) return;
+        const { issues, readability: r, frequency } = state.lastAnalysis;
+        const lines = [
+          '# ProseLens Analysis Report',
+          '',
+          '## Overview',
+          `- **Words:** ${r.words}`,
+          `- **Characters:** ${r.chars}`,
+          `- **Sentences:** ${r.sentences}`,
+          `- **Paragraphs:** ${r.paragraphs}`,
+          `- **Reading Time:** ${formatDuration(r.readTimeSec)}`,
+          `- **Speaking Time:** ${formatDuration(r.speakTimeSec)}`,
+          '',
+          '## Readability',
+          `- **Flesch Reading Ease:** ${r.fleschEase !== null ? r.fleschEase.toFixed(1) : 'N/A'} (${r.easeLabel})`,
+          `- **Consensus Grade Level:** ${r.consensusGrade !== null ? 'Grade ' + r.consensusGrade : 'N/A'}`,
+          `- **Flesch-Kincaid Grade:** ${r.fkGrade !== null ? r.fkGrade.toFixed(1) : 'N/A'}`,
+          `- **Gunning Fog Index:** ${r.gunningFog !== null ? r.gunningFog.toFixed(1) : 'N/A'}`,
+          `- **Coleman-Liau Index:** ${r.colemanLiau !== null ? r.colemanLiau.toFixed(1) : 'N/A'}`,
+          `- **Automated Readability Index (ARI):** ${r.ari !== null ? r.ari.toFixed(1) : 'N/A'}`,
+          `- **Lexical Diversity:** ${r.lexicalDiversity.toFixed(1)}%`,
+          '',
+          `## Grammar & Style Issues (${issues.length})`,
+          ...(issues.length
+            ? issues.map((i) => `- **[${i.category.toUpperCase()}]** \`${i.match}\` — ${i.message}`)
+            : ['- No issues detected.']),
+          '',
+          `## Top Word Frequency (${state.ngram}-gram)`,
+          '| Term | Count | Density |',
+          '| --- | ---: | ---: |',
+          ...frequency.items.slice(0, 25).map((it) => `| ${it.term} | ${it.count} | ${it.pct.toFixed(2)}% |`)
+        ];
+        downloadFile(lines.join('\n'), 'proselens-report.md', 'text/markdown;charset=utf-8');
+        showToast('Exported Markdown report');
+      }
+
+      function exportCSV() {
+        if (!state.lastAnalysis) return;
+        const { issues, readability: r, frequency } = state.lastAnalysis;
+        const csvEsc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+        const rows = [
+          ['Section', 'Metric / Term', 'Value / Count', 'Details'],
+          ['Summary', 'Words', r.words, ''],
+          ['Summary', 'Characters', r.chars, ''],
+          ['Summary', 'Sentences', r.sentences, ''],
+          ['Readability', 'Flesch Reading Ease', r.fleschEase !== null ? r.fleschEase.toFixed(1) : '', r.easeLabel],
+          ['Readability', 'Flesch-Kincaid Grade', r.fkGrade !== null ? r.fkGrade.toFixed(1) : '', ''],
+          ['Readability', 'Gunning Fog', r.gunningFog !== null ? r.gunningFog.toFixed(1) : '', ''],
+          ['Readability', 'Coleman-Liau', r.colemanLiau !== null ? r.colemanLiau.toFixed(1) : '', ''],
+          ['Readability', 'ARI', r.ari !== null ? r.ari.toFixed(1) : '', ''],
+          ['Grammar', 'Total Issues', issues.length, ''],
+          ...frequency.items.slice(0, 50).map((it) => ['Word Frequency', it.term, it.count, `${it.pct.toFixed(2)}%`])
+        ];
+        const csv = rows.map((row) => row.map(csvEsc).join(',')).join('\n');
+        downloadFile(csv, 'proselens-analysis.csv', 'text/csv;charset=utf-8');
+        showToast('Exported CSV data');
+      }
+
+      // =========================================================================
+      // 15. EVENT LISTENERS
+      // =========================================================================
+      editorTextarea.addEventListener('input', () => {
+        state.dismissedKeys.clear();
+        scheduleAnalysis();
+      });
+
+      // Sample selector
+      $('sampleSelect').addEventListener('change', (e) => {
+        const key = e.target.value;
+        if (!key || !SAMPLES[key]) return;
+        editorTextarea.value = SAMPLES[key];
+        state.dismissedKeys.clear();
+        runAnalysis();
+        e.target.value = '';
+        showToast('Sample text loaded');
+      });
+
+      // Edit / Review mode toggle
+      function setMode(mode) {
+        state.mode = mode;
+        const isReview = mode === 'review';
+        editorTextarea.classList.toggle('hidden', isReview);
+        reviewContainer.classList.toggle('hidden', !isReview);
+        reviewLegend.classList.toggle('hidden', !isReview);
+        hidePopover();
+
+        $('editModeBtn').className = isReview
+          ? 'px-3 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition'
+          : 'px-3 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition';
+        $('reviewModeBtn').className = isReview
+          ? 'px-3 py-1 text-xs font-semibold rounded-lg bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm transition'
+          : 'px-3 py-1 text-xs font-semibold rounded-lg text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition';
+
+        if (isReview && state.lastAnalysis) {
+          renderReviewMode(state.lastAnalysis.text, state.lastAnalysis.issues);
+        }
+      }
+      $('editModeBtn').addEventListener('click', () => setMode('edit'));
+      $('reviewModeBtn').addEventListener('click', () => setMode('review'));
+
+      // Copy & Clear
+      $('copyBtn').addEventListener('click', () => {
+        const text = editorTextarea.value;
+        if (!text) return showToast('Nothing to copy');
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied to clipboard');
+        } catch (err) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(temp);
+      });
+
+      $('clearBtn').addEventListener('click', () => {
+        editorTextarea.value = '';
+        state.dismissedKeys.clear();
+        hidePopover();
+        runAnalysis();
+        showToast('Workspace cleared');
+      });
+
+      // Dashboard Tabs
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.dataset.tab;
+          state.activeTab = target;
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            const active = b.dataset.tab === target;
+            b.className = active
+              ? 'tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-sm'
+              : 'tab-btn flex items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs sm:text-sm font-semibold transition text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+          });
+          document.querySelectorAll('.tab-panel').forEach((panel) => {
+            panel.classList.toggle('hidden', panel.id !== `tab-${target}`);
+          });
+        });
+      });
+
+      // Grammar Filters
+      document.querySelectorAll('.filter-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          state.grammarFilter = pill.dataset.filter;
+          document.querySelectorAll('.filter-pill').forEach((p) => {
+            const active = p.dataset.filter === state.grammarFilter;
+            p.className = active
+              ? 'filter-pill px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white dark:bg-white dark:text-slate-900 transition'
+              : 'filter-pill px-2.5 py-1 rounded-full text-xs font-medium bg-stone-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-stone-200 dark:hover:bg-slate-700 transition';
+          });
+          if (state.lastAnalysis) renderGrammarTab(state.lastAnalysis.issues, state.lastAnalysis.text);
+        });
+      });
+
+      // Delegated Issue Card clicks
+      $('issuesList').addEventListener('click', (e) => {
+        const fixBtn = e.target.closest('.apply-fix-btn');
+        if (fixBtn) return applySingleFix(fixBtn.dataset.fix);
+        const disBtn = e.target.closest('.dismiss-issue-btn');
+        if (disBtn) return dismissIssue(disBtn.dataset.dismiss);
+      });
+
+      $('fixAllBtn').addEventListener('click', applyAllSafeFixes);
+      $('resetDismissedBtn').addEventListener('click', () => {
+        state.dismissedKeys.clear();
+        runAnalysis();
+        showToast('Restored dismissed issues');
+      });
+
+      // Review Mode inline click
+      reviewContainer.addEventListener('click', (e) => {
+        const mark = e.target.closest('.issue-mark');
+        if (!mark || !state.lastAnalysis) return hidePopover();
+        const issue = state.lastAnalysis.issues.find((i) => i.id === mark.dataset.issueId);
+        if (issue) showPopover(issue, mark.getBoundingClientRect());
+      });
+
+      $('popClose').addEventListener('click', hidePopover);
+      $('popFixBtn').addEventListener('click', () => {
+        if (state.activePopoverIssue) applySingleFix(state.activePopoverIssue.id);
+      });
+      $('popDismissBtn').addEventListener('click', () => {
+        if (state.activePopoverIssue) dismissIssue(state.activePopoverIssue.id);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!reviewPopover.classList.contains('hidden') && !reviewPopover.contains(e.target) && !e.target.closest('.issue-mark')) {
+          hidePopover();
+        }
+        const expWrap = $('exportDropdownWrap');
+        if (!expWrap.contains(e.target)) {
+          $('exportMenu').classList.add('hidden');
+        }
+      });
+
+      // Frequency Controls
+      document.querySelectorAll('.ngram-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ngram = Number(btn.dataset.ngram);
+          document.querySelectorAll('.ngram-btn').forEach((b) => {
+            const active = Number(b.dataset.ngram) === state.ngram;
+            b.className = active
+              ? 'ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white dark:bg-slate-700 text-slate-900 dark:text-white shadow-sm'
+              : 'ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md text-slate-600 dark:text-slate-400';
+          });
+          runAnalysis();
+        });
+      });
+
+      $('hideStopWords').addEventListener('change', (e) => {
+        state.hideStopWords = e.target.checked;
+        runAnalysis();
+      });
+
+      $('minWordLen').addEventListener('input', (e) => {
+        state.minWordLen = Number(e.target.value);
+        $('minWordLenVal').textContent = state.minWordLen;
+        runAnalysis();
+      });
+
+      $('freqSearch').addEventListener('input', (e) => {
+        state.freqSearch = e.target.value;
+        runAnalysis();
+      });
+
+      document.querySelectorAll('.sort-th').forEach((th) => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.sort;
+          if (state.sortBy === col) {
+            state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          } else {
+            state.sortBy = col;
+            state.sortDir = col === 'term' ? 'asc' : 'desc';
+          }
+          runAnalysis();
+        });
+      });
+
+      // Export dropdown
+      $('exportBtn').addEventListener('click', () => {
+        $('exportMenu').classList.toggle('hidden');
+      });
+      $('exportMdBtn').addEventListener('click', () => {
+        $('exportMenu').classList.add('hidden');
+        exportMarkdown();
+      });
+      $('exportCsvBtn').addEventListener('click', () => {
+        $('exportMenu').classList.add('hidden');
+        exportCSV();
+      });
+
+      // Theme Toggle
+      function initTheme() {
+        let saved = null;
+        try { saved = localStorage.getItem('proselens-theme'); } catch (_) {}
+        const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || (!saved && prefersDark)) {
+          document.documentElement.classList.add('dark');
+        }
+      }
+      $('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('proselens-theme', isDark ? 'dark' : 'light'); } catch (_) {}
+      });
+
+      // =========================================================================
+      // 16. INITIALIZE
+      // =========================================================================
+      initTheme();
+      editorTextarea.value = SAMPLES.editorial;
+      runAnalysis();
+    })();
+  </script>
+</body>
+</html>
