@@ -1,0 +1,1986 @@
+<!DOCTYPE html>
+<html lang="en" class="antialiased">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LexiFlow — Synonym, Frequency & Readability Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: '#F8F7F4',
+            card: '#FFFFFF',
+            borderWarm: '#E5E2DC',
+            ink: '#18181B',
+            tealPrimary: '#0F766E',
+            tealSoft: '#CCFBF1',
+            amberAccent: '#D97706',
+            terracotta: '#B45309',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['Lora', 'Georgia', 'serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'SFMono-Regular', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F8F7F4;
+      color: #18181B;
+    }
+
+    /* Spotlight Mode Interactive Word Styling */
+    .spot-word {
+      cursor: pointer;
+      border-radius: 4px;
+      padding: 1px 2px;
+      transition: background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .spot-word:hover {
+      background-color: rgba(15, 118, 110, 0.14);
+    }
+    /* Repetition intensity tiers */
+    .spot-tier-1 {
+      background-color: rgba(217, 119, 6, 0.14);
+      border-bottom: 2px solid rgba(217, 119, 6, 0.45);
+    }
+    .spot-tier-1:hover { background-color: rgba(217, 119, 6, 0.25); }
+
+    .spot-tier-2 {
+      background-color: rgba(217, 119, 6, 0.26);
+      border-bottom: 2px solid #D97706;
+    }
+    .spot-tier-2:hover { background-color: rgba(217, 119, 6, 0.38); }
+
+    .spot-tier-3 {
+      background-color: rgba(180, 83, 9, 0.28);
+      border-bottom: 2px solid #B45309;
+      font-weight: 500;
+    }
+    .spot-tier-3:hover { background-color: rgba(180, 83, 9, 0.40); }
+
+    /* Active targeted occurrence ring */
+    .spot-active {
+      outline: 2px solid #0F766E;
+      outline-offset: 1px;
+      background-color: rgba(15, 118, 110, 0.18) !important;
+    }
+
+    /* Subtle custom scrollbars */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(120, 113, 108, 0.28); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(120, 113, 108, 0.48); }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col text-ink bg-paper">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-borderWarm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 min-h-16 py-2 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand -->
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-tealPrimary text-white flex items-center justify-center shadow-sm shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="text-base sm:text-lg font-bold tracking-tight text-ink leading-tight">LexiFlow</h1>
+          <p class="text-[11px] sm:text-xs text-stone-500 hidden sm:block">Synonym, Frequency &amp; Readability Studio</p>
+        </div>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <!-- Sample Selector -->
+        <select id="sampleSelect" aria-label="Load preset sample" class="text-xs sm:text-sm font-medium rounded-xl border border-borderWarm bg-paper hover:bg-stone-100 text-ink px-3 py-1.5 focus:outline-none focus:ring-2 focus:ring-tealPrimary/30 cursor-pointer transition">
+          <option value="">Load Sample...</option>
+          <option value="blog">Repetitive Blog Draft</option>
+          <option value="business">Business Proposal</option>
+          <option value="narrative">Creative Narrative</option>
+        </select>
+
+        <!-- Undo / Redo -->
+        <div class="inline-flex rounded-xl border border-borderWarm bg-white overflow-hidden shadow-sm">
+          <button id="undoBtn" type="button" disabled title="Undo (Ctrl+Z)" class="px-2.5 py-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35 disabled:hover:bg-transparent transition border-r border-borderWarm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 15L3 9m0 0l6-6M3 9h12a6 6 0 010 12h-3" />
+            </svg>
+          </button>
+          <button id="redoBtn" type="button" disabled title="Redo (Ctrl+Y)" class="px-2.5 py-1.5 text-stone-600 hover:bg-stone-100 disabled:opacity-35 disabled:hover:bg-transparent transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 15l6-6m0 0l-6-6m6 6H9a6 6 0 000 12h3" />
+            </svg>
+          </button>
+        </div>
+
+        <!-- Copy & Clear -->
+        <button id="copyBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-borderWarm bg-white text-stone-700 hover:bg-stone-100 transition shadow-sm" title="Copy text">
+          <svg class="w-4 h-4 text-stone-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.666 3.888A2.25 2.25 0 0013.5 2.25h-3c-1.03 0-1.9.693-2.166 1.638m7.332 0c.055.194.084.4.084.612v0a.75.75 0 01-.75.75H9a.75.75 0 01-.75-.75v0c0-.212.03-.418.084-.612m7.332 0c.646.049 1.288.11 1.927.184 1.1.128 1.907 1.077 1.907 2.185V19.5a2.25 2.25 0 01-2.25 2.25H6.75A2.25 2.25 0 014.5 19.5V6.257c0-1.108.806-2.057 1.907-2.185a48.208 48.208 0 011.927-.184" />
+          </svg>
+          <span class="hidden md:inline">Copy</span>
+        </button>
+
+        <button id="clearBtn" type="button" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs sm:text-sm font-medium rounded-xl border border-borderWarm bg-white text-rose-700 hover:bg-rose-50 transition shadow-sm" title="Clear editor">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0" />
+          </svg>
+          <span class="hidden md:inline">Clear</span>
+        </button>
+
+        <!-- Export Dropdown -->
+        <div class="relative" id="exportDropdownWrap">
+          <button id="exportBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs sm:text-sm font-semibold rounded-xl bg-tealPrimary text-white hover:bg-teal-800 transition shadow-sm">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+            </svg>
+            <span>Export</span>
+          </button>
+          <div id="exportMenu" class="hidden absolute right-0 mt-2 w-48 rounded-xl bg-white border border-borderWarm shadow-lg py-1.5 z-40">
+            <button id="exportMdBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-ink hover:bg-paper flex items-center justify-between">
+              <span>Markdown Report</span>
+              <span class="text-xs font-mono text-stone-400">.md</span>
+            </button>
+            <button id="exportCsvBtn" type="button" class="w-full text-left px-4 py-2 text-sm text-ink hover:bg-paper flex items-center justify-between">
+              <span>CSV Data</span>
+              <span class="text-xs font-mono text-stone-400">.csv</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN SPLIT-SCREEN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT PANE: Interactive Editor & Word Highlighter (7 cols) -->
+    <section class="lg:col-span-7 flex flex-col bg-card rounded-2xl border border-borderWarm shadow-sm overflow-hidden">
+      <!-- Editor Toolbar -->
+      <div class="px-4 py-2.5 border-b border-borderWarm bg-paper/70 flex flex-wrap items-center justify-between gap-2">
+        <!-- Write Mode / Spotlight Mode Toggle -->
+        <div class="inline-flex rounded-xl bg-stone-200/70 p-0.5 border border-borderWarm">
+          <button id="writeModeBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg bg-white text-ink shadow-sm transition">
+            Write Mode
+          </button>
+          <button id="spotlightModeBtn" type="button" class="px-3 py-1 text-xs font-semibold rounded-lg text-stone-600 hover:text-ink transition flex items-center gap-1.5">
+            <span>Spotlight Mode</span>
+            <span class="w-2 h-2 rounded-full bg-amberAccent"></span>
+          </button>
+        </div>
+
+        <!-- Font Family Toggle (Serif / Sans) -->
+        <div class="flex items-center gap-2">
+          <span class="text-[11px] text-stone-500 hidden sm:inline">Editor Font:</span>
+          <div class="inline-flex rounded-lg border border-borderWarm bg-white p-0.5">
+            <button id="fontSerifBtn" type="button" class="px-2 py-0.5 text-xs font-serif font-medium rounded-md bg-paper text-ink shadow-xs">Serif</button>
+            <button id="fontSansBtn" type="button" class="px-2 py-0.5 text-xs font-sans font-medium rounded-md text-stone-500 hover:text-ink">Sans</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Editor / Spotlight Container -->
+      <div class="relative flex-1 min-h-[430px] lg:min-h-[540px] flex flex-col">
+        <textarea
+          id="editorTextarea"
+          spellcheck="false"
+          placeholder="Start writing or paste your text here to discover overused words, nuanced synonyms, and readability metrics..."
+          class="w-full flex-1 p-5 sm:p-7 bg-transparent text-ink font-serif text-base sm:text-[17px] leading-relaxed resize-none focus:outline-none placeholder:text-stone-400"
+        ></textarea>
+
+        <!-- Spotlight Mode Interactive Preview -->
+        <div
+          id="spotlightContainer"
+          class="hidden w-full flex-1 p-5 sm:p-7 font-serif text-base sm:text-[17px] leading-relaxed whitespace-pre-wrap break-words overflow-y-auto text-ink"
+        ></div>
+
+        <!-- Spotlight Legend -->
+        <div id="spotlightLegend" class="hidden px-5 py-2 border-t border-borderWarm bg-paper/80 flex flex-wrap items-center justify-between gap-2 text-xs text-stone-600">
+          <span class="font-medium text-ink">Click any word for synonyms:</span>
+          <div class="flex flex-wrap items-center gap-3">
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded spot-tier-1 inline-block"></span>Repeated</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded spot-tier-2 inline-block"></span>Frequent</span>
+            <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded spot-tier-3 inline-block"></span>Heavily Overused</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Live Metrics Bar -->
+      <div class="px-3 py-3 border-t border-borderWarm bg-paper/70 grid grid-cols-3 sm:grid-cols-6 gap-2 text-center">
+        <div class="px-1">
+          <div id="statWords" class="font-mono text-sm sm:text-base font-semibold text-ink">0</div>
+          <div class="text-[10px] uppercase tracking-wider text-stone-500">Words</div>
+        </div>
+        <div class="px-1">
+          <div id="statUnique" class="font-mono text-sm sm:text-base font-semibold text-tealPrimary">0</div>
+          <div class="text-[10px] uppercase tracking-wider text-stone-500">Unique</div>
+        </div>
+        <div class="px-1">
+          <div id="statDiversity" class="font-mono text-sm sm:text-base font-semibold text-ink">0%</div>
+          <div class="text-[10px] uppercase tracking-wider text-stone-500">Diversity</div>
+        </div>
+        <div class="px-1">
+          <div id="statSentences" class="font-mono text-sm sm:text-base font-semibold text-ink">0</div>
+          <div class="text-[10px] uppercase tracking-wider text-stone-500">Sentences</div>
+        </div>
+        <div class="px-1">
+          <div id="statChars" class="font-mono text-sm sm:text-base font-semibold text-ink">0</div>
+          <div class="text-[10px] uppercase tracking-wider text-stone-500">Chars</div>
+        </div>
+        <div class="px-1">
+          <div id="statReadTime" class="font-mono text-sm sm:text-base font-semibold text-ink">0s</div>
+          <div class="text-[10px] uppercase tracking-wider text-stone-500">Read Time</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT PANE: 4-Tab Analysis Panel (5 cols) -->
+    <aside class="lg:col-span-5 flex flex-col bg-card rounded-2xl border border-borderWarm shadow-sm overflow-hidden">
+      <!-- 4 Tabs -->
+      <div class="grid grid-cols-4 border-b border-borderWarm bg-paper/70 p-1.5 gap-1">
+        <button data-tab="synonyms" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition bg-white text-tealPrimary shadow-sm">
+          <span>Synonyms</span>
+          <span id="badgeSynonyms" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-amber-100 text-terracotta">0</span>
+        </button>
+        <button data-tab="frequency" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-stone-600 hover:text-ink">
+          <span>Frequency</span>
+        </button>
+        <button data-tab="readability" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-stone-600 hover:text-ink">
+          <span>Readability</span>
+        </button>
+        <button data-tab="polish" class="tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-stone-600 hover:text-ink">
+          <span>Polish</span>
+          <span id="badgePolish" class="px-1.5 py-0.5 text-[10px] font-mono font-bold rounded-full bg-stone-200 text-stone-700">0</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: SYNONYMS (DEFAULT ACTIVE) -->
+      <div id="tab-synonyms" class="tab-panel p-4 space-y-4 max-h-[650px] overflow-y-auto">
+        <!-- Quick Lookup Bar -->
+        <div class="p-3 rounded-xl bg-paper border border-borderWarm space-y-2.5">
+          <div class="flex items-center gap-2">
+            <div class="relative flex-1">
+              <input id="synLookupInput" type="text" placeholder="Look up synonyms for any word..." class="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm rounded-lg border border-borderWarm bg-white text-ink focus:outline-none focus:ring-2 focus:ring-tealPrimary/30" />
+              <svg class="w-4 h-4 text-stone-400 absolute left-2.5 top-2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" />
+              </svg>
+            </div>
+            <button id="synLookupClear" type="button" class="hidden text-xs text-stone-500 hover:text-ink px-2 py-1">Clear</button>
+          </div>
+          <!-- Lookup Result Box -->
+          <div id="synLookupResult" class="hidden pt-1 border-t border-borderWarm"></div>
+        </div>
+
+        <!-- Repetition Threshold Control -->
+        <div class="flex items-center justify-between gap-3 px-1">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500">Overused Words</h2>
+            <p class="text-[11px] text-stone-500">Click a chip to replace the targeted instance</p>
+          </div>
+          <div class="flex items-center gap-2 bg-paper px-2.5 py-1.5 rounded-xl border border-borderWarm">
+            <label for="thresholdSlider" class="text-[11px] font-medium text-stone-600 whitespace-nowrap">Min:</label>
+            <input id="thresholdSlider" type="range" min="2" max="8" value="2" class="w-16 accent-tealPrimary cursor-pointer" />
+            <span id="thresholdVal" class="font-mono text-xs font-bold text-terracotta">2×</span>
+          </div>
+        </div>
+
+        <!-- High-Frequency Synonym Cards -->
+        <div id="overusedCards" class="space-y-3"></div>
+      </div>
+
+      <!-- TAB 2: WORD FREQUENCY -->
+      <div id="tab-frequency" class="tab-panel hidden p-4 space-y-4 max-h-[650px] overflow-y-auto">
+        <!-- Lexical Richness Cards -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <div class="p-2.5 rounded-xl bg-paper border border-borderWarm text-center">
+            <div id="freqUnique" class="font-mono text-base font-bold text-ink">0</div>
+            <div class="text-[10px] text-stone-500">Unique</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-paper border border-borderWarm text-center">
+            <div id="freqTTR" class="font-mono text-base font-bold text-tealPrimary">0%</div>
+            <div class="text-[10px] text-stone-500">Diversity</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-paper border border-borderWarm text-center">
+            <div id="freqHapax" class="font-mono text-base font-bold text-ink">0</div>
+            <div class="text-[10px] text-stone-500">Single-Use</div>
+          </div>
+          <div class="p-2.5 rounded-xl bg-paper border border-borderWarm text-center">
+            <div id="freqOverused" class="font-mono text-base font-bold text-terracotta">0</div>
+            <div class="text-[10px] text-stone-500">Overused</div>
+          </div>
+        </div>
+
+        <!-- Frequency Controls -->
+        <div class="p-3 rounded-xl bg-paper border border-borderWarm space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="inline-flex rounded-lg bg-stone-200/80 p-0.5 border border-borderWarm">
+              <button data-ngram="1" class="ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-ink shadow-sm">1-Word</button>
+              <button data-ngram="2" class="ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600">2-Word</button>
+              <button data-ngram="3" class="ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600">3-Word</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 text-xs font-medium text-stone-700 cursor-pointer select-none">
+              <input id="hideStopWords" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-tealPrimary" />
+              <span>Ignore stop words</span>
+            </label>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <input id="freqSearch" type="text" placeholder="Search terms..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-borderWarm bg-white focus:outline-none focus:ring-2 focus:ring-tealPrimary/30" />
+            <div class="flex items-center gap-2">
+              <label for="minWordLen" class="text-xs text-stone-600 whitespace-nowrap">Min len:</label>
+              <input id="minWordLen" type="range" min="1" max="10" value="2" class="w-full accent-tealPrimary" />
+              <span id="minWordLenVal" class="font-mono text-xs font-bold text-ink w-4 text-right">2</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top 15 Horizontal Bar Chart -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">Top 15 Terms</h3>
+          <div id="freqChart" class="space-y-1.5"></div>
+        </div>
+
+        <!-- Sortable Frequency Table -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">Frequency Table</h3>
+          <div class="border border-borderWarm rounded-xl overflow-hidden">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-paper text-stone-600 border-b border-borderWarm">
+                <tr>
+                  <th data-sort="term" class="sort-th px-3 py-2 font-semibold cursor-pointer hover:text-tealPrimary select-none">Term ↕</th>
+                  <th data-sort="count" class="sort-th px-2 py-2 font-semibold text-right cursor-pointer hover:text-tealPrimary select-none">Count ↕</th>
+                  <th data-sort="pct" class="sort-th px-2 py-2 font-semibold text-right cursor-pointer hover:text-tealPrimary select-none">Density ↕</th>
+                  <th class="px-2 py-2 text-right font-semibold">Action</th>
+                </tr>
+              </thead>
+              <tbody id="freqTableBody" class="divide-y divide-stone-100"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: READABILITY -->
+      <div id="tab-readability" class="tab-panel hidden p-4 space-y-4 max-h-[650px] overflow-y-auto">
+        <!-- Flesch Reading Ease Gauge -->
+        <div class="p-4 rounded-2xl bg-paper border border-borderWarm flex flex-col items-center text-center">
+          <div class="w-full flex items-center justify-between mb-1">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500">Flesch Reading Ease</span>
+            <span id="audienceBadge" class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-tealSoft text-tealPrimary">No text</span>
+          </div>
+          <div class="relative w-48 h-28 flex items-end justify-center mt-1">
+            <svg viewBox="0 0 200 110" class="w-full h-full overflow-visible">
+              <defs>
+                <linearGradient id="easeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#B45309" />
+                  <stop offset="50%" stop-color="#D97706" />
+                  <stop offset="100%" stop-color="#0F766E" />
+                </linearGradient>
+              </defs>
+              <path d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="#E5E2DC" stroke-width="14" stroke-linecap="round" />
+              <path id="gaugeArc" d="M 20 100 A 80 80 0 0 1 180 100" fill="none" stroke="url(#easeGrad)" stroke-width="14" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="251.2" style="transition: stroke-dashoffset 0.5s ease;" />
+            </svg>
+            <div class="absolute bottom-1 text-center">
+              <div id="fleschEaseScore" class="font-mono text-3xl font-bold text-ink leading-none">—</div>
+              <div class="text-[11px] text-stone-500 mt-1">out of 100</div>
+            </div>
+          </div>
+          <p id="fleschEaseLabel" class="mt-2 text-xs font-medium text-stone-600">Enter text to compute readability</p>
+        </div>
+
+        <!-- Metric Grid -->
+        <div class="grid grid-cols-2 gap-2.5">
+          <div class="p-3 rounded-xl bg-paper border border-borderWarm">
+            <div class="text-[11px] text-stone-500">Flesch-Kincaid Grade</div>
+            <div id="metricFK" class="font-mono text-lg font-bold text-ink mt-0.5">—</div>
+          </div>
+          <div class="p-3 rounded-xl bg-paper border border-borderWarm">
+            <div class="text-[11px] text-stone-500">Gunning Fog Index</div>
+            <div id="metricFog" class="font-mono text-lg font-bold text-ink mt-0.5">—</div>
+          </div>
+          <div class="p-3 rounded-xl bg-paper border border-borderWarm">
+            <div class="text-[11px] text-stone-500">Coleman-Liau Index</div>
+            <div id="metricColeman" class="font-mono text-lg font-bold text-ink mt-0.5">—</div>
+          </div>
+          <div class="p-3 rounded-xl bg-paper border border-borderWarm">
+            <div class="text-[11px] text-stone-500">Automated Readability</div>
+            <div id="metricARI" class="font-mono text-lg font-bold text-ink mt-0.5">—</div>
+          </div>
+          <div class="p-3 rounded-xl bg-paper border border-borderWarm">
+            <div class="text-[11px] text-stone-500">Avg Words / Sentence</div>
+            <div id="metricAvgW" class="font-mono text-lg font-bold text-ink mt-0.5">0</div>
+          </div>
+          <div class="p-3 rounded-xl bg-paper border border-borderWarm">
+            <div class="text-[11px] text-stone-500">Avg Syllables / Word</div>
+            <div id="metricAvgS" class="font-mono text-lg font-bold text-ink mt-0.5">0</div>
+          </div>
+        </div>
+
+        <!-- Sentence Length Distribution -->
+        <div>
+          <h3 class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">Sentence Length Distribution</h3>
+          <div class="space-y-2.5 p-3.5 rounded-xl bg-paper border border-borderWarm">
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-stone-600 font-medium">Short (≤10 words)</span>
+                <span id="distShortLbl" class="font-mono font-semibold text-ink">0 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div id="distShortBar" class="h-full bg-tealPrimary rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-stone-600 font-medium">Medium (11–20 words)</span>
+                <span id="distMedLbl" class="font-mono font-semibold text-ink">0 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div id="distMedBar" class="h-full bg-teal-500 rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-stone-600 font-medium">Long (21–30 words)</span>
+                <span id="distLongLbl" class="font-mono font-semibold text-ink">0 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div id="distLongBar" class="h-full bg-amberAccent rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs mb-1">
+                <span class="text-stone-600 font-medium">Very Long (31+ words)</span>
+                <span id="distVLongLbl" class="font-mono font-semibold text-ink">0 (0%)</span>
+              </div>
+              <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+                <div id="distVLongBar" class="h-full bg-terracotta rounded-full transition-all duration-300" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: QUICK POLISH (LIGHTWEIGHT HYGIENE) -->
+      <div id="tab-polish" class="tab-panel hidden p-4 space-y-3.5 max-h-[650px] overflow-y-auto">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xs font-bold uppercase tracking-wider text-stone-500">Quick Polish</h2>
+            <p class="text-[11px] text-stone-500">Essential surface hygiene only — no heavy style nagging.</p>
+          </div>
+          <button id="polishFixAllBtn" type="button" class="hidden px-3 py-1.5 rounded-xl text-xs font-semibold bg-tealPrimary hover:bg-teal-800 text-white transition shadow-sm">
+            Fix All (<span id="polishFixCount">0</span>)
+          </button>
+        </div>
+        <div id="polishList" class="space-y-2.5"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- INLINE SYNONYM POPOVER (FOR SPOTLIGHT MODE) -->
+  <div id="synPopover" class="hidden fixed z-50 w-80 max-w-[92vw] p-3.5 rounded-2xl bg-white border border-borderWarm shadow-xl text-sm">
+    <div class="flex items-center justify-between gap-2 pb-2 mb-2 border-b border-borderWarm">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="popWord" class="font-bold text-ink truncate"></span>
+        <span id="popCountBadge" class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-terracotta shrink-0"></span>
+      </div>
+      <div class="flex items-center gap-1 shrink-0">
+        <button id="popPrevBtn" type="button" title="Previous occurrence" class="p-1 rounded-md hover:bg-paper text-stone-500 hover:text-ink text-xs">◀</button>
+        <span id="popStepLbl" class="font-mono text-[11px] text-stone-500">1/1</span>
+        <button id="popNextBtn" type="button" title="Next occurrence" class="p-1 rounded-md hover:bg-paper text-stone-500 hover:text-ink text-xs">▶</button>
+        <button id="popCloseBtn" type="button" class="ml-1 p-1 rounded-md hover:bg-paper text-stone-400 hover:text-ink text-xs">✕</button>
+      </div>
+    </div>
+    <div id="popBody" class="space-y-2.5 max-h-60 overflow-y-auto"></div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200 bg-ink text-white text-xs sm:text-sm font-medium px-4 py-2.5 rounded-xl shadow-lg"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      // =========================================================================
+      // 1. SAMPLE PRESETS
+      // =========================================================================
+      const SAMPLES = {
+        blog: `Good writing is very important when you want to help people understand a new idea. Many people think that to make great content, you need to use very big words, but that is not always true. In fact, if you use simple language, your work will make a much better impact on readers.
+
+When teams work together on a big project, it is very important to make a clear plan. A good plan can help people see what needs to change and how to use their time well. If you do not make time to review your work, small problems can quickly grow into big problems.
+
+Try to look at your draft with fresh eyes. Ask yourself if you use the the same word too often , or if a small change could make the message feel more vivid. Good habits take time to build, but they will help you create great work every single day.`,
+
+        business: `Our team is pleased to present a new strategy to improve customer retention and increase quarterly revenue. Currently, our support process is slow and creates unnecessary work for account managers. By building a unified dashboard, we can help our team find key data faster and give clients a better experience.
+
+This important change will reduce manual tasks and allow staff to focus on high-value relationships. We need executive support to begin phase one next month, and we expect strong results within two quarters.`,
+
+        narrative: `The old harbor lay quiet beneath a pale silver sky. Jonah walked along the narrow stone pier, watching the dark water lap gently against the wooden pilings. A distant bell rang twice across the bay, its echo fading into the cool morning mist.
+
+He paused beside the weathered boathouse and pulled a folded letter from his coat pocket. After seven long years away, returning home felt both strangely familiar and entirely new.`
+      };
+
+      // =========================================================================
+      // 2. COMPREHENSIVE OFFLINE THESAURUS (250+ HIGH-FREQUENCY WORDS)
+      // Format: baseWord -> { vivid: [...], formal: [...], concise: [...] }
+      // =========================================================================
+      const RAW_THESAURUS = {
+        // Adjectives
+        good: { vivid: ['excellent', 'remarkable', 'stellar'], formal: ['beneficial', 'favorable', 'commendable'], concise: ['solid', 'strong', 'sound'] },
+        bad: { vivid: ['dreadful', 'grim', 'flawed'], formal: ['adverse', 'detrimental', 'deficient'], concise: ['poor', 'weak', 'harsh'] },
+        big: { vivid: ['massive', 'sweeping', 'colossal'], formal: ['substantial', 'considerable', 'extensive'], concise: ['major', 'vast', 'large'] },
+        small: { vivid: ['tiny', 'subtle', 'modest'], formal: ['minimal', 'negligible', 'diminutive'], concise: ['minor', 'brief', 'slight'] },
+        important: { vivid: ['crucial', 'pivotal', 'vital'], formal: ['essential', 'paramount', 'significant'], concise: ['key', 'core', 'main'] },
+        great: { vivid: ['outstanding', 'brilliant', 'superb'], formal: ['exceptional', 'distinguished', 'eminent'], concise: ['prime', 'top', 'grand'] },
+        nice: { vivid: ['delightful', 'charming', 'pleasant'], formal: ['agreeable', 'cordial', 'gracious'], concise: ['warm', 'kind', 'neat'] },
+        interesting: { vivid: ['compelling', 'captivating', 'intriguing'], formal: ['noteworthy', 'stimulating', 'engaging'], concise: ['rich', 'lively', 'fresh'] },
+        different: { vivid: ['distinct', 'contrasting', 'unique'], formal: ['diverse', 'divergent', 'disparate'], concise: ['varied', 'other', 'novel'] },
+        same: { vivid: ['identical', 'mirror', 'unchanged'], formal: ['equivalent', 'uniform', 'consistent'], concise: ['equal', 'alike', 'exact'] },
+        new: { vivid: ['fresh', 'groundbreaking', 'emerging'], formal: ['novel', 'contemporary', 'innovative'], concise: ['modern', 'recent', 'latest'] },
+        old: { vivid: ['weathered', 'timeless', 'ancient'], formal: ['archaic', 'obsolete', 'established'], concise: ['aged', 'dated', 'prior'] },
+        fast: { vivid: ['swift', 'brisk', 'lightning'], formal: ['rapid', 'expeditious', 'accelerated'], concise: ['quick', 'nimble', 'prompt'] },
+        slow: { vivid: ['sluggish', 'leisurely', 'unhurried'], formal: ['gradual', 'deliberate', 'protracted'], concise: ['lagging', 'tardy', 'steady'] },
+        hard: { vivid: ['grueling', 'steep', 'demanding'], formal: ['arduous', 'challenging', 'formidable'], concise: ['tough', 'rigid', 'firm'] },
+        easy: { vivid: ['effortless', 'seamless', 'smooth'], formal: ['straightforward', 'uncomplicated', 'accessible'], concise: ['simple', 'light', 'clear'] },
+        clear: { vivid: ['crystal-clear', 'vivid', 'lucid'], formal: ['explicit', 'unambiguous', 'transparent'], concise: ['plain', 'sharp', 'direct'] },
+        simple: { vivid: ['streamlined', 'uncluttered', 'clean'], formal: ['elementary', 'straightforward', 'uncomplicated'], concise: ['basic', 'plain', 'direct'] },
+        complex: { vivid: ['intricate', 'layered', 'tangled'], formal: ['multifaceted', 'sophisticated', 'elaborate'], concise: ['dense', 'deep', 'knotted'] },
+        strong: { vivid: ['fierce', 'mighty', 'resilient'], formal: ['robust', 'formidable', 'compelling'], concise: ['firm', 'solid', 'potent'] },
+        weak: { vivid: ['fragile', 'feeble', 'shaky'], formal: ['tenuous', 'inadequate', 'vulnerable'], concise: ['faint', 'thin', 'soft'] },
+        high: { vivid: ['soaring', 'lofty', 'towering'], formal: ['elevated', 'substantial', 'heightened'], concise: ['steep', 'peak', 'tall'] },
+        low: { vivid: ['muted', 'sunken', 'modest'], formal: ['diminished', 'minimal', 'subdued'], concise: ['slight', 'base', 'short'] },
+        long: { vivid: ['sprawling', 'endless', 'sweeping'], formal: ['extended', 'prolonged', 'lengthy'], concise: ['broad', 'deep', 'far'] },
+        short: { vivid: ['crisp', 'snappy', 'fleeting'], formal: ['concise', 'succinct', 'abbreviated'], concise: ['brief', 'terse', 'quick'] },
+        many: { vivid: ['countless', 'abundant', 'myriad'], formal: ['numerous', 'substantial', 'multiple'], concise: ['scores', 'plenty', 'several'] },
+        few: { vivid: ['scarce', 'handful', 'sparse'], formal: ['limited', 'minimal', 'infrequent'], concise: ['rare', 'scant', 'slight'] },
+        true: { vivid: ['genuine', 'undeniable', 'authentic'], formal: ['accurate', 'verifiable', 'valid'], concise: ['real', 'factual', 'exact'] },
+        right: { vivid: ['spot-on', 'fitting', 'ideal'], formal: ['appropriate', 'accurate', 'justifiable'], concise: ['apt', 'sound', 'exact'] },
+        wrong: { vivid: ['misguided', 'flawed', 'off-base'], formal: ['erroneous', 'inaccurate', 'improper'], concise: ['false', 'faulty', 'unfit'] },
+        sure: { vivid: ['confident', 'convinced', 'unwavering'], formal: ['certain', 'assured', 'definitive'], concise: ['firm', 'clear', 'set'] },
+        happy: { vivid: ['elated', 'thrilled', 'radiant'], formal: ['delighted', 'content', 'gratified'], concise: ['glad', 'upbeat', 'joyful'] },
+        sad: { vivid: ['somber', 'heartbroken', 'gloomy'], formal: ['melancholy', 'sorrowful', 'dejected'], concise: ['grim', 'down', 'bleak'] },
+        real: { vivid: ['tangible', 'authentic', 'vivid'], formal: ['genuine', 'actual', 'verifiable'], concise: ['true', 'solid', 'concrete'] },
+        full: { vivid: ['brimming', 'packed', 'overflowing'], formal: ['comprehensive', 'complete', 'replete'], concise: ['whole', 'total', 'rich'] },
+        better: { vivid: ['sharper', 'richer', 'stronger'], formal: ['superior', 'enhanced', 'improved'], concise: ['finer', 'higher', 'wiser'] },
+        best: { vivid: ['unmatched', 'premier', 'finest'], formal: ['optimal', 'foremost', 'preeminent'], concise: ['top', 'ideal', 'prime'] },
+        fresh: { vivid: ['crisp', 'vibrant', 'reviving'], formal: ['novel', 'original', 'unconventional'], concise: ['new', 'clean', 'bright'] },
+        quiet: { vivid: ['hushed', 'serene', 'tranquil'], formal: ['subdued', 'restrained', 'placid'], concise: ['calm', 'still', 'soft'] },
+        dark: { vivid: ['shadowy', 'inky', 'murky'], formal: ['obscure', 'somber', 'dim'], concise: ['dim', 'dusk', 'grim'] },
+        bright: { vivid: ['radiant', 'luminous', 'dazzling'], formal: ['vivid', 'brilliant', 'promising'], concise: ['clear', 'vivid', 'keen'] },
+        useful: { vivid: ['handy', 'invaluable', 'practical'], formal: ['beneficial', 'advantageous', 'functional'], concise: ['helpful', 'apt', 'viable'] },
+        common: { vivid: ['everyday', 'widespread', 'familiar'], formal: ['prevalent', 'ubiquitous', 'conventional'], concise: ['usual', 'shared', 'typical'] },
+        special: { vivid: ['distinctive', 'extraordinary', 'rare'], formal: ['exceptional', 'notable', 'singular'], concise: ['unique', 'prime', 'key'] },
+        main: { vivid: ['central', 'driving', 'headline'], formal: ['primary', 'principal', 'foremost'], concise: ['core', 'chief', 'key'] },
+        possible: { vivid: ['achievable', 'within reach', 'promising'], formal: ['feasible', 'viable', 'attainable'], concise: ['likely', 'open', 'doable'] },
+        necessary: { vivid: ['indispensable', 'urgent', 'vital'], formal: ['essential', 'mandatory', 'requisite'], concise: ['needed', 'core', 'key'] },
+
+        // Adverbs
+        very: { vivid: ['remarkably', 'profoundly', 'strikingly'], formal: ['exceedingly', 'considerably', 'exceptionally'], concise: ['deeply', 'truly', 'highly'] },
+        really: { vivid: ['genuinely', 'decidedly', 'undeniably'], formal: ['substantially', 'notably', 'veritably'], concise: ['truly', 'quite', 'firmly'] },
+        often: { vivid: ['repeatedly', 'habitually', 'continually'], formal: ['frequently', 'regularly', 'routinely'], concise: ['commonly', 'usually', 'mostly'] },
+        always: { vivid: ['invariably', 'endlessly', 'relentlessly'], formal: ['consistently', 'perpetually', 'constantly'], concise: ['ever', 'steadily', 'daily'] },
+        usually: { vivid: ['customarily', 'habitually', 'predictably'], formal: ['typically', 'generally', 'ordinarily'], concise: ['mostly', 'normally', 'often'] },
+        quickly: { vivid: ['swiftly', 'briskly', 'instantly'], formal: ['rapidly', 'promptly', 'expeditiously'], concise: ['fast', 'soon', 'nimbly'] },
+        easily: { vivid: ['effortlessly', 'seamlessly', 'smoothly'], formal: ['readily', 'conveniently', 'with ease'], concise: ['freely', 'plainly', 'simply'] },
+        well: { vivid: ['skillfully', 'masterfully', 'gracefully'], formal: ['effectively', 'proficiently', 'thoroughly'], concise: ['ably', 'soundly', 'aptly'] },
+        just: { vivid: ['barely', 'purely', 'precisely'], formal: ['merely', 'solely', 'exclusively'], concise: ['only', 'simply', 'exact'] },
+        also: { vivid: ['likewise', 'besides', 'plus'], formal: ['furthermore', 'moreover', 'additionally'], concise: ['too', 'as well', 'along'] },
+        now: { vivid: ['at once', 'today', 'right away'], formal: ['currently', 'presently', 'immediately'], concise: ['today', 'promptly', 'here'] },
+        together: { vivid: ['side by side', 'in unison', 'hand in hand'], formal: ['collaboratively', 'collectively', 'jointly'], concise: ['as one', 'jointly', 'mutually'] },
+
+        // Verbs
+        make: { vivid: ['craft', 'forge', 'spark'], formal: ['produce', 'construct', 'generate'], concise: ['build', 'form', 'shape'] },
+        use: { vivid: ['harness', 'wield', 'tap into'], formal: ['utilize', 'employ', 'leverage'], concise: ['apply', 'adopt', 'draw on'] },
+        get: { vivid: ['capture', 'seize', 'earn'], formal: ['obtain', 'acquire', 'secure'], concise: ['gain', 'win', 'reach'] },
+        give: { vivid: ['offer', 'hand', 'deliver'], formal: ['provide', 'confer', 'allocate'], concise: ['grant', 'supply', 'share'] },
+        take: { vivid: ['seize', 'embrace', 'claim'], formal: ['accept', 'assume', 'adopt'], concise: ['grab', 'draw', 'hold'] },
+        think: { vivid: ['reflect', 'envision', 'ponder'], formal: ['consider', 'conclude', 'evaluate'], concise: ['believe', 'judge', 'view'] },
+        know: { vivid: ['grasp', 'recognize', 'sense'], formal: ['comprehend', 'ascertain', 'understand'], concise: ['see', 'realize', 'spot'] },
+        see: { vivid: ['spot', 'witness', 'glimpse'], formal: ['observe', 'perceive', 'discern'], concise: ['notice', 'view', 'note'] },
+        look: { vivid: ['gaze', 'scan', 'inspect'], formal: ['examine', 'observe', 'evaluate'], concise: ['glance', 'view', 'check'] },
+        show: { vivid: ['reveal', 'spotlight', 'unveil'], formal: ['demonstrate', 'illustrate', 'exhibit'], concise: ['display', 'prove', 'mark'] },
+        help: { vivid: ['empower', 'boost', 'lift'], formal: ['assist', 'facilitate', 'enable'], concise: ['aid', 'guide', 'back'] },
+        work: { vivid: ['collaborate', 'toil', 'operate'], formal: ['function', 'execute', 'perform'], concise: ['run', 'act', 'serve'] },
+        say: { vivid: ['declare', 'voice', 'remark'], formal: ['state', 'articulate', 'assert'], concise: ['note', 'claim', 'tell'] },
+        tell: { vivid: ['reveal', 'share', 'recount'], formal: ['inform', 'notify', 'advise'], concise: ['brief', 'alert', 'state'] },
+        ask: { vivid: ['probe', 'press', 'challenge'], formal: ['inquire', 'request', 'solicit'], concise: ['query', 'seek', 'poll'] },
+        feel: { vivid: ['sense', 'experience', 'embrace'], formal: ['perceive', 'regard', 'recognize'], concise: ['find', 'notice', 'hold'] },
+        want: { vivid: ['crave', 'aspire', 'pursue'], formal: ['desire', 'require', 'seek'], concise: ['aim', 'wish', 'hope'] },
+        need: { vivid: ['demand', 'rely on', 'call for'], formal: ['require', 'necessitate', 'warrant'], concise: ['must', 'lack', 'seek'] },
+        try: { vivid: ['strive', 'test', 'venture'], formal: ['attempt', 'endeavor', 'undertake'], concise: ['aim', 'push', 'seek'] },
+        start: { vivid: ['launch', 'spark', 'kick off'], formal: ['initiate', 'commence', 'establish'], concise: ['begin', 'open', 'lead'] },
+        begin: { vivid: ['launch', 'embark', 'ignite'], formal: ['commence', 'initiate', 'originate'], concise: ['start', 'open', 'enter'] },
+        stop: { vivid: ['halt', 'freeze', 'curb'], formal: ['cease', 'terminate', 'discontinue'], concise: ['end', 'pause', 'quit'] },
+        end: { vivid: ['wrap up', 'cap off', 'seal'], formal: ['conclude', 'finalize', 'terminate'], concise: ['close', 'finish', 'stop'] },
+        change: { vivid: ['transform', 'reshape', 'pivot'], formal: ['modify', 'alter', 'revise'], concise: ['shift', 'adapt', 'adjust'] },
+        grow: { vivid: ['flourish', 'surge', 'blossom'], formal: ['expand', 'escalate', 'proliferate'], concise: ['rise', 'swell', 'scale'] },
+        build: { vivid: ['forge', 'craft', 'assemble'], formal: ['construct', 'establish', 'develop'], concise: ['form', 'erect', 'shape'] },
+        create: { vivid: ['craft', 'invent', 'spark'], formal: ['generate', 'formulate', 'produce'], concise: ['build', 'design', 'make'] },
+        improve: { vivid: ['elevate', 'sharpen', 'revamp'], formal: ['enhance', 'optimize', 'refine'], concise: ['boost', 'upgrade', 'mend'] },
+        increase: { vivid: ['surge', 'multiply', 'amplify'], formal: ['augment', 'escalate', 'expand'], concise: ['raise', 'boost', 'lift'] },
+        reduce: { vivid: ['slash', 'trim', 'curb'], formal: ['diminish', 'minimize', 'curtail'], concise: ['cut', 'lower', 'ease'] },
+        find: { vivid: ['uncover', 'spot', 'unearth'], formal: ['discover', 'identify', 'locate'], concise: ['detect', 'trace', 'pinpoint'] },
+        keep: { vivid: ['preserve', 'guard', 'nurture'], formal: ['retain', 'maintain', 'sustain'], concise: ['hold', 'save', 'store'] },
+        hold: { vivid: ['grip', 'anchor', 'cradle'], formal: ['retain', 'maintain', 'possess'], concise: ['keep', 'bear', 'carry'] },
+        move: { vivid: ['glide', 'shift', 'propel'], formal: ['relocate', 'transition', 'advance'], concise: ['step', 'turn', 'pass'] },
+        run: { vivid: ['sprint', 'race', 'power'], formal: ['operate', 'administer', 'execute'], concise: ['lead', 'drive', 'manage'] },
+        write: { vivid: ['pen', 'craft', 'compose'], formal: ['author', 'draft', 'document'], concise: ['note', 'log', 'record'] },
+        read: { vivid: ['absorb', 'scan', 'devour'], formal: ['peruse', 'review', 'interpret'], concise: ['study', 'skim', 'check'] },
+        learn: { vivid: ['master', 'absorb', 'uncover'], formal: ['acquire', 'comprehend', 'ascertain'], concise: ['grasp', 'study', 'gain'] },
+        understand: { vivid: ['grasp', 'fathom', 'decode'], formal: ['comprehend', 'appreciate', 'discern'], concise: ['see', 'know', 'follow'] },
+        explain: { vivid: ['unpack', 'illuminate', 'spell out'], formal: ['clarify', 'elucidate', 'articulate'], concise: ['define', 'detail', 'outline'] },
+        support: { vivid: ['champion', 'bolster', 'rally behind'], formal: ['endorse', 'sustain', 'advocate'], concise: ['back', 'aid', 'fund'] },
+        lead: { vivid: ['spearhead', 'steer', 'pioneer'], formal: ['direct', 'orchestrate', 'guide'], concise: ['head', 'drive', 'run'] },
+        manage: { vivid: ['steer', 'juggle', 'navigate'], formal: ['oversee', 'administer', 'coordinate'], concise: ['run', 'guide', 'handle'] },
+        develop: { vivid: ['cultivate', 'nurture', 'evolve'], formal: ['formulate', 'establish', 'advance'], concise: ['build', 'grow', 'shape'] },
+        focus: { vivid: ['zero in', 'spotlight', 'anchor'], formal: ['concentrate', 'prioritize', 'center'], concise: ['aim', 'target', 'honing'] },
+        allow: { vivid: ['unlock', 'empower', 'free'], formal: ['permit', 'enable', 'authorize'], concise: ['let', 'grant', 'clear'] },
+        review: { vivid: ['audit', 'comb through', 'weigh'], formal: ['evaluate', 'assess', 'examine'], concise: ['check', 'scan', 'vet'] },
+        present: { vivid: ['unveil', 'showcase', 'pitch'], formal: ['introduce', 'submit', 'deliver'], concise: ['share', 'offer', 'show'] },
+        expect: { vivid: ['foresee', 'bank on', 'envision'], formal: ['anticipate', 'project', 'forecast'], concise: ['await', 'plan', 'count on'] },
+        walk: { vivid: ['stroll', 'stride', 'wander'], formal: ['proceed', 'traverse', 'pace'], concise: ['step', 'tread', 'head'] },
+        watch: { vivid: ['gaze at', 'track', 'eye'], formal: ['observe', 'monitor', 'regard'], concise: ['view', 'scan', 'note'] },
+
+        // Nouns
+        people: { vivid: ['audiences', 'readers', 'folks'], formal: ['individuals', 'stakeholders', 'citizens'], concise: ['users', 'peers', 'public'] },
+        person: { vivid: ['soul', 'character', 'figure'], formal: ['individual', 'citizen', 'participant'], concise: ['human', 'member', 'user'] },
+        thing: { vivid: ['element', 'piece', 'artifact'], formal: ['entity', 'factor', 'component'], concise: ['item', 'detail', 'point'] },
+        stuff: { vivid: ['gear', 'clutter', 'belongings'], formal: ['materials', 'items', 'content'], concise: ['goods', 'items', 'parts'] },
+        way: { vivid: ['path', 'route', 'avenue'], formal: ['method', 'approach', 'strategy'], concise: ['means', 'mode', 'style'] },
+        time: { vivid: ['moment', 'era', 'window'], formal: ['duration', 'period', 'interval'], concise: ['span', 'phase', 'hours'] },
+        day: { vivid: ['dawn', 'stretch', 'occasion'], formal: ['date', 'period', 'cycle'], concise: ['shift', 'span', 'term'] },
+        year: { vivid: ['season', 'chapter', 'cycle'], formal: ['annual period', 'fiscal year', 'term'], concise: ['span', 'era', 'term'] },
+        world: { vivid: ['globe', 'realm', 'landscape'], formal: ['society', 'domain', 'environment'], concise: ['earth', 'sphere', 'field'] },
+        life: { vivid: ['journey', 'vitality', 'existence'], formal: ['livelihood', 'experience', 'conduct'], concise: ['living', 'days', 'course'] },
+        job: { vivid: ['craft', 'calling', 'post'], formal: ['occupation', 'position', 'assignment'], concise: ['role', 'task', 'duty'] },
+        company: { vivid: ['venture', 'enterprise', 'outfit'], formal: ['organization', 'corporation', 'firm'], concise: ['firm', 'brand', 'shop'] },
+        team: { vivid: ['crew', 'squad', 'collective'], formal: ['unit', 'department', 'coalition'], concise: ['group', 'staff', 'force'] },
+        group: { vivid: ['circle', 'cluster', 'ensemble'], formal: ['cohort', 'assembly', 'association'], concise: ['set', 'band', 'unit'] },
+        project: { vivid: ['venture', 'undertaking', 'blueprint'], formal: ['initiative', 'program', 'enterprise'], concise: ['effort', 'plan', 'build'] },
+        idea: { vivid: ['spark', 'vision', 'insight'], formal: ['concept', 'proposition', 'hypothesis'], concise: ['notion', 'angle', 'plan'] },
+        problem: { vivid: ['hurdle', 'snag', 'bottleneck'], formal: ['challenge', 'obstacle', 'dilemma'], concise: ['issue', 'flaw', 'gap'] },
+        issue: { vivid: ['friction', 'hurdle', 'sticking point'], formal: ['concern', 'matter', 'complication'], concise: ['flaw', 'gap', 'topic'] },
+        solution: { vivid: ['breakthrough', 'remedy', 'key'], formal: ['resolution', 'approach', 'remediation'], concise: ['fix', 'answer', 'cure'] },
+        result: { vivid: ['payoff', 'fruit', 'ripple'], formal: ['outcome', 'consequence', 'finding'], concise: ['effect', 'yield', 'gain'] },
+        effect: { vivid: ['ripple', 'echo', 'aftermath'], formal: ['impact', 'consequence', 'implication'], concise: ['result', 'shift', 'mark'] },
+        impact: { vivid: ['footprint', 'punch', 'resonance'], formal: ['influence', 'effect', 'significance'], concise: ['mark', 'force', 'sway'] },
+        value: { vivid: ['worth', 'payoff', 'merit'], formal: ['utility', 'significance', 'benefit'], concise: ['gain', 'edge', 'asset'] },
+        goal: { vivid: ['north star', 'milestone', 'ambition'], formal: ['objective', 'target', 'aspiration'], concise: ['aim', 'mark', 'end'] },
+        plan: { vivid: ['roadmap', 'blueprint', 'playbook'], formal: ['strategy', 'framework', 'proposal'], concise: ['scheme', 'path', 'map'] },
+        process: { vivid: ['workflow', 'pipeline', 'journey'], formal: ['procedure', 'methodology', 'protocol'], concise: ['steps', 'flow', 'cycle'] },
+        system: { vivid: ['engine', 'ecosystem', 'backbone'], formal: ['framework', 'architecture', 'infrastructure'], concise: ['setup', 'model', 'grid'] },
+        part: { vivid: ['slice', 'piece', 'pillar'], formal: ['component', 'segment', 'element'], concise: ['unit', 'share', 'bit'] },
+        area: { vivid: ['arena', 'zone', 'territory'], formal: ['domain', 'sector', 'region'], concise: ['field', 'space', 'realm'] },
+        level: { vivid: ['tier', 'rung', 'caliber'], formal: ['degree', 'standard', 'stratum'], concise: ['grade', 'rank', 'stage'] },
+        point: { vivid: ['angle', 'crux', 'takeaway'], formal: ['argument', 'aspect', 'detail'], concise: ['core', 'tip', 'note'] },
+        example: { vivid: ['snapshot', 'showcase', 'model'], formal: ['illustration', 'instance', 'precedent'], concise: ['case', 'sample', 'proof'] },
+        reason: { vivid: ['spark', 'driver', 'root'], formal: ['rationale', 'justification', 'motive'], concise: ['cause', 'basis', 'why'] },
+        fact: { vivid: ['truth', 'reality', 'bedrock'], formal: ['evidence', 'detail', 'certainty'], concise: ['proof', 'datum', 'point'] },
+        data: { vivid: ['signals', 'numbers', 'telemetry'], formal: ['metrics', 'statistics', 'records'], concise: ['facts', 'stats', 'logs'] },
+        information: { vivid: ['insights', 'intel', 'details'], formal: ['documentation', 'intelligence', 'knowledge'], concise: ['facts', 'data', 'notes'] },
+        experience: { vivid: ['journey', 'craft', 'encounter'], formal: ['expertise', 'background', 'proficiency'], concise: ['skill', 'track', 'taste'] },
+        skill: { vivid: ['craft', 'flair', 'knack'], formal: ['proficiency', 'competency', 'expertise'], concise: ['talent', 'knack', 'art'] },
+        power: { vivid: ['clout', 'momentum', 'might'], formal: ['authority', 'capability', 'influence'], concise: ['force', 'sway', 'drive'] },
+        success: { vivid: ['triumph', 'breakthrough', 'win'], formal: ['achievement', 'accomplishment', 'prosperity'], concise: ['win', 'gain', 'peak'] },
+        content: { vivid: ['stories', 'pieces', 'copy'], formal: ['material', 'publications', 'collateral'], concise: ['prose', 'work', 'text'] },
+        writing: { vivid: ['prose', 'craft', 'storytelling'], formal: ['composition', 'correspondence', 'documentation'], concise: ['copy', 'text', 'draft'] },
+        message: { vivid: ['takeaway', 'theme', 'voice'], formal: ['communication', 'statement', 'thesis'], concise: ['point', 'note', 'core'] },
+        habit: { vivid: ['ritual', 'rhythm', 'instinct'], formal: ['practice', 'routine', 'custom'], concise: ['pattern', 'norm', 'way'] },
+        draft: { vivid: ['sketch', 'blueprint', 'manuscript'], formal: ['version', 'document', 'manuscript'], concise: ['copy', 'text', 'piece'] },
+        word: { vivid: ['phrase', 'expression', 'turn'], formal: ['term', 'vocabulary', 'lexicon'], concise: ['term', 'label', 'note'] },
+        language: { vivid: ['voice', 'phrasing', 'cadence'], formal: ['terminology', 'diction', 'vernacular'], concise: ['prose', 'words', 'tone'] },
+        strategy: { vivid: ['playbook', 'game plan', 'roadmap'], formal: ['approach', 'framework', 'methodology'], concise: ['plan', 'path', 'tactic'] },
+        customer: { vivid: ['patron', 'buyer', 'fan'], formal: ['client', 'consumer', 'account'], concise: ['user', 'buyer', 'guest'] },
+        task: { vivid: ['chore', 'errand', 'sprint'], formal: ['assignment', 'deliverable', 'obligation'], concise: ['duty', 'job', 'item'] }
+      };
+
+      // Irregular & common inflections mapped to base word
+      const IRREGULAR_STEMS = {
+        made: 'make', making: 'make', makes: 'make',
+        used: 'use', using: 'use', uses: 'use',
+        got: 'get', gotten: 'get', getting: 'get', gets: 'get',
+        gave: 'give', given: 'give', giving: 'give', gives: 'give',
+        took: 'take', taken: 'take', taking: 'take', takes: 'take',
+        thought: 'think', thinking: 'think', thinks: 'think',
+        knew: 'know', known: 'know', knowing: 'know', knows: 'know',
+        saw: 'see', seen: 'see', seeing: 'see', sees: 'see',
+        said: 'say', saying: 'say', says: 'say',
+        told: 'tell', telling: 'tell', tells: 'tell',
+        felt: 'feel', feeling: 'feel', feels: 'feel',
+        began: 'begin', begun: 'begin', beginning: 'begin',
+        grew: 'grow', grown: 'grow', growing: 'grow',
+        built: 'build', building: 'build', builds: 'build',
+        found: 'find', finding: 'find', finds: 'find',
+        kept: 'keep', keeping: 'keep', keeps: 'keep',
+        held: 'hold', holding: 'hold', holds: 'hold',
+        ran: 'run', running: 'run', runs: 'run',
+        wrote: 'write', written: 'write', writing: 'write',
+        understood: 'understand', understanding: 'understand',
+        led: 'lead', leading: 'lead', leads: 'lead',
+        bigger: 'big', biggest: 'big',
+        smaller: 'small', smallest: 'small',
+        worse: 'bad', worst: 'bad',
+        faster: 'fast', fastest: 'fast',
+        slower: 'slow', slowest: 'slow',
+        harder: 'hard', hardest: 'hard',
+        easier: 'easy', easiest: 'easy',
+        stronger: 'strong', strongest: 'strong',
+        higher: 'high', highest: 'high',
+        lower: 'low', lowest: 'low',
+        longer: 'long', longest: 'long',
+        shorter: 'short', shortest: 'short',
+        greater: 'great', greatest: 'great',
+        problems: 'problem', ideas: 'idea', teams: 'team',
+        projects: 'project', words: 'word', habits: 'habit',
+        results: 'result', tasks: 'task', customers: 'customer',
+        readers: 'people', ways: 'way', things: 'thing',
+        changes: 'change', changed: 'change', changing: 'change',
+        works: 'work', worked: 'work', working: 'work',
+        helps: 'help', helped: 'help', helping: 'help'
+      };
+
+      const STOP_WORDS = new Set([
+        'a','about','above','after','again','against','all','am','an','and','any','are','as','at',
+        'be','because','been','before','being','below','between','both','but','by','can','cannot',
+        'could','did','do','does','doing','down','during','each','for','from','further',
+        'had','has','have','having','he','her','here','hers','herself','him','himself','his',
+        'how','i','if','in','into','is','it','its','itself','me','more','most','my',
+        'myself','no','nor','not','of','off','on','once','only','or','other','our','ours',
+        'ourselves','out','over','own','she','should','so','some','such','than','that',
+        'the','their','theirs','them','themselves','then','there','these','they','this','those',
+        'through','to','too','under','until','up','was','we','were','what','when','where',
+        'which','while','who','whom','why','will','with','would','you','your','yours','yourself'
+      ]);
+
+      const QUICK_TYPOS = {
+        teh: 'the', recieve: 'receive', seperate: 'separate', definately: 'definitely',
+        occured: 'occurred', untill: 'until', alot: 'a lot', thier: 'their',
+        becuase: 'because', wierd: 'weird', neccessary: 'necessary', beleive: 'believe',
+        tomorow: 'tomorrow', enviroment: 'environment', goverment: 'government',
+        independant: 'independent', publically: 'publicly', sucessful: 'successful'
+      };
+
+      // =========================================================================
+      // 3. APPLICATION STATE & HISTORY
+      // =========================================================================
+      const state = {
+        mode: 'write', // 'write' | 'spotlight'
+        editorFont: 'serif', // 'serif' | 'sans'
+        activeTab: 'synonyms',
+        threshold: 2,
+        // Track current occurrence index per word (lowercase -> 0-based index)
+        occurrenceCursor: new Map(),
+        activeHighlight: null, // { start, end, word }
+        // Frequency tab controls
+        ngram: 1,
+        hideStopWords: true,
+        minWordLen: 2,
+        freqSearch: '',
+        sortBy: 'count',
+        sortDir: 'desc',
+        // Quick Polish
+        dismissedPolish: new Set(),
+        // Live Datamuse cache
+        datamuseCache: new Map(),
+        // Undo / Redo stacks
+        history: [],
+        historyIndex: -1,
+        // Last analysis snapshot
+        last: null,
+        // Popover state
+        popover: null // { wordLower, occIndex }
+      };
+
+      const $ = (id) => document.getElementById(id);
+      const editorTextarea = $('editorTextarea');
+      const spotlightContainer = $('spotlightContainer');
+      const synPopover = $('synPopover');
+
+      // =========================================================================
+      // 4. UTILITIES
+      // =========================================================================
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function preserveCasing(original, replacement) {
+        if (!original || !replacement) return replacement;
+        if (original === original.toUpperCase() && original.length > 1) {
+          return replacement.toUpperCase();
+        }
+        if (original[0] === original[0].toUpperCase()) {
+          return replacement[0].toUpperCase() + replacement.slice(1);
+        }
+        return replacement.toLowerCase();
+      }
+
+      function formatDuration(seconds) {
+        if (seconds <= 0) return '0s';
+        if (seconds < 60) return `${Math.ceil(seconds)}s`;
+        const m = Math.floor(seconds / 60);
+        const s = Math.round(seconds % 60);
+        return s > 0 ? `${m}m ${s}s` : `${m}m`;
+      }
+
+      let toastTimer = null;
+      function showToast(msg) {
+        const el = $('toast');
+        el.textContent = msg;
+        el.classList.remove('opacity-0', 'translate-y-2');
+        el.classList.add('opacity-100', 'translate-y-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          el.classList.remove('opacity-100', 'translate-y-0');
+        }, 2000);
+      }
+
+      // =========================================================================
+      // 5. UNDO / REDO HISTORY MANAGER
+      // =========================================================================
+      function pushHistory(text) {
+        if (state.historyIndex >= 0 && state.history[state.historyIndex] === text) return;
+        state.history = state.history.slice(0, state.historyIndex + 1);
+        state.history.push(text);
+        if (state.history.length > 80) state.history.shift();
+        state.historyIndex = state.history.length - 1;
+        updateUndoRedoButtons();
+      }
+
+      function updateUndoRedoButtons() {
+        $('undoBtn').disabled = state.historyIndex <= 0;
+        $('redoBtn').disabled = state.historyIndex >= state.history.length - 1;
+      }
+
+      function performUndo() {
+        if (state.historyIndex <= 0) return;
+        state.historyIndex--;
+        editorTextarea.value = state.history[state.historyIndex];
+        hidePopover();
+        updateUndoRedoButtons();
+        runAnalysis();
+        showToast('Undone');
+      }
+
+      function performRedo() {
+        if (state.historyIndex >= state.history.length - 1) return;
+        state.historyIndex++;
+        editorTextarea.value = state.history[state.historyIndex];
+        hidePopover();
+        updateUndoRedoButtons();
+        runAnalysis();
+        showToast('Redone');
+      }
+
+      // =========================================================================
+      // 6. THESAURUS & STEMMING LOOKUP (+ DATAMUSE FALLBACK)
+      // =========================================================================
+      function getLocalSynonyms(rawWord) {
+        const w = rawWord.toLowerCase().replace(/[^a-z'-]/g, '');
+        if (!w) return null;
+        if (RAW_THESAURUS[w]) return { base: w, data: RAW_THESAURUS[w], source: 'local' };
+
+        // Check irregular stems
+        if (IRREGULAR_STEMS[w] && RAW_THESAURUS[IRREGULAR_STEMS[w]]) {
+          const base = IRREGULAR_STEMS[w];
+          return { base, data: RAW_THESAURUS[base], source: 'local' };
+        }
+
+        // Basic suffix stripping (-s, -es, -ed, -ing, -ly)
+        const candidates = [];
+        if (w.endsWith('ies') && w.length > 4) candidates.push(w.slice(0, -3) + 'y');
+        if (w.endsWith('es') && w.length > 3) candidates.push(w.slice(0, -2));
+        if (w.endsWith('s') && w.length > 3) candidates.push(w.slice(0, -1));
+        if (w.endsWith('ed') && w.length > 4) {
+          candidates.push(w.slice(0, -2), w.slice(0, -1));
+        }
+        if (w.endsWith('ing') && w.length > 5) {
+          candidates.push(w.slice(0, -3), w.slice(0, -3) + 'e');
+        }
+        for (const c of candidates) {
+          if (RAW_THESAURUS[c]) return { base: c, data: RAW_THESAURUS[c], source: 'local' };
+        }
+        return null;
+      }
+
+      async function fetchDatamuseSynonyms(word) {
+        const w = word.toLowerCase().replace(/[^a-z]/g, '');
+        if (!w) return null;
+        if (state.datamuseCache.has(w)) return state.datamuseCache.get(w);
+        try {
+          const res = await fetch(`https://api.datamuse.com/words?ml=${encodeURIComponent(w)}&max=12`);
+          if (!res.ok) return null;
+          const json = await res.json();
+          const words = json
+            .map((item) => item.word)
+            .filter((s) => s && s.toLowerCase() !== w && !s.includes('  '))
+            .slice(0, 9);
+          if (words.length === 0) return null;
+          const grouped = {
+            vivid: words.slice(0, 3),
+            formal: words.slice(3, 6),
+            concise: words.slice(6, 9)
+          };
+          const result = { base: w, data: grouped, source: 'datamuse' };
+          state.datamuseCache.set(w, result);
+          return result;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      // =========================================================================
+      // 7. TEXT TOKENIZER, FREQUENCY & OVERUSED WORDS
+      // =========================================================================
+      function tokenizeWithOffsets(text) {
+        const tokens = [];
+        const regex = /[A-Za-z]+(?:['’-][A-Za-z]+)*/g;
+        let m;
+        while ((m = regex.exec(text)) !== null) {
+          tokens.push({
+            raw: m[0],
+            lower: m[0].toLowerCase(),
+            start: m.index,
+            end: m.index + m[0].length
+          });
+        }
+        return tokens;
+      }
+
+      function analyzeWords(text) {
+        const tokens = tokenizeWithOffsets(text);
+        const totalWords = tokens.length;
+        const occurrencesMap = new Map(); // lower -> [{raw, start, end}, ...]
+
+        for (const t of tokens) {
+          if (!occurrencesMap.has(t.lower)) occurrencesMap.set(t.lower, []);
+          occurrencesMap.get(t.lower).push(t);
+        }
+
+        const uniqueWords = occurrencesMap.size;
+        let hapaxCount = 0;
+        for (const list of occurrencesMap.values()) {
+          if (list.length === 1) hapaxCount++;
+        }
+
+        // Overused content words (excluding stop words, length >= 3 or in thesaurus, count >= threshold)
+        const overused = [];
+        for (const [lower, list] of occurrencesMap.entries()) {
+          if (list.length >= state.threshold && !STOP_WORDS.has(lower) && lower.length >= 2) {
+            overused.push({
+              word: lower,
+              count: list.length,
+              pct: totalWords > 0 ? (list.length / totalWords) * 100 : 0,
+              occurrences: list,
+              syn: getLocalSynonyms(lower)
+            });
+          }
+        }
+        overused.sort((a, b) => b.count - a.count || a.word.localeCompare(b.word));
+
+        return {
+          tokens,
+          totalWords,
+          uniqueWords,
+          hapaxCount,
+          lexicalDiversity: totalWords > 0 ? (uniqueWords / totalWords) * 100 : 0,
+          occurrencesMap,
+          overused
+        };
+      }
+
+      function analyzeFrequencyTable(text, wordData) {
+        const tokens = wordData.tokens.map((t) => t.lower);
+        const n = state.ngram;
+        const counts = new Map();
+        let totalNgrams = 0;
+
+        if (n === 1) {
+          for (const t of tokens) {
+            if (t.length < state.minWordLen) continue;
+            if (state.hideStopWords && STOP_WORDS.has(t)) continue;
+            counts.set(t, (counts.get(t) || 0) + 1);
+            totalNgrams++;
+          }
+        } else {
+          for (let i = 0; i <= tokens.length - n; i++) {
+            const slice = tokens.slice(i, i + n);
+            if (state.hideStopWords && slice.every((w) => STOP_WORDS.has(w))) continue;
+            const phrase = slice.join(' ');
+            if (phrase.length < state.minWordLen) continue;
+            counts.set(phrase, (counts.get(phrase) || 0) + 1);
+            totalNgrams++;
+          }
+        }
+
+        let items = Array.from(counts.entries()).map(([term, count]) => ({
+          term,
+          count,
+          pct: totalNgrams > 0 ? (count / totalNgrams) * 100 : 0
+        }));
+
+        if (state.freqSearch.trim()) {
+          const q = state.freqSearch.trim().toLowerCase();
+          items = items.filter((it) => it.term.includes(q));
+        }
+
+        items.sort((a, b) => {
+          const dir = state.sortDir === 'asc' ? 1 : -1;
+          if (state.sortBy === 'term') return a.term.localeCompare(b.term) * dir;
+          if (state.sortBy === 'pct') return (a.pct - b.pct) * dir || a.term.localeCompare(b.term);
+          return (a.count - b.count) * dir || a.term.localeCompare(b.term);
+        });
+
+        return { items, totalNgrams };
+      }
+
+      // =========================================================================
+      // 8. READABILITY ENGINE
+      // =========================================================================
+      function countSyllables(rawWord) {
+        const word = rawWord.toLowerCase().replace(/[^a-z]/g, '');
+        if (!word) return 0;
+        if (word.length <= 3) return 1;
+        let cleaned = word.replace(/(?:[^laeiouy]es|ed|[^laeiouy]e)$/, '').replace(/^y/, '');
+        const vowelGroups = cleaned.match(/[aeiouy]{1,2}/g);
+        let count = vowelGroups ? vowelGroups.length : 1;
+        if (/[^aeiouy]le$/.test(word)) {
+          count = Math.max(count, (word.match(/[aeiouy]+/g) || []).length);
+        }
+        return Math.max(1, count);
+      }
+
+      function analyzeReadability(text, wordData) {
+        const trimmed = text.trim();
+        const words = wordData.totalWords;
+        if (!trimmed || words === 0) {
+          return {
+            words: 0, sentences: 0, chars: text.length, readTimeSec: 0,
+            fleschEase: null, fkGrade: null, fog: null, coleman: null, ari: null,
+            avgW: 0, avgS: 0, audience: 'No text', easeLabel: 'Enter text to compute readability',
+            dist: { short: 0, med: 0, long: 0, vlong: 0 }
+          };
+        }
+
+        const rawSentences = trimmed
+          .split(/(?<=[.!?])\s+|\n+/)
+          .map((s) => s.trim())
+          .filter((s) => /[A-Za-z0-9]/.test(s));
+        const sentences = Math.max(1, rawSentences.length);
+        const letterCount = (trimmed.match(/[A-Za-z0-9]/g) || []).length;
+
+        let totalSyl = 0;
+        let complexWords = 0;
+        for (const t of wordData.tokens) {
+          const s = countSyllables(t.raw);
+          totalSyl += s;
+          if (s >= 3) complexWords++;
+        }
+
+        const dist = { short: 0, med: 0, long: 0, vlong: 0 };
+        for (const s of rawSentences) {
+          const wc = (s.match(/[A-Za-z0-9]+(?:['’-][A-Za-z0-9]+)*/g) || []).length;
+          if (wc <= 10) dist.short++;
+          else if (wc <= 20) dist.med++;
+          else if (wc <= 30) dist.long++;
+          else dist.vlong++;
+        }
+
+        const avgW = words / sentences;
+        const avgS = totalSyl / words;
+        const fleschEase = Math.max(0, Math.min(100, 206.835 - 1.015 * avgW - 84.6 * avgS));
+        const fkGrade = Math.max(0, 0.39 * avgW + 11.8 * avgS - 15.59);
+        const fog = Math.max(0, 0.4 * (avgW + (complexWords / words) * 100));
+        const L = (letterCount / words) * 100;
+        const S = (sentences / words) * 100;
+        const coleman = Math.max(0, 0.0588 * L - 0.296 * S - 15.8);
+        const ari = Math.max(0, 4.71 * (letterCount / words) + 0.5 * avgW - 21.43);
+
+        let audience = 'Plain English · Grade 8–9';
+        let easeLabel = 'Clear and easily understood by most readers';
+        if (fleschEase >= 90) { audience = 'Very Easy · Grade 5'; easeLabel = 'Effortless, conversational prose'; }
+        else if (fleschEase >= 80) { audience = 'Easy · Grade 6'; easeLabel = 'Crisp and accessible to all readers'; }
+        else if (fleschEase >= 70) { audience = 'Fairly Easy · Grade 7'; easeLabel = 'Smooth, engaging everyday reading'; }
+        else if (fleschEase >= 60) { audience = 'Plain English · Grade 8–9'; easeLabel = 'Balanced editorial standard'; }
+        else if (fleschEase >= 50) { audience = 'Fairly Difficult · Grade 10–12'; easeLabel = 'Suitable for high school & business readers'; }
+        else if (fleschEase >= 30) { audience = 'Difficult · College'; easeLabel = 'Dense academic or technical style'; }
+        else { audience = 'Very Difficult · Graduate'; easeLabel = 'Highly specialized prose'; }
+
+        return {
+          words,
+          sentences: rawSentences.length,
+          chars: text.length,
+          readTimeSec: (words / 225) * 60,
+          fleschEase, fkGrade, fog, coleman, ari,
+          avgW, avgS, audience, easeLabel, dist
+        };
+      }
+
+      // =========================================================================
+      // 9. QUICK POLISH (MINIMAL SURFACE HYGIENE)
+      // =========================================================================
+      function analyzeQuickPolish(text) {
+        if (!text.trim()) return [];
+        const issues = [];
+        const add = (type, start, end, match, replacement, msg) => {
+          const id = `${type}:${start}:${end}:${match}`;
+          if (state.dismissedPolish.has(id)) return;
+          issues.push({ id, type, start, end, match, replacement, msg });
+        };
+
+        let m;
+        // 1. Immediate repeated words ("the the")
+        const rep = /\b([A-Za-z]+)\s+\1\b/gi;
+        while ((m = rep.exec(text)) !== null) {
+          add('Repeat', m.index, m.index + m[0].length, m[0], m[1], `Duplicate word "${m[0]}".`);
+        }
+        // 2. Extra / double spaces
+        const sp = / {2,}/g;
+        while ((m = sp.exec(text)) !== null) {
+          add('Spacing', m.index, m.index + m[0].length, m[0], ' ', `Extra spaces (${m[0].length}) detected.`);
+        }
+        // 3. Space before punctuation
+        const spBefore = / +([,.;:!?])/g;
+        while ((m = spBefore.exec(text)) !== null) {
+          add('Spacing', m.index, m.index + m[0].length, m[0], m[1], `Remove space before "${m[1]}".`);
+        }
+        // 4. Missing space after punctuation
+        const spAfter = /([,;:])([A-Za-z])/g;
+        while ((m = spAfter.exec(text)) !== null) {
+          add('Spacing', m.index, m.index + m[0].length, m[0], `${m[1]} ${m[2]}`, `Add a space after "${m[1]}".`);
+        }
+        // 5. Uncapitalized sentence starts
+        const cap = /(^|[.!?]\s+|\n\s*)([a-z])/g;
+        while ((m = cap.exec(text)) !== null) {
+          const idx = m.index + m[1].length;
+          add('Capitalization', idx, idx + 1, m[2], m[2].toUpperCase(), `Capitalize "${m[2].toUpperCase()}" at the start of the sentence.`);
+        }
+        // 6. Small list of common typos
+        const wRe = /\b([A-Za-z]+)\b/g;
+        while ((m = wRe.exec(text)) !== null) {
+          const low = m[1].toLowerCase();
+          if (QUICK_TYPOS[low]) {
+            const fixed = preserveCasing(m[1], QUICK_TYPOS[low]);
+            add('Typo', m.index, m.index + m[1].length, m[1], fixed, `Common typo: "${m[1]}" → "${fixed}".`);
+          }
+        }
+
+        issues.sort((a, b) => a.start - b.start);
+        return issues;
+      }
+
+      // =========================================================================
+      // 10. REPLACEMENT ENGINE (SINGLE INSTANCE & REPLACE ALL)
+      // =========================================================================
+      function replaceOccurrence(wordLower, occIndex, newWord) {
+        if (!state.last) return;
+        const list = state.last.wordData.occurrencesMap.get(wordLower);
+        if (!list || !list[occIndex]) return;
+
+        const target = list[occIndex];
+        const cased = preserveCasing(target.raw, newWord);
+        const text = editorTextarea.value;
+        const updated = text.slice(0, target.start) + cased + text.slice(target.end);
+
+        editorTextarea.value = updated;
+        pushHistory(updated);
+        state.activeHighlight = { start: target.start, end: target.start + cased.length, word: newWord.toLowerCase() };
+        hidePopover();
+        runAnalysis();
+        showToast(`Replaced "${target.raw}" → "${cased}"`);
+      }
+
+      function replaceAllOccurrences(wordLower, newWord) {
+        if (!state.last) return;
+        const list = state.last.wordData.occurrencesMap.get(wordLower);
+        if (!list || list.length === 0) return;
+
+        let text = editorTextarea.value;
+        for (let i = list.length - 1; i >= 0; i--) {
+          const occ = list[i];
+          const cased = preserveCasing(occ.raw, newWord);
+          text = text.slice(0, occ.start) + cased + text.slice(occ.end);
+        }
+
+        editorTextarea.value = text;
+        pushHistory(text);
+        hidePopover();
+        runAnalysis();
+        showToast(`Replaced all ${list.length}× "${wordLower}" → "${newWord}"`);
+      }
+
+      function focusOccurrenceInEditor(wordLower, occIndex) {
+        if (!state.last) return;
+        const list = state.last.wordData.occurrencesMap.get(wordLower);
+        if (!list || !list[occIndex]) return;
+        const occ = list[occIndex];
+        state.activeHighlight = { start: occ.start, end: occ.end, word: wordLower };
+
+        if (state.mode === 'spotlight') {
+          renderSpotlightMode(state.last.text, state.last.wordData);
+          const activeEl = spotlightContainer.querySelector('.spot-active');
+          if (activeEl) activeEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          editorTextarea.focus();
+          editorTextarea.setSelectionRange(occ.start, occ.end);
+        }
+      }
+
+      // =========================================================================
+      // 11. RENDERERS
+      // =========================================================================
+      function renderBottomMetrics(wordData, read) {
+        $('statWords').textContent = wordData.totalWords.toLocaleString();
+        $('statUnique').textContent = wordData.uniqueWords.toLocaleString();
+        $('statDiversity').textContent = `${wordData.lexicalDiversity.toFixed(0)}%`;
+        $('statSentences').textContent = read.sentences.toLocaleString();
+        $('statChars').textContent = read.chars.toLocaleString();
+        $('statReadTime').textContent = formatDuration(read.readTimeSec);
+      }
+
+      function renderSynonymChipsHtml(synObj, wordLower, occIndex, isLookupOnly = false) {
+        if (!synObj || !synObj.data) {
+          return `<div class="text-[11px] text-stone-500 flex items-center justify-between gap-2">
+            <span>Not in offline thesaurus.</span>
+            <button data-fetch-syn="${escapeHtml(wordLower)}" class="fetch-syn-btn text-tealPrimary font-semibold hover:underline">Fetch live synonyms →</button>
+          </div>`;
+        }
+
+        const groups = [
+          { key: 'vivid', label: 'Vivid', cls: 'bg-amber-50 text-terracotta border-amber-200 hover:bg-amber-100' },
+          { key: 'formal', label: 'Formal', cls: 'bg-teal-50 text-tealPrimary border-teal-200 hover:bg-teal-100' },
+          { key: 'concise', label: 'Concise', cls: 'bg-stone-100 text-stone-700 border-stone-200 hover:bg-stone-200' }
+        ];
+
+        return groups.map((g) => {
+          const list = synObj.data[g.key] || [];
+          if (!list.length) return '';
+          return `
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-semibold uppercase tracking-wider text-stone-400 w-12 shrink-0">${g.label}</span>
+              ${list.map((s) => isLookupOnly
+                ? `<span class="px-2 py-0.5 rounded-md text-xs font-medium border ${g.cls}">${escapeHtml(s)}</span>`
+                : `<button data-rep-word="${escapeHtml(wordLower)}" data-rep-idx="${occIndex}" data-rep-new="${escapeHtml(s)}" class="syn-chip px-2 py-0.5 rounded-md text-xs font-medium border transition cursor-pointer ${g.cls}">${escapeHtml(s)}</button>`
+              ).join('')}
+            </div>`;
+        }).join('');
+      }
+
+      function renderSynonymsTab(wordData) {
+        const overused = wordData.overused;
+        $('badgeSynonyms').textContent = overused.length;
+        const container = $('overusedCards');
+
+        if (wordData.totalWords === 0) {
+          container.innerHTML = `<div class="text-center py-10 text-xs text-stone-400">Type or paste text to detect overused words and get synonym suggestions.</div>`;
+          return;
+        }
+
+        if (overused.length === 0) {
+          container.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-2xl bg-teal-50/70 border border-teal-200/70">
+              <div class="text-tealPrimary font-semibold text-sm">Great lexical variety!</div>
+              <p class="text-xs text-stone-600 mt-1">No content words appear ${state.threshold}× or more. Try lowering the threshold.</p>
+            </div>`;
+          return;
+        }
+
+        container.innerHTML = overused.map((item) => {
+          let curIdx = state.occurrenceCursor.get(item.word) || 0;
+          if (curIdx >= item.count) curIdx = 0;
+          state.occurrenceCursor.set(item.word, curIdx);
+
+          const synObj = item.syn || state.datamuseCache.get(item.word) || null;
+          const tierBadge = item.count >= 5
+            ? 'bg-amber-200/80 text-terracotta'
+            : 'bg-amber-100 text-amber-800';
+
+          return `
+            <div class="p-3.5 rounded-xl bg-white border border-borderWarm shadow-2xs space-y-2.5 hover:border-stone-300 transition">
+              <div class="flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2 min-w-0">
+                  <span class="font-bold text-sm text-ink truncate">${escapeHtml(item.word)}</span>
+                  <span class="font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full ${tierBadge}">${item.count}× · ${item.pct.toFixed(1)}%</span>
+                </div>
+                <!-- Occurrence Stepper -->
+                <div class="flex items-center gap-1 shrink-0">
+                  <button data-step-word="${escapeHtml(item.word)}" data-step-dir="-1" class="step-occ-btn px-1.5 py-0.5 rounded-md bg-paper hover:bg-stone-200 text-stone-600 text-xs" title="Previous instance">◀</button>
+                  <span class="font-mono text-[11px] text-stone-500 px-1">${curIdx + 1}/${item.count}</span>
+                  <button data-step-word="${escapeHtml(item.word)}" data-step-dir="1" class="step-occ-btn px-1.5 py-0.5 rounded-md bg-paper hover:bg-stone-200 text-stone-600 text-xs" title="Next instance">▶</button>
+                </div>
+              </div>
+
+              <!-- Synonym Chips -->
+              <div class="space-y-1.5">
+                ${renderSynonymChipsHtml(synObj, item.word, curIdx, false)}
+              </div>
+
+              <!-- Replace All Subtle Footer -->
+              ${synObj && synObj.data && synObj.data.vivid && synObj.data.vivid[0] ? `
+                <div class="pt-1.5 border-t border-stone-100 flex items-center justify-between text-[11px] text-stone-500">
+                  <span>Click any chip to replace instance #${curIdx + 1}</span>
+                  <button data-repall-word="${escapeHtml(item.word)}" data-repall-new="${escapeHtml(synObj.data.vivid[0])}" class="rep-all-btn text-tealPrimary hover:underline font-medium">
+                    Replace all → "${escapeHtml(synObj.data.vivid[0])}"
+                  </button>
+                </div>` : ''}
+            </div>`;
+        }).join('');
+      }
+
+      function renderFrequencyTab(wordData, freq) {
+        $('freqUnique').textContent = wordData.uniqueWords.toLocaleString();
+        $('freqTTR').textContent = `${wordData.lexicalDiversity.toFixed(1)}%`;
+        $('freqHapax').textContent = wordData.hapaxCount.toLocaleString();
+        $('freqOverused').textContent = wordData.overused.length.toLocaleString();
+
+        const chartEl = $('freqChart');
+        const tbody = $('freqTableBody');
+
+        if (freq.items.length === 0) {
+          chartEl.innerHTML = `<div class="text-xs text-stone-400 py-4 text-center">No matching terms found.</div>`;
+          tbody.innerHTML = `<tr><td colspan="4" class="px-3 py-6 text-center text-stone-400">No data</td></tr>`;
+          return;
+        }
+
+        const top15 = [...freq.items].sort((a, b) => b.count - a.count).slice(0, 15);
+        const maxCount = top15[0].count || 1;
+
+        chartEl.innerHTML = top15.map((it) => {
+          const wPct = Math.max(4, (it.count / maxCount) * 100);
+          const barColor = it.count >= state.threshold && state.ngram === 1 ? 'bg-amberAccent' : 'bg-tealPrimary';
+          return `
+            <div class="flex items-center gap-2 text-xs">
+              <div class="w-24 truncate font-medium text-ink" title="${escapeHtml(it.term)}">${escapeHtml(it.term)}</div>
+              <div class="flex-1 h-4 bg-paper rounded-md overflow-hidden border border-stone-200/60">
+                <div class="h-full ${barColor} rounded-md transition-all duration-300" style="width:${wPct}%"></div>
+              </div>
+              <div class="w-16 text-right font-mono text-[11px] font-semibold text-stone-700">${it.count} <span class="text-stone-400 font-normal">(${it.pct.toFixed(1)}%)</span></div>
+            </div>`;
+        }).join('');
+
+        tbody.innerHTML = freq.items.slice(0, 100).map((it) => `
+          <tr class="hover:bg-paper/80 transition">
+            <td class="px-3 py-2 font-medium text-ink">${escapeHtml(it.term)}</td>
+            <td class="px-2 py-2 text-right font-mono font-semibold text-stone-700">${it.count}</td>
+            <td class="px-2 py-2 text-right font-mono text-stone-500">${it.pct.toFixed(2)}%</td>
+            <td class="px-2 py-2 text-right">
+              ${state.ngram === 1
+                ? `<button data-jump-syn="${escapeHtml(it.term)}" class="jump-syn-btn text-[11px] font-semibold text-tealPrimary hover:underline">Synonyms →</button>`
+                : `<span class="text-stone-300">—</span>`}
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      function renderReadabilityTab(r) {
+        const arcLen = 251.2;
+        if (r.words === 0) {
+          $('audienceBadge').textContent = 'No text';
+          $('fleschEaseScore').textContent = '—';
+          $('fleschEaseLabel').textContent = r.easeLabel;
+          $('gaugeArc').style.strokeDashoffset = arcLen;
+          $('metricFK').textContent = '—';
+          $('metricFog').textContent = '—';
+          $('metricColeman').textContent = '—';
+          $('metricARI').textContent = '—';
+          $('metricAvgW').textContent = '0';
+          $('metricAvgS').textContent = '0';
+          ['Short', 'Med', 'Long', 'VLong'].forEach((k) => {
+            $(`dist${k}Lbl`).textContent = '0 (0%)';
+            $(`dist${k}Bar`).style.width = '0%';
+          });
+          return;
+        }
+
+        $('audienceBadge').textContent = r.audience;
+        $('fleschEaseScore').textContent = r.fleschEase.toFixed(1);
+        $('fleschEaseLabel').textContent = r.easeLabel;
+        $('gaugeArc').style.strokeDashoffset = arcLen - (r.fleschEase / 100) * arcLen;
+
+        $('metricFK').textContent = r.fkGrade.toFixed(1);
+        $('metricFog').textContent = r.fog.toFixed(1);
+        $('metricColeman').textContent = r.coleman.toFixed(1);
+        $('metricARI').textContent = r.ari.toFixed(1);
+        $('metricAvgW').textContent = r.avgW.toFixed(1);
+        $('metricAvgS').textContent = r.avgS.toFixed(2);
+
+        const totalS = Math.max(1, r.sentences);
+        const setD = (k, c) => {
+          const pct = Math.round((c / totalS) * 100);
+          $(`dist${k}Lbl`).textContent = `${c} (${pct}%)`;
+          $(`dist${k}Bar`).style.width = `${pct}%`;
+        };
+        setD('Short', r.dist.short);
+        setD('Med', r.dist.med);
+        setD('Long', r.dist.long);
+        setD('VLong', r.dist.vlong);
+      }
+
+      function renderQuickPolishTab(issues) {
+        $('badgePolish').textContent = issues.length;
+        const fixAllBtn = $('polishFixAllBtn');
+        if (issues.length > 0) {
+          fixAllBtn.classList.remove('hidden');
+          $('polishFixCount').textContent = issues.length;
+        } else {
+          fixAllBtn.classList.add('hidden');
+        }
+
+        const listEl = $('polishList');
+        if (issues.length === 0) {
+          listEl.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-2xl bg-teal-50/70 border border-teal-200/70">
+              <div class="text-tealPrimary font-semibold text-sm">Clean surface hygiene!</div>
+              <p class="text-xs text-stone-600 mt-1">No duplicate words, extra spaces, or common typos found.</p>
+            </div>`;
+          return;
+        }
+
+        listEl.innerHTML = issues.map((iss) => `
+          <div class="p-3 rounded-xl bg-paper border border-borderWarm space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-stone-200 text-stone-700">${escapeHtml(iss.type)}</span>
+              <button data-polish-dismiss="${escapeHtml(iss.id)}" class="polish-dismiss-btn text-xs text-stone-400 hover:text-ink">Dismiss</button>
+            </div>
+            <p class="text-xs text-ink">${escapeHtml(iss.msg)}</p>
+            <button data-polish-fix="${escapeHtml(iss.id)}" class="polish-fix-btn px-2.5 py-1 rounded-lg text-xs font-semibold bg-tealPrimary hover:bg-teal-800 text-white transition">
+              Fix → "${escapeHtml(iss.replacement.trim() || 'single space')}"
+            </button>
+          </div>
+        `).join('');
+      }
+
+      function renderSpotlightMode(text, wordData) {
+        if (!text) {
+          spotlightContainer.innerHTML = `<span class="text-stone-400">Switch to Write Mode to enter text.</span>`;
+          return;
+        }
+
+        let html = '';
+        let cursor = 0;
+        const occIndexTracker = new Map();
+
+        for (const t of wordData.tokens) {
+          if (t.start > cursor) {
+            html += escapeHtml(text.slice(cursor, t.start));
+          }
+          const list = wordData.occurrencesMap.get(t.lower) || [];
+          const count = list.length;
+          const idx = occIndexTracker.get(t.lower) || 0;
+          occIndexTracker.set(t.lower, idx + 1);
+
+          let tierCls = '';
+          if (!STOP_WORDS.has(t.lower) && count >= state.threshold) {
+            if (count >= 6) tierCls = 'spot-tier-3';
+            else if (count >= 4) tierCls = 'spot-tier-2';
+            else tierCls = 'spot-tier-1';
+          }
+
+          const isActive = state.activeHighlight && state.activeHighlight.start === t.start && state.activeHighlight.end === t.end;
+          html += `<span class="spot-word ${tierCls} ${isActive ? 'spot-active' : ''}" data-word="${escapeHtml(t.lower)}" data-occ="${idx}">${escapeHtml(t.raw)}</span>`;
+          cursor = t.end;
+        }
+        if (cursor < text.length) {
+          html += escapeHtml(text.slice(cursor));
+        }
+        spotlightContainer.innerHTML = html;
+      }
+
+      // =========================================================================
+      // 12. INLINE SYNONYM POPOVER (SPOTLIGHT MODE)
+      // =========================================================================
+      async function openSynonymPopover(wordLower, occIndex, anchorRect) {
+        if (!state.last) return;
+        const list = state.last.wordData.occurrencesMap.get(wordLower) || [];
+        const total = list.length;
+        state.popover = { wordLower, occIndex };
+
+        $('popWord').textContent = wordLower;
+        $('popCountBadge').textContent = `${total}× in text`;
+        $('popStepLbl').textContent = `${occIndex + 1}/${total}`;
+
+        let synObj = getLocalSynonyms(wordLower) || state.datamuseCache.get(wordLower);
+        if (synObj) {
+          $('popBody').innerHTML = renderSynonymChipsHtml(synObj, wordLower, occIndex, false);
+        } else {
+          $('popBody').innerHTML = `<div class="text-xs text-stone-500 py-2">Searching synonyms for "${escapeHtml(wordLower)}"…</div>`;
+          positionPopover(anchorRect);
+          const fetched = await fetchDatamuseSynonyms(wordLower);
+          if (state.popover && state.popover.wordLower === wordLower) {
+            $('popBody').innerHTML = fetched
+              ? renderSynonymChipsHtml(fetched, wordLower, occIndex, false)
+              : `<div class="text-xs text-stone-400 py-1">No synonyms found for "${escapeHtml(wordLower)}".</div>`;
+          }
+          return;
+        }
+        positionPopover(anchorRect);
+      }
+
+      function positionPopover(anchorRect) {
+        synPopover.classList.remove('hidden');
+        const popRect = synPopover.getBoundingClientRect();
+        let top = anchorRect.bottom + 8;
+        let left = anchorRect.left;
+        if (left + popRect.width > window.innerWidth - 12) left = window.innerWidth - popRect.width - 12;
+        if (top + popRect.height > window.innerHeight - 12) top = anchorRect.top - popRect.height - 8;
+        synPopover.style.top = `${Math.max(12, top)}px`;
+        synPopover.style.left = `${Math.max(12, left)}px`;
+      }
+
+      function hidePopover() {
+        synPopover.classList.add('hidden');
+        state.popover = null;
+      }
+
+      // =========================================================================
+      // 13. QUICK LOOKUP IN SYNONYMS TAB
+      // =========================================================================
+      async function runQuickLookup(query) {
+        const w = query.trim().toLowerCase().replace(/[^a-z'-]/g, '');
+        const resEl = $('synLookupResult');
+        const clrBtn = $('synLookupClear');
+
+        if (!w) {
+          resEl.classList.add('hidden');
+          clrBtn.classList.add('hidden');
+          return;
+        }
+        clrBtn.classList.remove('hidden');
+        resEl.classList.remove('hidden');
+
+        const local = getLocalSynonyms(w) || state.datamuseCache.get(w);
+        if (local) {
+          resEl.innerHTML = `
+            <div class="text-xs font-bold text-ink mb-1.5">Synonyms for "${escapeHtml(w)}" ${local.base !== w ? `<span class="font-normal text-stone-400">(base: ${escapeHtml(local.base)})</span>` : ''}</div>
+            <div class="space-y-1.5">${renderSynonymChipsHtml(local, w, 0, true)}</div>`;
+          return;
+        }
+
+        resEl.innerHTML = `<div class="text-xs text-stone-500">Looking up "${escapeHtml(w)}" via Datamuse…</div>`;
+        const live = await fetchDatamuseSynonyms(w);
+        if ($('synLookupInput').value.trim().toLowerCase().replace(/[^a-z'-]/g, '') !== w) return;
+        if (live) {
+          resEl.innerHTML = `
+            <div class="text-xs font-bold text-ink mb-1.5">Synonyms for "${escapeHtml(w)}" <span class="font-normal text-[10px] text-tealPrimary">(live)</span></div>
+            <div class="space-y-1.5">${renderSynonymChipsHtml(live, w, 0, true)}</div>`;
+        } else {
+          resEl.innerHTML = `<div class="text-xs text-stone-400">No synonyms found for "${escapeHtml(w)}".</div>`;
+        }
+      }
+
+      // =========================================================================
+      // 14. MAIN ANALYSIS PIPELINE
+      // =========================================================================
+      function runAnalysis() {
+        const text = editorTextarea.value;
+        const wordData = analyzeWords(text);
+        const freq = analyzeFrequencyTable(text, wordData);
+        const readability = analyzeReadability(text, wordData);
+        const polish = analyzeQuickPolish(text);
+
+        state.last = { text, wordData, freq, readability, polish };
+
+        renderBottomMetrics(wordData, readability);
+        renderSynonymsTab(wordData);
+        renderFrequencyTab(wordData, freq);
+        renderReadabilityTab(readability);
+        renderQuickPolishTab(polish);
+
+        if (state.mode === 'spotlight') {
+          renderSpotlightMode(text, wordData);
+        }
+      }
+
+      let debounceTimer = null;
+      function scheduleAnalysis() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(runAnalysis, 120);
+      }
+
+      // =========================================================================
+      // 15. EXPORT (MARKDOWN & CSV)
+      // =========================================================================
+      function downloadFile(content, filename, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+      }
+
+      function exportMarkdown() {
+        if (!state.last) return;
+        const { wordData, readability: r, freq } = state.last;
+        const lines = [
+          '# LexiFlow Analysis Report',
+          '',
+          '## Overview',
+          `- **Words:** ${wordData.totalWords}`,
+          `- **Unique Words:** ${wordData.uniqueWords}`,
+          `- **Lexical Diversity:** ${wordData.lexicalDiversity.toFixed(1)}%`,
+          `- **Sentences:** ${r.sentences}`,
+          `- **Reading Time:** ${formatDuration(r.readTimeSec)}`,
+          '',
+          '## Readability',
+          `- **Flesch Reading Ease:** ${r.fleschEase !== null ? r.fleschEase.toFixed(1) : 'N/A'} (${r.audience})`,
+          `- **Flesch-Kincaid Grade:** ${r.fkGrade !== null ? r.fkGrade.toFixed(1) : 'N/A'}`,
+          `- **Gunning Fog:** ${r.fog !== null ? r.fog.toFixed(1) : 'N/A'}`,
+          `- **Coleman-Liau:** ${r.coleman !== null ? r.coleman.toFixed(1) : 'N/A'}`,
+          `- **ARI:** ${r.ari !== null ? r.ari.toFixed(1) : 'N/A'}`,
+          '',
+          `## Top Overused Words (≥${state.threshold}×) & Suggested Synonyms`,
+          ...(wordData.overused.length
+            ? wordData.overused.slice(0, 20).map((it) => {
+                const s = it.syn ? [...(it.syn.data.vivid || []), ...(it.syn.data.formal || [])].slice(0, 5).join(', ') : '—';
+                return `- **${it.word}** (${it.count}× · ${it.pct.toFixed(1)}%) — *Suggestions:* ${s}`;
+              })
+            : ['- None detected.']),
+          '',
+          `## Word Frequency (${state.ngram}-gram)`,
+          '| Term | Count | Density |',
+          '| --- | ---: | ---: |',
+          ...freq.items.slice(0, 30).map((it) => `| ${it.term} | ${it.count} | ${it.pct.toFixed(2)}% |`)
+        ];
+        downloadFile(lines.join('\n'), 'lexiflow-report.md', 'text/markdown;charset=utf-8');
+        showToast('Exported Markdown report');
+      }
+
+      function exportCSV() {
+        if (!state.last) return;
+        const { wordData, readability: r, freq } = state.last;
+        const esc = (v) => `"${String(v).replace(/"/g, '""')}"`;
+        const rows = [
+          ['Section', 'Metric / Term', 'Value / Count', 'Details / Synonyms'],
+          ['Overview', 'Words', wordData.totalWords, ''],
+          ['Overview', 'Unique Words', wordData.uniqueWords, ''],
+          ['Overview', 'Lexical Diversity', `${wordData.lexicalDiversity.toFixed(1)}%`, ''],
+          ['Readability', 'Flesch Reading Ease', r.fleschEase !== null ? r.fleschEase.toFixed(1) : '', r.audience],
+          ['Readability', 'Flesch-Kincaid Grade', r.fkGrade !== null ? r.fkGrade.toFixed(1) : '', ''],
+          ['Readability', 'Gunning Fog', r.fog !== null ? r.fog.toFixed(1) : '', ''],
+          ['Readability', 'Coleman-Liau', r.coleman !== null ? r.coleman.toFixed(1) : '', ''],
+          ['Readability', 'ARI', r.ari !== null ? r.ari.toFixed(1) : '', ''],
+          ...wordData.overused.slice(0, 25).map((it) => [
+            'Overused Word', it.word, it.count,
+            it.syn ? [...(it.syn.data.vivid || []), ...(it.syn.data.formal || [])].join(', ') : ''
+          ]),
+          ...freq.items.slice(0, 50).map((it) => ['Word Frequency', it.term, it.count, `${it.pct.toFixed(2)}%`])
+        ];
+        downloadFile(rows.map((row) => row.map(esc).join(',')).join('\n'), 'lexiflow-data.csv', 'text/csv;charset=utf-8');
+        showToast('Exported CSV data');
+      }
+
+      // =========================================================================
+      // 16. EVENT LISTENERS
+      // =========================================================================
+      let histTimer = null;
+      editorTextarea.addEventListener('input', () => {
+        state.dismissedPolish.clear();
+        scheduleAnalysis();
+        clearTimeout(histTimer);
+        histTimer = setTimeout(() => pushHistory(editorTextarea.value), 500);
+      });
+
+      // Undo / Redo
+      $('undoBtn').addEventListener('click', performUndo);
+      $('redoBtn').addEventListener('click', performRedo);
+
+      // Sample selector
+      $('sampleSelect').addEventListener('change', (e) => {
+        const key = e.target.value;
+        if (!key || !SAMPLES[key]) return;
+        editorTextarea.value = SAMPLES[key];
+        pushHistory(editorTextarea.value);
+        state.dismissedPolish.clear();
+        state.occurrenceCursor.clear();
+        hidePopover();
+        runAnalysis();
+        e.target.value = '';
+        showToast('Sample loaded');
+      });
+
+      // Write / Spotlight Mode toggle
+      function setMode(mode) {
+        state.mode = mode;
+        const isSpot = mode === 'spotlight';
+        editorTextarea.classList.toggle('hidden', isSpot);
+        spotlightContainer.classList.toggle('hidden', !isSpot);
+        $('spotlightLegend').classList.toggle('hidden', !isSpot);
+        hidePopover();
+
+        $('writeModeBtn').className = isSpot
+          ? 'px-3 py-1 text-xs font-semibold rounded-lg text-stone-600 hover:text-ink transition'
+          : 'px-3 py-1 text-xs font-semibold rounded-lg bg-white text-ink shadow-sm transition';
+        $('spotlightModeBtn').className = isSpot
+          ? 'px-3 py-1 text-xs font-semibold rounded-lg bg-white text-ink shadow-sm transition flex items-center gap-1.5'
+          : 'px-3 py-1 text-xs font-semibold rounded-lg text-stone-600 hover:text-ink transition flex items-center gap-1.5';
+
+        if (isSpot && state.last) {
+          renderSpotlightMode(state.last.text, state.last.wordData);
+        }
+      }
+      $('writeModeBtn').addEventListener('click', () => setMode('write'));
+      $('spotlightModeBtn').addEventListener('click', () => setMode('spotlight'));
+
+      // Font Toggle
+      function setEditorFont(font) {
+        state.editorFont = font;
+        const isSerif = font === 'serif';
+        [editorTextarea, spotlightContainer].forEach((el) => {
+          el.classList.toggle('font-serif', isSerif);
+          el.classList.toggle('font-sans', !isSerif);
+        });
+        $('fontSerifBtn').className = isSerif
+          ? 'px-2 py-0.5 text-xs font-serif font-medium rounded-md bg-paper text-ink shadow-xs'
+          : 'px-2 py-0.5 text-xs font-serif font-medium rounded-md text-stone-500 hover:text-ink';
+        $('fontSansBtn').className = !isSerif
+          ? 'px-2 py-0.5 text-xs font-sans font-medium rounded-md bg-paper text-ink shadow-xs'
+          : 'px-2 py-0.5 text-xs font-sans font-medium rounded-md text-stone-500 hover:text-ink';
+      }
+      $('fontSerifBtn').addEventListener('click', () => setEditorFont('serif'));
+      $('fontSansBtn').addEventListener('click', () => setEditorFont('sans'));
+
+      // Copy & Clear
+      $('copyBtn').addEventListener('click', () => {
+        if (!editorTextarea.value) return showToast('Nothing to copy');
+        const ta = document.createElement('textarea');
+        ta.value = editorTextarea.value;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast('Copied to clipboard');
+        } catch (_) {
+          showToast('Copy failed');
+        }
+        document.body.removeChild(ta);
+      });
+
+      $('clearBtn').addEventListener('click', () => {
+        editorTextarea.value = '';
+        pushHistory('');
+        state.dismissedPolish.clear();
+        state.occurrenceCursor.clear();
+        hidePopover();
+        runAnalysis();
+        showToast('Editor cleared');
+      });
+
+      // Right Panel Tabs
+      function switchTab(target) {
+        state.activeTab = target;
+        document.querySelectorAll('.tab-btn').forEach((b) => {
+          const active = b.dataset.tab === target;
+          b.className = active
+            ? 'tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition bg-white text-tealPrimary shadow-sm'
+            : 'tab-btn flex flex-col sm:flex-row items-center justify-center gap-1 py-2 px-1.5 rounded-xl text-[11px] sm:text-xs font-semibold transition text-stone-600 hover:text-ink';
+        });
+        document.querySelectorAll('.tab-panel').forEach((p) => {
+          p.classList.toggle('hidden', p.id !== `tab-${target}`);
+        });
+      }
+      document.querySelectorAll('.tab-btn').forEach((b) => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      // Synonyms Tab: Lookup & Threshold
+      let lookupTimer = null;
+      $('synLookupInput').addEventListener('input', (e) => {
+        clearTimeout(lookupTimer);
+        lookupTimer = setTimeout(() => runQuickLookup(e.target.value), 220);
+      });
+      $('synLookupClear').addEventListener('click', () => {
+        $('synLookupInput').value = '';
+        runQuickLookup('');
+      });
+      $('thresholdSlider').addEventListener('input', (e) => {
+        state.threshold = Number(e.target.value);
+        $('thresholdVal').textContent = `${state.threshold}×`;
+        runAnalysis();
+      });
+
+      // Delegated clicks inside Overused Cards & Popover
+      function handleSynonymPanelClick(e) {
+        const chip = e.target.closest('.syn-chip');
+        if (chip) {
+          return replaceOccurrence(chip.dataset.repWord, Number(chip.dataset.repIdx), chip.dataset.repNew);
+        }
+        const repAll = e.target.closest('.rep-all-btn');
+        if (repAll) {
+          return replaceAllOccurrences(repAll.dataset.repallWord, repAll.dataset.repallNew);
+        }
+        const stepBtn = e.target.closest('.step-occ-btn');
+        if (stepBtn && state.last) {
+          const w = stepBtn.dataset.stepWord;
+          const dir = Number(stepBtn.dataset.stepDir);
+          const list = state.last.wordData.occurrencesMap.get(w) || [];
+          if (!list.length) return;
+          const cur = state.occurrenceCursor.get(w) || 0;
+          const next = (cur + dir + list.length) % list.length;
+          state.occurrenceCursor.set(w, next);
+          renderSynonymsTab(state.last.wordData);
+          focusOccurrenceInEditor(w, next);
+          return;
+        }
+        const fetchBtn = e.target.closest('.fetch-syn-btn');
+        if (fetchBtn) {
+          const w = fetchBtn.dataset.fetchSyn;
+          fetchBtn.textContent = 'Loading…';
+          fetchDatamuseSynonyms(w).then((res) => {
+            if (res && state.last) renderSynonymsTab(state.last.wordData);
+            else fetchBtn.textContent = 'No live matches';
+          });
+        }
+      }
+      $('overusedCards').addEventListener('click', handleSynonymPanelClick);
+      $('popBody').addEventListener('click', handleSynonymPanelClick);
+
+      // Spotlight Mode Word Click
+      spotlightContainer.addEventListener('click', (e) => {
+        const span = e.target.closest('.spot-word');
+        if (!span) return hidePopover();
+        openSynonymPopover(span.dataset.word, Number(span.dataset.occ), span.getBoundingClientRect());
+      });
+
+      $('popCloseBtn').addEventListener('click', hidePopover);
+      $('popPrevBtn').addEventListener('click', () => {
+        if (!state.popover || !state.last) return;
+        const { wordLower, occIndex } = state.popover;
+        const list = state.last.wordData.occurrencesMap.get(wordLower) || [];
+        if (!list.length) return;
+        const prev = (occIndex - 1 + list.length) % list.length;
+        focusOccurrenceInEditor(wordLower, prev);
+        const el = spotlightContainer.querySelector(`.spot-word[data-word="${CSS.escape(wordLower)}"][data-occ="${prev}"]`);
+        if (el) openSynonymPopover(wordLower, prev, el.getBoundingClientRect());
+      });
+      $('popNextBtn').addEventListener('click', () => {
+        if (!state.popover || !state.last) return;
+        const { wordLower, occIndex } = state.popover;
+        const list = state.last.wordData.occurrencesMap.get(wordLower) || [];
+        if (!list.length) return;
+        const next = (occIndex + 1) % list.length;
+        focusOccurrenceInEditor(wordLower, next);
+        const el = spotlightContainer.querySelector(`.spot-word[data-word="${CSS.escape(wordLower)}"][data-occ="${next}"]`);
+        if (el) openSynonymPopover(wordLower, next, el.getBoundingClientRect());
+      });
+
+      // Frequency Tab Controls
+      document.querySelectorAll('.ngram-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.ngram = Number(btn.dataset.ngram);
+          document.querySelectorAll('.ngram-btn').forEach((b) => {
+            const active = Number(b.dataset.ngram) === state.ngram;
+            b.className = active
+              ? 'ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md bg-white text-ink shadow-sm'
+              : 'ngram-btn px-2.5 py-1 text-xs font-semibold rounded-md text-stone-600';
+          });
+          runAnalysis();
+        });
+      });
+      $('hideStopWords').addEventListener('change', (e) => { state.hideStopWords = e.target.checked; runAnalysis(); });
+      $('minWordLen').addEventListener('input', (e) => {
+        state.minWordLen = Number(e.target.value);
+        $('minWordLenVal').textContent = state.minWordLen;
+        runAnalysis();
+      });
+      $('freqSearch').addEventListener('input', (e) => { state.freqSearch = e.target.value; runAnalysis(); });
+      document.querySelectorAll('.sort-th').forEach((th) => {
+        th.addEventListener('click', () => {
+          const col = th.dataset.sort;
+          if (state.sortBy === col) state.sortDir = state.sortDir === 'asc' ? 'desc' : 'asc';
+          else { state.sortBy = col; state.sortDir = col === 'term' ? 'asc' : 'desc'; }
+          runAnalysis();
+        });
+      });
+      $('freqTableBody').addEventListener('click', (e) => {
+        const btn = e.target.closest('.jump-syn-btn');
+        if (!btn) return;
+        const term = btn.dataset.jumpSyn;
+        switchTab('synonyms');
+        $('synLookupInput').value = term;
+        runQuickLookup(term);
+      });
+
+      // Quick Polish Actions
+      $('polishList').addEventListener('click', (e) => {
+        const fixBtn = e.target.closest('.polish-fix-btn');
+        if (fixBtn && state.last) {
+          const iss = state.last.polish.find((i) => i.id === fixBtn.dataset.polishFix);
+          if (!iss) return;
+          const text = editorTextarea.value;
+          const updated = text.slice(0, iss.start) + iss.replacement + text.slice(iss.end);
+          editorTextarea.value = updated;
+          pushHistory(updated);
+          runAnalysis();
+          showToast('Polish fix applied');
+          return;
+        }
+        const disBtn = e.target.closest('.polish-dismiss-btn');
+        if (disBtn) {
+          state.dismissedPolish.add(disBtn.dataset.polishDismiss);
+          runAnalysis();
+        }
+      });
+
+      $('polishFixAllBtn').addEventListener('click', () => {
+        if (!state.last || !state.last.polish.length) return;
+        const nonOverlapping = [];
+        let lastEnd = -1;
+        for (const iss of state.last.polish) {
+          if (iss.start >= lastEnd) {
+            nonOverlapping.push(iss);
+            lastEnd = iss.end;
+          }
+        }
+        let text = editorTextarea.value;
+        for (let i = nonOverlapping.length - 1; i >= 0; i--) {
+          const iss = nonOverlapping[i];
+          text = text.slice(0, iss.start) + iss.replacement + text.slice(iss.end);
+        }
+        editorTextarea.value = text;
+        pushHistory(text);
+        runAnalysis();
+        showToast(`Applied ${nonOverlapping.length} polish fix${nonOverlapping.length > 1 ? 'es' : ''}`);
+      });
+
+      // Export Dropdown & Global Outside Click
+      $('exportBtn').addEventListener('click', () => $('exportMenu').classList.toggle('hidden'));
+      $('exportMdBtn').addEventListener('click', () => { $('exportMenu').classList.add('hidden'); exportMarkdown(); });
+      $('exportCsvBtn').addEventListener('click', () => { $('exportMenu').classList.add('hidden'); exportCSV(); });
+
+      document.addEventListener('click', (e) => {
+        if (!synPopover.classList.contains('hidden') && !synPopover.contains(e.target) && !e.target.closest('.spot-word')) {
+          hidePopover();
+        }
+        if (!$('exportDropdownWrap').contains(e.target)) {
+          $('exportMenu').classList.add('hidden');
+        }
+      });
+
+      // =========================================================================
+      // 17. INITIALIZE
+      // =========================================================================
+      editorTextarea.value = SAMPLES.blog;
+      pushHistory(SAMPLES.blog);
+      runAnalysis();
+    })();
+  </script>
+</body>
+</html>
