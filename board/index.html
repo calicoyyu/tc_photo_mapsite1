@@ -1,0 +1,2851 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>自由白板 — 靈感拼貼、手繪與側欄筆記</title>
+  <style>
+    :root {
+      --bg-canvas: #f5f6f8;
+      --grid-dot: #cbd5e1;
+      --surface: #ffffff;
+      --surface-muted: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text-main: #1e293b;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.10);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.16);
+      --topbar-h: 54px;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      color: var(--text-main);
+      background: var(--bg-canvas);
+      user-select: none;
+    }
+
+    /* 頂部主工具列 */
+    #topbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--topbar-h);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 12px;
+      gap: 8px;
+      z-index: 1000;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    #topbar::-webkit-scrollbar { display: none; }
+
+    .toolbar-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+      padding: 0 6px;
+      letter-spacing: 0.02em;
+    }
+    .brand-badge {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #2563eb, #3b82f6);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 22px;
+      background: var(--border);
+      margin: 0 4px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 500;
+      height: 34px;
+      padding: 0 10px;
+      border-radius: var(--radius-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease, transform 0.08s ease;
+    }
+    .btn:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+    .btn:active:not(:disabled) {
+      transform: translateY(0.5px);
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .btn.active {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border-color: #bfdbfe;
+      font-weight: 600;
+    }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover:not(:disabled) {
+      background: var(--primary-hover);
+    }
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-outline {
+      border-color: var(--border);
+      background: #fff;
+    }
+    .btn-outline:hover:not(:disabled) {
+      border-color: var(--border-strong);
+      background: #f8fafc;
+    }
+
+    .kbd-hint {
+      font-size: 10px;
+      color: var(--text-muted);
+      background: #f1f5f9;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 1px 4px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .btn.active .kbd-hint {
+      background: #dbeafe;
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    /* 記號筆副工具列 */
+    #pen-subbar {
+      position: fixed;
+      top: calc(var(--topbar-h) + 10px);
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      box-shadow: var(--shadow-md);
+      padding: 6px 14px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      z-index: 980;
+      max-width: calc(100vw - 24px);
+      overflow-x: auto;
+    }
+    #pen-subbar.visible {
+      display: flex;
+    }
+
+    .pen-type-group {
+      display: flex;
+      background: #f1f5f9;
+      padding: 2px;
+      border-radius: 999px;
+      gap: 2px;
+    }
+    .pen-type-btn {
+      border: none;
+      background: transparent;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .pen-type-btn.active {
+      background: #fff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    }
+
+    .color-swatches {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .swatch {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.9);
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.18);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+      padding: 0;
+    }
+    .swatch:hover {
+      transform: scale(1.15);
+    }
+    .swatch.active {
+      transform: scale(1.18);
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    .stroke-size-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .stroke-size-wrap input[type="range"] {
+      width: 82px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    .stroke-preview-box {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    #stroke-preview-dot {
+      border-radius: 50%;
+      background: #1e293b;
+      transition: width 0.08s, height 0.08s, background 0.12s, opacity 0.12s;
+    }
+
+    /* 主畫布視窗 */
+    #viewport {
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0;
+      right: 0;
+      bottom: 0;
+      overflow: hidden;
+      touch-action: none;
+      background-color: var(--bg-canvas);
+      cursor: default;
+    }
+    #viewport.show-grid {
+      background-image: radial-gradient(var(--grid-dot) 1.25px, transparent 1.25px);
+      background-size: 24px 24px;
+    }
+    #viewport.mode-hand {
+      cursor: grab;
+    }
+    #viewport.mode-hand.panning {
+      cursor: grabbing;
+    }
+    #viewport.mode-pen {
+      cursor: crosshair;
+    }
+    #viewport.mode-eraser {
+      cursor: cell;
+    }
+
+    #canvas-world {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 0;
+      height: 0;
+      transform-origin: 0 0;
+      will-change: transform;
+    }
+
+    /* 向量手繪圖層 */
+    #drawing-layer {
+      position: absolute;
+      top: 0;
+      left: 0;
+      overflow: visible;
+      pointer-events: none;
+      z-index: 50000;
+    }
+    #viewport.mode-pen #drawing-layer,
+    #viewport.mode-eraser #drawing-layer {
+      pointer-events: auto;
+    }
+    .stroke-group.highlighter {
+      mix-blend-mode: multiply;
+    }
+    .stroke-hit {
+      fill: none;
+      stroke: transparent;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      cursor: cell;
+    }
+
+    /* 白板物件卡片 */
+    .wb-item {
+      position: absolute;
+      border-radius: var(--radius-md);
+      transition: box-shadow 0.15s ease;
+      touch-action: none;
+    }
+    .wb-item.sticky {
+      background: #fef3c7;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+    }
+    .wb-item.title {
+      background: transparent;
+      border: 1.5px dashed transparent;
+      display: flex;
+      flex-direction: column;
+    }
+    .wb-item.title:hover {
+      border-color: rgba(100, 116, 139, 0.35);
+    }
+    .wb-item.image {
+      background: #fff;
+      padding: 4px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .wb-item.selected {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .item-drag-strip {
+      height: 16px;
+      width: 100%;
+      cursor: move;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.15s;
+      flex-shrink: 0;
+    }
+    .wb-item:hover .item-drag-strip,
+    .wb-item.selected .item-drag-strip {
+      opacity: 0.55;
+    }
+    .item-drag-strip::after {
+      content: "";
+      width: 28px;
+      height: 3px;
+      border-radius: 99px;
+      background: rgba(15, 23, 42, 0.25);
+    }
+
+    .item-text {
+      flex: 1;
+      width: 100%;
+      padding: 4px 14px 14px;
+      outline: none;
+      overflow-y: auto;
+      word-break: break-word;
+      white-space: pre-wrap;
+      line-height: 1.55;
+      color: #1e293b;
+      cursor: move;
+    }
+    .wb-item.title .item-text {
+      font-weight: 700;
+      line-height: 1.3;
+      padding: 4px 10px 10px;
+    }
+    .item-text[contenteditable="true"] {
+      user-select: text;
+      cursor: text;
+    }
+    .item-text:empty::before {
+      content: attr(data-placeholder);
+      color: rgba(100, 116, 139, 0.65);
+      pointer-events: none;
+    }
+
+    .wb-item.image img {
+      width: 100%;
+      height: 100%;
+      object-fit: fill;
+      display: block;
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    /* 四角縮放控制點 */
+    .resize-handle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 3px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+      display: none;
+      z-index: 5;
+    }
+    .wb-item.selected .resize-handle {
+      display: block;
+    }
+    .resize-handle.nw { top: -7px; left: -7px; cursor: nwse-resize; }
+    .resize-handle.ne { top: -7px; right: -7px; cursor: nesw-resize; }
+    .resize-handle.sw { bottom: -7px; left: -7px; cursor: nesw-resize; }
+    .resize-handle.se { bottom: -7px; right: -7px; cursor: nwse-resize; }
+
+    /* 物件浮動操作列 */
+    #item-floating-bar {
+      position: fixed;
+      background: rgba(255, 255, 255, 0.97);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-lg);
+      padding: 5px 8px;
+      display: none;
+      align-items: center;
+      gap: 4px;
+      z-index: 990;
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+    }
+    #item-floating-bar.visible {
+      display: flex;
+    }
+    .fb-btn {
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 500;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .fb-btn:hover {
+      background: #f1f5f9;
+    }
+    .fb-btn.danger:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .fb-swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(15,23,42,0.18);
+      cursor: pointer;
+      padding: 0;
+    }
+    .fb-swatch:hover {
+      transform: scale(1.14);
+    }
+
+    /* 空畫布引導提示 */
+    #empty-hint {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      pointer-events: none;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(6px);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px 28px;
+      max-width: 380px;
+      z-index: 10;
+      transition: opacity 0.2s ease, left 0.2s ease;
+    }
+    #empty-hint.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    #empty-hint h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+      color: var(--text-main);
+    }
+    #empty-hint p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.65;
+    }
+
+    /* 右下角視角縮放列 */
+    #zoom-controls {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      padding: 5px 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      z-index: 950;
+      transition: right 0.2s ease;
+    }
+    #zoom-slider {
+      width: 84px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+    #zoom-label {
+      min-width: 46px;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      padding: 4px 4px;
+      border-radius: 6px;
+    }
+    #zoom-label:hover {
+      background: #f1f5f9;
+    }
+
+    /* 右側可調整寬度筆記簿側欄 */
+    #notebook-sidebar {
+      position: fixed;
+      top: var(--topbar-h);
+      right: 0;
+      bottom: 0;
+      width: 360px;
+      max-width: 92vw;
+      background: #ffffff;
+      border-left: 1px solid var(--border);
+      box-shadow: -8px 0 28px rgba(15, 23, 42, 0.08);
+      display: none;
+      flex-direction: column;
+      z-index: 970;
+    }
+    #notebook-sidebar.open {
+      display: flex;
+    }
+
+    #notebook-resizer {
+      position: absolute;
+      top: 0;
+      left: -4px;
+      width: 8px;
+      height: 100%;
+      cursor: ew-resize;
+      z-index: 10;
+    }
+    #notebook-resizer::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 3px;
+      transform: translateY(-50%);
+      width: 2px;
+      height: 36px;
+      border-radius: 99px;
+      background: transparent;
+      transition: background 0.15s;
+    }
+    #notebook-resizer:hover::after {
+      background: var(--primary);
+    }
+
+    .nb-header {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .nb-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .nb-page-select {
+      flex: 1;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0 8px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      background: #fff;
+      outline: none;
+    }
+    .nb-page-select:focus {
+      border-color: var(--primary);
+    }
+
+    .nb-title-input {
+      width: 100%;
+      height: 34px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 0 8px;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #fff;
+      border-color: var(--border);
+      outline: none;
+      user-select: text;
+    }
+    .nb-title-input:focus {
+      border-color: var(--primary);
+    }
+
+    .nb-format-bar {
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      flex-wrap: wrap;
+      background: #fff;
+    }
+    .nb-tools-left, .nb-paper-group {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .nb-mini-btn {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text-main);
+      font-size: 12px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .nb-mini-btn:hover {
+      background: #f1f5f9;
+    }
+    .paper-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      cursor: pointer;
+      padding: 0;
+    }
+    .paper-dot.active {
+      box-shadow: 0 0 0 2px var(--primary);
+    }
+
+    #note-textarea {
+      flex: 1;
+      width: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 28px;
+      font-family: inherit;
+      color: #1e293b;
+      user-select: text;
+      overflow-y: auto;
+      background-color: #ffffff;
+    }
+    #note-textarea.paper-cream {
+      background-color: #faf6ec;
+    }
+    #note-textarea.paper-lined {
+      background-color: #ffffff;
+      background-image: linear-gradient(to bottom, transparent 27px, #e2e8f0 28px);
+      background-size: 100% 28px;
+      background-position: 0 14px;
+      background-attachment: local;
+    }
+
+    .nb-footer {
+      padding: 8px 12px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nb-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* 圖片裁切與確認彈窗 */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: #fff;
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      max-width: 92vw;
+      width: 720px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .modal-card.small {
+      width: 380px;
+    }
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .modal-body {
+      padding: 16px 18px;
+      font-size: 14px;
+      color: var(--text-main);
+      line-height: 1.6;
+    }
+    .modal-footer {
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* 裁切舞台 */
+    #crop-stage {
+      position: relative;
+      width: 100%;
+      height: 56vh;
+      min-height: 280px;
+      background: #0f172a;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      touch-action: none;
+    }
+    #crop-wrapper {
+      position: relative;
+      display: inline-block;
+      line-height: 0;
+    }
+    #crop-target-img {
+      max-width: 100%;
+      max-height: 54vh;
+      display: block;
+      pointer-events: none;
+    }
+    #crop-box {
+      position: absolute;
+      border: 2px solid #ffffff;
+      box-shadow: 0 0 0 9999px rgba(15, 23, 42, 0.58);
+      cursor: move;
+    }
+    /* 三分線輔助網格 */
+    #crop-box::before, #crop-box::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #crop-box::before {
+      border-left: 1px solid rgba(255,255,255,0.42);
+      border-right: 1px solid rgba(255,255,255,0.42);
+      left: 33.333%;
+      right: 33.333%;
+    }
+    #crop-box::after {
+      border-top: 1px solid rgba(255,255,255,0.42);
+      border-bottom: 1px solid rgba(255,255,255,0.42);
+      top: 33.333%;
+      bottom: 33.333%;
+    }
+    .crop-handle {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 2px;
+    }
+    .crop-handle.nw { top: -6px; left: -6px; cursor: nwse-resize; }
+    .crop-handle.n  { top: -6px; left: calc(50% - 6px); cursor: ns-resize; }
+    .crop-handle.ne { top: -6px; right: -6px; cursor: nesw-resize; }
+    .crop-handle.e  { top: calc(50% - 6px); right: -6px; cursor: ew-resize; }
+    .crop-handle.se { bottom: -6px; right: -6px; cursor: nwse-resize; }
+    .crop-handle.s  { bottom: -6px; left: calc(50% - 6px); cursor: ns-resize; }
+    .crop-handle.sw { bottom: -6px; left: -6px; cursor: nesw-resize; }
+    .crop-handle.w  { top: calc(50% - 6px); left: -6px; cursor: ew-resize; }
+
+    /* Toast 提示 */
+    #toast-container {
+      position: fixed;
+      bottom: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      z-index: 3000;
+      pointer-events: none;
+    }
+    .toast {
+      background: rgba(15, 23, 42, 0.9);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      box-shadow: var(--shadow-md);
+      animation: toastIn 0.18s ease;
+    }
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 頂部工具列 -->
+  <header id="topbar">
+    <div class="toolbar-group">
+      <div class="brand">
+        <div class="brand-badge">✦</div>
+        <span>自由白板</span>
+      </div>
+      <div class="divider-v"></div>
+      <button class="btn active" id="tool-select" title="選取與移動 (V)">選取 <span class="kbd-hint">V</span></button>
+      <button class="btn" id="tool-hand" title="抓手平移畫布 (H 或按住空白鍵)">抓手 <span class="kbd-hint">H</span></button>
+      <button class="btn" id="tool-pen" title="記號筆與螢光筆 (P)">記號筆 <span class="kbd-hint">P</span></button>
+      <button class="btn" id="tool-eraser" title="橡皮擦 (E)">橡皮擦 <span class="kbd-hint">E</span></button>
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn btn-outline" id="btn-add-sticky" title="新增便條 (S)">＋ 便條 <span class="kbd-hint">S</span></button>
+      <button class="btn btn-outline" id="btn-add-title" title="新增標題 (T)">＋ 標題 <span class="kbd-hint">T</span></button>
+      <button class="btn btn-outline" id="btn-add-image" title="上傳圖片 (I)">＋ 圖片 <span class="kbd-hint">I</span></button>
+      <input type="file" id="image-file-input" accept="image/*" multiple hidden />
+    </div>
+
+    <div class="toolbar-group">
+      <button class="btn" id="btn-undo" title="復原上一步 (Ctrl+Z)" disabled>↩ 復原</button>
+      <button class="btn active" id="btn-toggle-grid" title="切換點狀網格">網格</button>
+      <button class="btn btn-outline" id="btn-toggle-notebook" title="開啟/收合側欄筆記簿 (N)">📓 筆記簿 <span class="kbd-hint">N</span></button>
+      <div class="divider-v"></div>
+      <button class="btn" id="btn-export-json" title="匯出完整備份 (JSON)">匯出</button>
+      <button class="btn" id="btn-import-json" title="匯入備份檔 (JSON)">匯入</button>
+      <input type="file" id="json-file-input" accept=".json,application/json" hidden />
+      <button class="btn btn-danger" id="btn-clear-canvas" title="清空畫布">清空</button>
+    </div>
+  </header>
+
+  <!-- 記號筆副工具列 -->
+  <div id="pen-subbar">
+    <div class="pen-type-group">
+      <button class="pen-type-btn active" data-pentype="marker">實色筆</button>
+      <button class="pen-type-btn" data-pentype="highlighter">螢光筆</button>
+    </div>
+    <div class="divider-v"></div>
+    <div class="color-swatches" id="pen-swatches"></div>
+    <div class="divider-v"></div>
+    <div class="stroke-size-wrap">
+      <span>粗細</span>
+      <input type="range" id="pen-size-slider" min="2" max="48" value="4" />
+      <span id="pen-size-val">4px</span>
+      <div class="stroke-preview-box">
+        <div id="stroke-preview-dot" style="width:4px;height:4px;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主畫布 -->
+  <main id="viewport" class="show-grid">
+    <div id="canvas-world">
+      <div id="items-layer"></div>
+      <svg id="drawing-layer" width="1" height="1"></svg>
+    </div>
+  </main>
+
+  <!-- 空畫布引導 -->
+  <div id="empty-hint">
+    <h3>直接開始拼貼靈感 ✨</h3>
+    <p>
+      按 <b>Ctrl+V / Cmd+V</b> 直接貼上剪貼簿圖片或文字、<br />
+      將圖片拖曳進畫布，或使用上方工具列新增便條與手繪筆記。
+    </p>
+  </div>
+
+  <!-- 物件浮動操作列 -->
+  <div id="item-floating-bar"></div>
+
+  <!-- 右下角縮放控制列 -->
+  <div id="zoom-controls">
+    <button class="btn" id="btn-zoom-out" title="縮小">－</button>
+    <input type="range" id="zoom-slider" min="20" max="400" value="100" />
+    <span id="zoom-label" title="點擊重設為 100%">100%</span>
+    <button class="btn" id="btn-zoom-in" title="放大">＋</button>
+    <div class="divider-v"></div>
+    <button class="btn" id="btn-fit-content" title="縮放並置中所有內容">適應內容</button>
+  </div>
+
+  <!-- 右側筆記簿側欄 -->
+  <aside id="notebook-sidebar" aria-label="側欄筆記簿">
+    <div id="notebook-resizer" title="拖曳調整筆記簿寬度"></div>
+    <div class="nb-header">
+      <div class="nb-top-row">
+        <select id="nb-page-select" class="nb-page-select" title="切換筆記頁面"></select>
+        <button class="nb-mini-btn" id="nb-new-page" title="新增筆記頁面">＋ 新頁</button>
+        <button class="nb-mini-btn" id="nb-del-page" title="刪除此筆記頁面">🗑️</button>
+        <button class="nb-mini-btn" id="nb-close-btn" title="收合筆記簿">✕</button>
+      </div>
+      <input type="text" id="nb-title-input" class="nb-title-input" placeholder="輸入筆記標題..." />
+    </div>
+
+    <div class="nb-format-bar">
+      <div class="nb-tools-left">
+        <button class="nb-mini-btn" data-insert="☐ " title="插入待辦方塊">☐ 待辦</button>
+        <button class="nb-mini-btn" data-insert="• " title="插入項目符號">• 列表</button>
+        <button class="nb-mini-btn" data-insert="# " title="插入小標題"># 標題</button>
+        <button class="nb-mini-btn" id="nb-insert-time" title="插入目前時間">🕒 時間</button>
+        <button class="nb-mini-btn" id="nb-insert-hr" title="插入分隔線">―</button>
+      </div>
+      <div class="nb-paper-group" title="切換紙張樣式">
+        <button class="paper-dot active" data-paper="white" style="background:#ffffff;" title="純白紙張"></button>
+        <button class="paper-dot" data-paper="cream" style="background:#faf6ec;" title="米黃護眼紙"></button>
+        <button class="paper-dot" data-paper="lined" style="background:repeating-linear-gradient(#fff,#fff 4px,#cbd5e1 5px);" title="淡格線紙"></button>
+      </div>
+    </div>
+
+    <textarea id="note-textarea" placeholder="在此隨手記錄想法、會議摘要或草稿...&#10;選取任意段落後，可點擊下方「📌 傳送到白板」直接轉成便條！"></textarea>
+
+    <div class="nb-footer">
+      <div class="nb-meta" id="nb-meta-info">0 字 · 已自動儲存</div>
+      <div style="display:flex;gap:6px;">
+        <button class="nb-mini-btn" id="nb-export-txt" title="匯出此頁為純文字檔">匯出 .txt</button>
+        <button class="btn btn-primary" style="height:28px;font-size:12px;" id="nb-send-to-board" title="將選取文字（或整篇筆記）送到白板">📌 傳送到白板</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 圖片裁切視窗 -->
+  <div class="modal-backdrop" id="crop-modal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>✂️ 修剪圖片</span>
+        <button class="btn" id="crop-close-x">✕</button>
+      </div>
+      <div id="crop-stage">
+        <div id="crop-wrapper">
+          <img id="crop-target-img" alt="裁切預覽" />
+          <div id="crop-box">
+            <div class="crop-handle nw" data-dir="nw"></div>
+            <div class="crop-handle n"  data-dir="n"></div>
+            <div class="crop-handle ne" data-dir="ne"></div>
+            <div class="crop-handle e"  data-dir="e"></div>
+            <div class="crop-handle se" data-dir="se"></div>
+            <div class="crop-handle s"  data-dir="s"></div>
+            <div class="crop-handle sw" data-dir="sw"></div>
+            <div class="crop-handle w"  data-dir="w"></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="btn btn-outline crop-ratio-btn active" data-ratio="free">自由比例</button>
+          <button class="btn btn-outline crop-ratio-btn" data-ratio="1">1 : 1</button>
+          <button class="btn btn-outline crop-ratio-btn" data-ratio="1.333333">4 : 3</button>
+          <button class="btn btn-outline crop-ratio-btn" data-ratio="1.777778">16 : 9</button>
+          <button class="btn" id="crop-reset-btn">重置選區</button>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-outline" id="crop-cancel-btn">取消</button>
+          <button class="btn btn-primary" id="crop-apply-btn">套用裁切</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 通用確認彈窗（避免沙盒封鎖原生 confirm） -->
+  <div class="modal-backdrop" id="confirm-modal">
+    <div class="modal-card small">
+      <div class="modal-header">
+        <span id="confirm-title">確認操作</span>
+      </div>
+      <div class="modal-body" id="confirm-message">確定要執行此操作嗎？</div>
+      <div class="modal-footer" style="justify-content:flex-end;">
+        <button class="btn btn-outline" id="confirm-cancel">取消</button>
+        <button class="btn btn-primary" id="confirm-ok">確定</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast 容器 -->
+  <div id="toast-container"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORAGE_BOARD_KEY = "free_whiteboard_board_v3";
+      const STORAGE_NOTES_KEY = "free_whiteboard_notes_v3";
+
+      const STICKY_COLORS = [
+        { name: "奶油黃", value: "#fef3c7" },
+        { name: "薄荷綠", value: "#dcfce7" },
+        { name: "晴空藍", value: "#dbeafe" },
+        { name: "薰衣草", value: "#f3e8ff" },
+        { name: "蜜桃粉", value: "#fce7f3" },
+        { name: "純淨白", value: "#ffffff" }
+      ];
+
+      const PEN_COLORS = [
+        "#1e293b", "#dc2626", "#2563eb", "#16a34a",
+        "#ea580c", "#9333ea", "#db2777", "#eab308"
+      ];
+
+      // 應用程式狀態
+      const state = {
+        mode: "select", // select | hand | pen | eraser
+        panX: 0,
+        panY: 0,
+        zoom: 1,
+        showGrid: true,
+        items: [],      // { id, type: 'sticky'|'title'|'image', x, y, width, height, zIndex, text?, color?, fontSize?, src?, naturalWidth?, naturalHeight? }
+        strokes: [],    // { id, penType: 'marker'|'highlighter', color, width, points: [{x, y}] }
+        selectedId: null,
+        maxZ: 1,
+        pen: {
+          type: "marker",
+          color: "#1e293b",
+          width: 4
+        },
+        undoStack: [],
+        notebook: {
+          open: false,
+          width: 360,
+          paper: "white", // white | cream | lined
+          activePageId: null,
+          pages: []       // { id, title, content, updatedAt }
+        }
+      };
+
+      // DOM 參照
+      const viewport = document.getElementById("viewport");
+      const canvasWorld = document.getElementById("canvas-world");
+      const itemsLayer = document.getElementById("items-layer");
+      const drawingLayer = document.getElementById("drawing-layer");
+      const emptyHint = document.getElementById("empty-hint");
+      const floatingBar = document.getElementById("item-floating-bar");
+      const penSubbar = document.getElementById("pen-subbar");
+      const zoomControls = document.getElementById("zoom-controls");
+      const zoomSlider = document.getElementById("zoom-slider");
+      const zoomLabel = document.getElementById("zoom-label");
+      const btnUndo = document.getElementById("btn-undo");
+
+      // 筆記簿 DOM
+      const nbSidebar = document.getElementById("notebook-sidebar");
+      const nbResizer = document.getElementById("notebook-resizer");
+      const nbPageSelect = document.getElementById("nb-page-select");
+      const nbTitleInput = document.getElementById("nb-title-input");
+      const nbTextarea = document.getElementById("note-textarea");
+      const nbMetaInfo = document.getElementById("nb-meta-info");
+
+      // 工具函式
+      const uid = () => "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+      const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+
+      function isEditingText(target) {
+        const el = target || document.activeElement;
+        if (!el) return false;
+        const tag = el.tagName;
+        if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return true;
+        if (el.isContentEditable) return true;
+        return false;
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById("toast-container");
+        const el = document.createElement("div");
+        el.className = "toast";
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = "0";
+          el.style.transition = "opacity 0.2s";
+          setTimeout(() => el.remove(), 220);
+        }, 2100);
+      }
+
+      function showConfirm(title, message) {
+        return new Promise((resolve) => {
+          const modal = document.getElementById("confirm-modal");
+          document.getElementById("confirm-title").textContent = title;
+          document.getElementById("confirm-message").textContent = message;
+          modal.classList.add("open");
+
+          const okBtn = document.getElementById("confirm-ok");
+          const cancelBtn = document.getElementById("confirm-cancel");
+
+          const cleanup = (result) => {
+            modal.classList.remove("open");
+            okBtn.removeEventListener("click", onOk);
+            cancelBtn.removeEventListener("click", onCancel);
+            resolve(result);
+          };
+          const onOk = () => cleanup(true);
+          const onCancel = () => cleanup(false);
+
+          okBtn.addEventListener("click", onOk);
+          cancelBtn.addEventListener("click", onCancel);
+        });
+      }
+
+      // 歷史紀錄（復原）
+      function pushUndoSnapshot() {
+        const snap = JSON.stringify({
+          items: state.items,
+          strokes: state.strokes,
+          maxZ: state.maxZ
+        });
+        if (state.undoStack.length && state.undoStack[state.undoStack.length - 1] === snap) return;
+        state.undoStack.push(snap);
+        if (state.undoStack.length > 30) state.undoStack.shift();
+        btnUndo.disabled = state.undoStack.length === 0;
+      }
+
+      function undo() {
+        if (!state.undoStack.length) return;
+        const snap = JSON.parse(state.undoStack.pop());
+        state.items = snap.items || [];
+        state.strokes = snap.strokes || [];
+        state.maxZ = snap.maxZ || 1;
+        if (state.selectedId && !state.items.some(i => i.id === state.selectedId)) {
+          state.selectedId = null;
+        }
+        btnUndo.disabled = state.undoStack.length === 0;
+        renderAll();
+        scheduleSaveBoard();
+        showToast("已復原上一步");
+      }
+
+      // 自動儲存
+      let saveBoardTimer = null;
+      function scheduleSaveBoard() {
+        clearTimeout(saveBoardTimer);
+        saveBoardTimer = setTimeout(() => {
+          try {
+            const payload = {
+              panX: state.panX,
+              panY: state.panY,
+              zoom: state.zoom,
+              showGrid: state.showGrid,
+              items: state.items,
+              strokes: state.strokes,
+              maxZ: state.maxZ
+            };
+            localStorage.setItem(STORAGE_BOARD_KEY, JSON.stringify(payload));
+          } catch (err) {
+            showToast("⚠️ 瀏覽器儲存空間已滿，建議匯出 JSON 備份");
+          }
+        }, 280);
+      }
+
+      let saveNotesTimer = null;
+      function scheduleSaveNotes() {
+        clearTimeout(saveNotesTimer);
+        saveNotesTimer = setTimeout(() => {
+          try {
+            localStorage.setItem(STORAGE_NOTES_KEY, JSON.stringify(state.notebook));
+            updateNotebookMeta();
+          } catch (err) {
+            // ignore
+          }
+        }, 240);
+      }
+
+      // 座標轉換
+      function getVisibleCanvasWidth() {
+        return window.innerWidth - (state.notebook.open ? state.notebook.width : 0);
+      }
+
+      function screenToWorld(clientX, clientY) {
+        const rect = viewport.getBoundingClientRect();
+        return {
+          x: (clientX - rect.left - state.panX) / state.zoom,
+          y: (clientY - rect.top - state.panY) / state.zoom
+        };
+      }
+
+      function getViewportCenterWorld() {
+        const visW = getVisibleCanvasWidth();
+        const visH = window.innerHeight - 54;
+        return {
+          x: (visW / 2 - state.panX) / state.zoom,
+          y: (visH / 2 - state.panY) / state.zoom
+        };
+      }
+
+      // 視角變換
+      function applyTransform() {
+        canvasWorld.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+        const gridStep = 24 * state.zoom;
+        viewport.style.backgroundSize = `${gridStep}px ${gridStep}px`;
+        viewport.style.backgroundPosition = `${state.panX}px ${state.panY}px`;
+
+        const pct = Math.round(state.zoom * 100);
+        zoomSlider.value = clamp(pct, 20, 400);
+        zoomLabel.textContent = `${pct}%`;
+        updateFloatingBarPosition();
+      }
+
+      function setZoomAt(newZoom, anchorClientX, anchorClientY) {
+        const clamped = clamp(newZoom, 0.2, 4.0);
+        const rect = viewport.getBoundingClientRect();
+        const ax = (anchorClientX !== undefined ? anchorClientX : getVisibleCanvasWidth() / 2) - rect.left;
+        const ay = (anchorClientY !== undefined ? anchorClientY : (window.innerHeight - 54) / 2 + 54) - rect.top;
+
+        const worldX = (ax - state.panX) / state.zoom;
+        const worldY = (ay - state.panY) / state.zoom;
+
+        state.zoom = clamped;
+        state.panX = ax - worldX * state.zoom;
+        state.panY = ay - worldY * state.zoom;
+
+        applyTransform();
+        scheduleSaveBoard();
+      }
+
+      function fitContentToView() {
+        const boxes = [];
+        state.items.forEach(it => {
+          boxes.push({ minX: it.x, minY: it.y, maxX: it.x + it.width, maxY: it.y + it.height });
+        });
+        state.strokes.forEach(st => {
+          if (!st.points || !st.points.length) return;
+          let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+          st.points.forEach(p => {
+            if (p.x < minX) minX = p.x;
+            if (p.y < minY) minY = p.y;
+            if (p.x > maxX) maxX = p.x;
+            if (p.y > maxY) maxY = p.y;
+          });
+          const pad = st.width / 2;
+          boxes.push({ minX: minX - pad, minY: minY - pad, maxX: maxX + pad, maxY: maxY + pad });
+        });
+
+        const visW = getVisibleCanvasWidth();
+        const visH = window.innerHeight - 54;
+
+        if (!boxes.length) {
+          state.zoom = 1;
+          state.panX = visW / 2;
+          state.panY = visH / 2;
+          applyTransform();
+          scheduleSaveBoard();
+          return;
+        }
+
+        let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+        boxes.forEach(b => {
+          if (b.minX < minX) minX = b.minX;
+          if (b.minY < minY) minY = b.minY;
+          if (b.maxX > maxX) maxX = b.maxX;
+          if (b.maxY > maxY) maxY = b.maxY;
+        });
+
+        const contentW = Math.max(120, maxX - minX);
+        const contentH = Math.max(120, maxY - minY);
+        const margin = 80;
+        const targetZoom = clamp(
+          Math.min((visW - margin * 2) / contentW, (visH - margin * 2) / contentH),
+          0.25,
+          1.5
+        );
+
+        const cx = (minX + maxX) / 2;
+        const cy = (minY + maxY) / 2;
+
+        state.zoom = targetZoom;
+        state.panX = visW / 2 - cx * state.zoom;
+        state.panY = visH / 2 - cy * state.zoom;
+        applyTransform();
+        scheduleSaveBoard();
+      }
+
+      // 工具模式切換
+      function setMode(newMode) {
+        state.mode = newMode;
+        document.getElementById("tool-select").classList.toggle("active", newMode === "select");
+        document.getElementById("tool-hand").classList.toggle("active", newMode === "hand");
+        document.getElementById("tool-pen").classList.toggle("active", newMode === "pen");
+        document.getElementById("tool-eraser").classList.toggle("active", newMode === "eraser");
+
+        viewport.classList.remove("mode-hand", "mode-pen", "mode-eraser");
+        if (newMode === "hand") viewport.classList.add("mode-hand");
+        if (newMode === "pen") viewport.classList.add("mode-pen");
+        if (newMode === "eraser") viewport.classList.add("mode-eraser");
+
+        penSubbar.classList.toggle("visible", newMode === "pen");
+        if (newMode !== "select") {
+          selectItem(null);
+        }
+      }
+
+      function focusItemEditor(itemId) {
+        const el = itemsLayer.querySelector(`.wb-item[data-id="${itemId}"] .item-text`);
+        if (!el) return;
+        el.contentEditable = "true";
+        el.focus();
+      }
+
+      // 新增白板物件
+      function createStickyItem(text = "", pos = null, color = "#fef3c7", autoFocus = false) {
+        pushUndoSnapshot();
+        const center = pos || getViewportCenterWorld();
+        const offset = (state.items.length % 5) * 14;
+        const item = {
+          id: uid(),
+          type: "sticky",
+          x: Math.round(center.x - 110 + offset),
+          y: Math.round(center.y - 80 + offset),
+          width: 220,
+          height: 160,
+          zIndex: ++state.maxZ,
+          text,
+          color,
+          fontSize: 15
+        };
+        state.items.push(item);
+        renderItems();
+        selectItem(item.id);
+        scheduleSaveBoard();
+        if (autoFocus) focusItemEditor(item.id);
+        return item;
+      }
+
+      function createTitleItem(text = "", pos = null, autoFocus = false) {
+        pushUndoSnapshot();
+        const center = pos || getViewportCenterWorld();
+        const item = {
+          id: uid(),
+          type: "title",
+          x: Math.round(center.x - 140),
+          y: Math.round(center.y - 32),
+          width: 280,
+          height: 64,
+          zIndex: ++state.maxZ,
+          text,
+          color: "transparent",
+          fontSize: 26
+        };
+        state.items.push(item);
+        renderItems();
+        selectItem(item.id);
+        scheduleSaveBoard();
+        if (autoFocus) focusItemEditor(item.id);
+        return item;
+      }
+
+      function createImageItemFromDataUrl(dataUrl, pos = null, cascadeIdx = 0) {
+        const img = new Image();
+        img.onload = () => {
+          pushUndoSnapshot();
+          const nw = img.naturalWidth || 300;
+          const nh = img.naturalHeight || 200;
+          const maxInitW = 360;
+          const scale = nw > maxInitW ? maxInitW / nw : 1;
+          const w = Math.max(80, Math.round(nw * scale));
+          const h = Math.max(60, Math.round(nh * scale));
+
+          const center = pos || getViewportCenterWorld();
+          const offset = cascadeIdx * 22;
+          const item = {
+            id: uid(),
+            type: "image",
+            x: Math.round(center.x - w / 2 + offset),
+            y: Math.round(center.y - h / 2 + offset),
+            width: w,
+            height: h,
+            zIndex: ++state.maxZ,
+            src: dataUrl,
+            naturalWidth: nw,
+            naturalHeight: nh
+          };
+          state.items.push(item);
+          renderItems();
+          selectItem(item.id);
+          scheduleSaveBoard();
+        };
+        img.src = dataUrl;
+      }
+
+      function handleImageFiles(fileList, dropPos = null) {
+        let idx = 0;
+        Array.from(fileList).forEach(file => {
+          if (!file.type || !file.type.startsWith("image/")) return;
+          const currentIdx = idx++;
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            createImageItemFromDataUrl(ev.target.result, dropPos, currentIdx);
+          };
+          reader.readAsDataURL(file);
+        });
+      }
+
+      // 選取與圖層置頂
+      function selectItem(id) {
+        state.selectedId = id;
+        if (id) {
+          const item = state.items.find(i => i.id === id);
+          if (item && item.zIndex < state.maxZ) {
+            item.zIndex = ++state.maxZ;
+            scheduleSaveBoard();
+          }
+        }
+        document.querySelectorAll(".wb-item").forEach(el => {
+          const isSel = el.dataset.id === id;
+          el.classList.toggle("selected", isSel);
+          if (isSel && id) {
+            const it = state.items.find(i => i.id === id);
+            if (it) el.style.zIndex = it.zIndex;
+          }
+        });
+        renderFloatingBar();
+      }
+
+      // 渲染白板物件
+      function renderItems() {
+        itemsLayer.innerHTML = "";
+        state.items.forEach(item => {
+          const el = document.createElement("div");
+          el.className = `wb-item ${item.type}` + (item.id === state.selectedId ? " selected" : "");
+          el.dataset.id = item.id;
+          el.style.left = `${item.x}px`;
+          el.style.top = `${item.y}px`;
+          el.style.width = `${item.width}px`;
+          el.style.height = `${item.height}px`;
+          el.style.zIndex = item.zIndex;
+
+          if (item.type === "sticky" || item.type === "title") {
+            el.style.backgroundColor = item.color || (item.type === "sticky" ? "#fef3c7" : "transparent");
+
+            const strip = document.createElement("div");
+            strip.className = "item-drag-strip";
+            el.appendChild(strip);
+
+            const textEl = document.createElement("div");
+            textEl.className = "item-text";
+            textEl.style.fontSize = `${item.fontSize || (item.type === "title" ? 26 : 15)}px`;
+            textEl.dataset.placeholder = item.type === "title" ? "雙擊輸入標題..." : "雙擊輸入便條內容...";
+            textEl.textContent = item.text || "";
+
+            textEl.addEventListener("dblclick", (e) => {
+              e.stopPropagation();
+              if (state.mode !== "select") return;
+              textEl.contentEditable = "true";
+              textEl.focus();
+              const range = document.createRange();
+              range.selectNodeContents(textEl);
+              range.collapse(false);
+              const sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+            });
+
+            textEl.addEventListener("blur", () => {
+              textEl.contentEditable = "false";
+              const newVal = textEl.innerText;
+              if (newVal !== item.text) {
+                pushUndoSnapshot();
+                item.text = newVal;
+                scheduleSaveBoard();
+              }
+            });
+
+            el.appendChild(textEl);
+          } else if (item.type === "image") {
+            const img = document.createElement("img");
+            img.src = item.src;
+            img.alt = "白板圖片";
+            el.appendChild(img);
+
+            el.addEventListener("dblclick", (e) => {
+              e.stopPropagation();
+              if (state.mode === "select") openCropModal(item);
+            });
+          }
+
+          // 四角縮放控制點
+          ["nw", "ne", "sw", "se"].forEach(dir => {
+            const h = document.createElement("div");
+            h.className = `resize-handle ${dir}`;
+            h.dataset.dir = dir;
+            el.appendChild(h);
+          });
+
+          attachItemPointerEvents(el, item);
+          itemsLayer.appendChild(el);
+        });
+
+        updateEmptyHint();
+        renderFloatingBar();
+      }
+
+      function updateEmptyHint() {
+        const hasContent = state.items.length > 0 || state.strokes.length > 0;
+        emptyHint.classList.toggle("hidden", hasContent);
+      }
+
+      // 物件拖曳與縮放互動
+      function attachItemPointerEvents(el, item) {
+        el.addEventListener("pointerdown", (e) => {
+          if (state.mode !== "select") return;
+          if (e.button !== 0 && e.pointerType === "mouse") return;
+
+          const textEl = el.querySelector(".item-text");
+          if (textEl && textEl.isContentEditable) {
+            e.stopPropagation();
+            return;
+          }
+
+          e.stopPropagation();
+          selectItem(item.id);
+
+          const handle = e.target.closest(".resize-handle");
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const origX = item.x;
+          const origY = item.y;
+          const origW = item.width;
+          const origH = item.height;
+          let moved = false;
+
+          if (handle) {
+            const dir = handle.dataset.dir;
+            const aspect = origW / Math.max(1, origH);
+
+            const onMove = (ev) => {
+              const dx = (ev.clientX - startX) / state.zoom;
+              const dy = (ev.clientY - startY) / state.zoom;
+              if (!moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+                pushUndoSnapshot();
+                moved = true;
+              }
+
+              let newX = origX;
+              let newY = origY;
+              let newW = origW;
+              let newH = origH;
+
+              if (dir.includes("e")) newW = Math.max(80, origW + dx);
+              if (dir.includes("s")) newH = Math.max(44, origH + dy);
+              if (dir.includes("w")) {
+                newW = Math.max(80, origW - dx);
+                newX = origX + (origW - newW);
+              }
+              if (dir.includes("n")) {
+                newH = Math.max(44, origH - dy);
+                newY = origY + (origH - newH);
+              }
+
+              // 圖片預設等比例縮放（按住 Shift 解除）
+              if (item.type === "image" && !ev.shiftKey) {
+                newH = Math.max(50, Math.round(newW / aspect));
+                if (dir.includes("n")) {
+                  newY = origY + (origH - newH);
+                }
+              }
+
+              item.x = Math.round(newX);
+              item.y = Math.round(newY);
+              item.width = Math.round(newW);
+              item.height = Math.round(newH);
+
+              el.style.left = `${item.x}px`;
+              el.style.top = `${item.y}px`;
+              el.style.width = `${item.width}px`;
+              el.style.height = `${item.height}px`;
+              updateFloatingBarPosition();
+            };
+
+            const onUp = () => {
+              window.removeEventListener("pointermove", onMove);
+              window.removeEventListener("pointerup", onUp);
+              if (moved) scheduleSaveBoard();
+            };
+
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onUp);
+          } else {
+            const onMove = (ev) => {
+              const dx = (ev.clientX - startX) / state.zoom;
+              const dy = (ev.clientY - startY) / state.zoom;
+              if (!moved && (Math.abs(dx) > 2 || Math.abs(dy) > 2)) {
+                pushUndoSnapshot();
+                moved = true;
+              }
+              item.x = Math.round(origX + dx);
+              item.y = Math.round(origY + dy);
+              el.style.left = `${item.x}px`;
+              el.style.top = `${item.y}px`;
+              updateFloatingBarPosition();
+            };
+
+            const onUp = () => {
+              window.removeEventListener("pointermove", onMove);
+              window.removeEventListener("pointerup", onUp);
+              if (moved) scheduleSaveBoard();
+            };
+
+            window.addEventListener("pointermove", onMove);
+            window.addEventListener("pointerup", onUp);
+          }
+        });
+      }
+
+      // 浮動操作列
+      function renderFloatingBar() {
+        const item = state.items.find(i => i.id === state.selectedId);
+        if (!item || state.mode !== "select") {
+          floatingBar.classList.remove("visible");
+          return;
+        }
+
+        floatingBar.innerHTML = "";
+
+        if (item.type === "sticky" || item.type === "title") {
+          STICKY_COLORS.forEach(c => {
+            const sw = document.createElement("button");
+            sw.className = "fb-swatch";
+            sw.style.background = c.value;
+            sw.title = c.name;
+            sw.onclick = () => {
+              pushUndoSnapshot();
+              item.color = c.value;
+              renderItems();
+              scheduleSaveBoard();
+            };
+            floatingBar.appendChild(sw);
+          });
+
+          if (item.type === "title") {
+            const trBtn = document.createElement("button");
+            trBtn.className = "fb-btn";
+            trBtn.textContent = "透明";
+            trBtn.onclick = () => {
+              pushUndoSnapshot();
+              item.color = "transparent";
+              renderItems();
+              scheduleSaveBoard();
+            };
+            floatingBar.appendChild(trBtn);
+          }
+
+          floatingBar.appendChild(makeDivider());
+
+          const fontDown = document.createElement("button");
+          fontDown.className = "fb-btn";
+          fontDown.textContent = "A-";
+          fontDown.title = "縮小字體";
+          fontDown.onclick = () => {
+            pushUndoSnapshot();
+            item.fontSize = Math.max(12, (item.fontSize || 15) - 2);
+            renderItems();
+            scheduleSaveBoard();
+          };
+          floatingBar.appendChild(fontDown);
+
+          const fontUp = document.createElement("button");
+          fontUp.className = "fb-btn";
+          fontUp.textContent = "A+";
+          fontUp.title = "放大字體";
+          fontUp.onclick = () => {
+            pushUndoSnapshot();
+            item.fontSize = Math.min(56, (item.fontSize || 15) + 2);
+            renderItems();
+            scheduleSaveBoard();
+          };
+          floatingBar.appendChild(fontUp);
+
+          floatingBar.appendChild(makeDivider());
+
+          const toNoteBtn = document.createElement("button");
+          toNoteBtn.className = "fb-btn";
+          toNoteBtn.textContent = "📥 收入筆記";
+          toNoteBtn.title = "將此文字追加到右側筆記簿";
+          toNoteBtn.onclick = () => sendItemTextToNotebook(item);
+          floatingBar.appendChild(toNoteBtn);
+        } else if (item.type === "image") {
+          const cropBtn = document.createElement("button");
+          cropBtn.className = "fb-btn";
+          cropBtn.textContent = "✂️ 裁切";
+          cropBtn.onclick = () => openCropModal(item);
+          floatingBar.appendChild(cropBtn);
+
+          floatingBar.appendChild(makeDivider());
+
+          const scaleDown = document.createElement("button");
+          scaleDown.className = "fb-btn";
+          scaleDown.textContent = "－";
+          scaleDown.title = "縮小 15%";
+          scaleDown.onclick = () => scaleImageItem(item, 0.85);
+          floatingBar.appendChild(scaleDown);
+
+          const scaleUp = document.createElement("button");
+          scaleUp.className = "fb-btn";
+          scaleUp.textContent = "＋";
+          scaleUp.title = "放大 15%";
+          scaleUp.onclick = () => scaleImageItem(item, 1.15);
+          floatingBar.appendChild(scaleUp);
+
+          const origBtn = document.createElement("button");
+          origBtn.className = "fb-btn";
+          origBtn.textContent = "原始比例";
+          origBtn.title = "恢復圖片原始像素尺寸與比例";
+          origBtn.onclick = () => {
+            pushUndoSnapshot();
+            const nw = item.naturalWidth || item.width;
+            const nh = item.naturalHeight || item.height;
+            item.width = nw;
+            item.height = nh;
+            renderItems();
+            scheduleSaveBoard();
+            showToast(`已恢復原始尺寸 (${nw}×${nh})`);
+          };
+          floatingBar.appendChild(origBtn);
+        }
+
+        floatingBar.appendChild(makeDivider());
+
+        const toFront = document.createElement("button");
+        toFront.className = "fb-btn";
+        toFront.textContent = "置頂";
+        toFront.onclick = () => {
+          pushUndoSnapshot();
+          item.zIndex = ++state.maxZ;
+          renderItems();
+          scheduleSaveBoard();
+        };
+        floatingBar.appendChild(toFront);
+
+        const toBack = document.createElement("button");
+        toBack.className = "fb-btn";
+        toBack.textContent = "置底";
+        toBack.onclick = () => {
+          pushUndoSnapshot();
+          const minZ = state.items.reduce((m, i) => Math.min(m, i.zIndex), 1);
+          item.zIndex = minZ - 1;
+          renderItems();
+          scheduleSaveBoard();
+        };
+        floatingBar.appendChild(toBack);
+
+        const dupBtn = document.createElement("button");
+        dupBtn.className = "fb-btn";
+        dupBtn.textContent = "複製";
+        dupBtn.onclick = () => {
+          pushUndoSnapshot();
+          const copy = JSON.parse(JSON.stringify(item));
+          copy.id = uid();
+          copy.x += 24;
+          copy.y += 24;
+          copy.zIndex = ++state.maxZ;
+          state.items.push(copy);
+          renderItems();
+          selectItem(copy.id);
+          scheduleSaveBoard();
+        };
+        floatingBar.appendChild(dupBtn);
+
+        const delBtn = document.createElement("button");
+        delBtn.className = "fb-btn danger";
+        delBtn.textContent = "刪除";
+        delBtn.onclick = () => deleteSelectedItem();
+        floatingBar.appendChild(delBtn);
+
+        floatingBar.classList.add("visible");
+        updateFloatingBarPosition();
+      }
+
+      function makeDivider() {
+        const d = document.createElement("div");
+        d.className = "divider-v";
+        return d;
+      }
+
+      function scaleImageItem(item, factor) {
+        pushUndoSnapshot();
+        const cx = item.x + item.width / 2;
+        const cy = item.y + item.height / 2;
+        const newW = clamp(Math.round(item.width * factor), 60, 2400);
+        const aspect = item.width / Math.max(1, item.height);
+        const newH = Math.max(45, Math.round(newW / aspect));
+        item.width = newW;
+        item.height = newH;
+        item.x = Math.round(cx - newW / 2);
+        item.y = Math.round(cy - newH / 2);
+        renderItems();
+        scheduleSaveBoard();
+      }
+
+      function deleteSelectedItem() {
+        if (!state.selectedId) return;
+        pushUndoSnapshot();
+        state.items = state.items.filter(i => i.id !== state.selectedId);
+        state.selectedId = null;
+        renderItems();
+        scheduleSaveBoard();
+      }
+
+      function updateFloatingBarPosition() {
+        if (!floatingBar.classList.contains("visible")) return;
+        const item = state.items.find(i => i.id === state.selectedId);
+        if (!item) return;
+
+        const rect = viewport.getBoundingClientRect();
+        const screenLeft = rect.left + state.panX + item.x * state.zoom;
+        const screenTop = rect.top + state.panY + item.y * state.zoom;
+        const screenWidth = item.width * state.zoom;
+        const screenHeight = item.height * state.zoom;
+
+        const barW = floatingBar.offsetWidth || 320;
+        const barH = floatingBar.offsetHeight || 40;
+        const maxRight = getVisibleCanvasWidth() - 12;
+
+        let left = screenLeft + screenWidth / 2 - barW / 2;
+        left = clamp(left, 12, Math.max(12, maxRight - barW));
+
+        let top = screenTop - barH - 10;
+        if (top < 64) {
+          top = screenTop + screenHeight + 10;
+        }
+        top = clamp(top, 64, window.innerHeight - barH - 64);
+
+        floatingBar.style.left = `${Math.round(left)}px`;
+        floatingBar.style.top = `${Math.round(top)}px`;
+      }
+
+      // 向量記號筆與橡皮擦
+      function buildSmoothPathD(points) {
+        if (!points || !points.length) return "";
+        if (points.length === 1) {
+          const p = points[0];
+          return `M ${p.x} ${p.y} L ${p.x + 0.1} ${p.y}`;
+        }
+        let d = `M ${points[0].x.toFixed(1)} ${points[0].y.toFixed(1)}`;
+        for (let i = 1; i < points.length - 1; i++) {
+          const midX = (points[i].x + points[i + 1].x) / 2;
+          const midY = (points[i].y + points[i + 1].y) / 2;
+          d += ` Q ${points[i].x.toFixed(1)} ${points[i].y.toFixed(1)} ${midX.toFixed(1)} ${midY.toFixed(1)}`;
+        }
+        const last = points[points.length - 1];
+        d += ` L ${last.x.toFixed(1)} ${last.y.toFixed(1)}`;
+        return d;
+      }
+
+      function renderStrokes() {
+        drawingLayer.innerHTML = "";
+        state.strokes.forEach(st => {
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("class", `stroke-group ${st.penType}`);
+          g.dataset.strokeId = st.id;
+
+          const d = buildSmoothPathD(st.points);
+
+          const visPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          visPath.setAttribute("d", d);
+          visPath.setAttribute("fill", "none");
+          visPath.setAttribute("stroke", st.color);
+          visPath.setAttribute("stroke-width", st.width);
+          visPath.setAttribute("stroke-linecap", "round");
+          visPath.setAttribute("stroke-linejoin", "round");
+          if (st.penType === "highlighter") {
+            visPath.setAttribute("stroke-opacity", "0.38");
+          }
+
+          const hitPath = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          hitPath.setAttribute("d", d);
+          hitPath.setAttribute("class", "stroke-hit");
+          hitPath.setAttribute("stroke-width", Math.max(st.width + 14, 18));
+
+          g.appendChild(visPath);
+          g.appendChild(hitPath);
+          drawingLayer.appendChild(g);
+        });
+        updateEmptyHint();
+      }
+
+      function eraseStrokesNearPoint(worldPt) {
+        const radius = 14 / state.zoom;
+        const beforeCount = state.strokes.length;
+        state.strokes = state.strokes.filter(st => {
+          const hitRadius = radius + (st.width || 4) / 2;
+          const hitR2 = hitRadius * hitRadius;
+          for (let i = 0; i < st.points.length; i++) {
+            const p = st.points[i];
+            const dx = p.x - worldPt.x;
+            const dy = p.y - worldPt.y;
+            if (dx * dx + dy * dy <= hitR2) return false;
+          }
+          return true;
+        });
+        if (state.strokes.length !== beforeCount) {
+          renderStrokes();
+          return true;
+        }
+        return false;
+      }
+
+      // 畫布指標互動（平移、繪圖、橡皮擦、雙指縮放）
+      let spaceHeld = false;
+      const activePointers = new Map();
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1;
+
+      viewport.addEventListener("pointerdown", (e) => {
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        // 雙指觸控縮放啟動
+        if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          pinchStartZoom = state.zoom;
+          return;
+        }
+
+        // 抓手模式、中鍵、或按住空白鍵平移
+        if (state.mode === "hand" || e.button === 1 || spaceHeld) {
+          viewport.classList.add("panning");
+          const startX = e.clientX;
+          const startY = e.clientY;
+          const origPanX = state.panX;
+          const origPanY = state.panY;
+
+          const onMove = (ev) => {
+            if (activePointers.size >= 2) return;
+            state.panX = origPanX + (ev.clientX - startX);
+            state.panY = origPanY + (ev.clientY - startY);
+            applyTransform();
+          };
+          const onUp = () => {
+            viewport.classList.remove("panning");
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            scheduleSaveBoard();
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+          return;
+        }
+
+        // 記號筆繪圖
+        if (state.mode === "pen" && e.button === 0) {
+          pushUndoSnapshot();
+          const pt = screenToWorld(e.clientX, e.clientY);
+          const stroke = {
+            id: uid(),
+            penType: state.pen.type,
+            color: state.pen.color,
+            width: state.pen.width,
+            points: [pt]
+          };
+          state.strokes.push(stroke);
+          renderStrokes();
+
+          const onMove = (ev) => {
+            const nextPt = screenToWorld(ev.clientX, ev.clientY);
+            const last = stroke.points[stroke.points.length - 1];
+            if (Math.hypot(nextPt.x - last.x, nextPt.y - last.y) >= 1.5 / state.zoom) {
+              stroke.points.push(nextPt);
+              renderStrokes();
+            }
+          };
+          const onUp = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            scheduleSaveBoard();
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+          return;
+        }
+
+        // 橡皮擦
+        if (state.mode === "eraser" && e.button === 0) {
+          let erasedAny = false;
+          const snapshotBeforeErase = JSON.stringify({
+            items: state.items,
+            strokes: state.strokes,
+            maxZ: state.maxZ
+          });
+
+          if (eraseStrokesNearPoint(screenToWorld(e.clientX, e.clientY))) {
+            erasedAny = true;
+          }
+
+          const onMove = (ev) => {
+            if (eraseStrokesNearPoint(screenToWorld(ev.clientX, ev.clientY))) {
+              erasedAny = true;
+            }
+          };
+          const onUp = () => {
+            window.removeEventListener("pointermove", onMove);
+            window.removeEventListener("pointerup", onUp);
+            if (erasedAny) {
+              state.undoStack.push(snapshotBeforeErase);
+              if (state.undoStack.length > 30) state.undoStack.shift();
+              btnUndo.disabled = false;
+              scheduleSaveBoard();
+            }
+          };
+          window.addEventListener("pointermove", onMove);
+          window.addEventListener("pointerup", onUp);
+          return;
+        }
+
+        // 選取模式下點擊空白處取消選取
+        if (state.mode === "select" && e.button === 0) {
+          selectItem(null);
+        }
+      });
+
+      viewport.addEventListener("pointermove", (e) => {
+        if (!activePointers.has(e.pointerId)) return;
+        activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+
+        if (activePointers.size === 2 && pinchStartDist > 0) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y);
+          const midX = (pts[0].x + pts[1].x) / 2;
+          const midY = (pts[0].y + pts[1].y) / 2;
+          setZoomAt(pinchStartZoom * (dist / pinchStartDist), midX, midY);
+        }
+      });
+
+      const removePointer = (e) => {
+        activePointers.delete(e.pointerId);
+        if (activePointers.size < 2) pinchStartDist = 0;
+      };
+      viewport.addEventListener("pointerup", removePointer);
+      viewport.addEventListener("pointercancel", removePointer);
+
+      // 滾輪游標中心縮放
+      viewport.addEventListener("wheel", (e) => {
+        e.preventDefault();
+        const factor = e.deltaY < 0 ? 1.09 : 0.91;
+        setZoomAt(state.zoom * factor, e.clientX, e.clientY);
+      }, { passive: false });
+
+      // 桌面拖曳圖片匯入
+      viewport.addEventListener("dragover", (e) => {
+        e.preventDefault();
+      });
+      viewport.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files.length) {
+          const dropWorld = screenToWorld(e.clientX, e.clientY);
+          handleImageFiles(e.dataTransfer.files, dropWorld);
+        }
+      });
+
+      // 全域剪貼簿貼上（嚴格排除輸入框內貼上）
+      window.addEventListener("paste", (e) => {
+        if (isEditingText(e.target)) return;
+        const cd = e.clipboardData;
+        if (!cd) return;
+
+        const items = Array.from(cd.items || []);
+        const imageItems = items.filter(it => it.type.startsWith("image/"));
+        if (imageItems.length > 0) {
+          e.preventDefault();
+          imageItems.forEach((it, idx) => {
+            const file = it.getAsFile();
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = (ev) => createImageItemFromDataUrl(ev.target.result, null, idx);
+            reader.readAsDataURL(file);
+          });
+          showToast("已貼上剪貼簿圖片");
+          return;
+        }
+
+        const plainText = cd.getData("text/plain");
+        if (plainText && plainText.trim()) {
+          e.preventDefault();
+          createStickyItem(plainText.trim());
+          showToast("已將剪貼簿文字貼上為便條");
+        }
+      });
+
+      // 圖片裁切器
+      const cropModal = document.getElementById("crop-modal");
+      const cropImg = document.getElementById("crop-target-img");
+      const cropBox = document.getElementById("crop-box");
+      let croppingItem = null;
+      let cropRect = { x: 0, y: 0, w: 100, h: 100 };
+      let cropAspect = null;
+
+      function openCropModal(item) {
+        croppingItem = item;
+        cropAspect = null;
+        document.querySelectorAll(".crop-ratio-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.ratio === "free");
+        });
+
+        cropImg.onload = () => {
+          const w = cropImg.clientWidth;
+          const h = cropImg.clientHeight;
+          cropRect = {
+            x: Math.round(w * 0.08),
+            y: Math.round(h * 0.08),
+            w: Math.round(w * 0.84),
+            h: Math.round(h * 0.84)
+          };
+          renderCropBox();
+        };
+        cropImg.src = item.src;
+        cropModal.classList.add("open");
+      }
+
+      function renderCropBox() {
+        cropBox.style.left = `${cropRect.x}px`;
+        cropBox.style.top = `${cropRect.y}px`;
+        cropBox.style.width = `${cropRect.w}px`;
+        cropBox.style.height = `${cropRect.h}px`;
+      }
+
+      document.querySelectorAll(".crop-ratio-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".crop-ratio-btn").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const val = btn.dataset.ratio;
+          cropAspect = val === "free" ? null : parseFloat(val);
+          if (cropAspect) {
+            const maxW = cropImg.clientWidth;
+            const maxH = cropImg.clientHeight;
+            let w = cropRect.w;
+            let h = Math.round(w / cropAspect);
+            if (h > maxH) {
+              h = maxH;
+              w = Math.round(h * cropAspect);
+            }
+            cropRect.x = clamp(cropRect.x, 0, Math.max(0, maxW - w));
+            cropRect.y = clamp(cropRect.y, 0, Math.max(0, maxH - h));
+            cropRect.w = w;
+            cropRect.h = h;
+            renderCropBox();
+          }
+        });
+      });
+
+      document.getElementById("crop-reset-btn").addEventListener("click", () => {
+        cropRect = { x: 0, y: 0, w: cropImg.clientWidth, h: cropImg.clientHeight };
+        renderCropBox();
+      });
+
+      cropBox.addEventListener("pointerdown", (e) => {
+        e.stopPropagation();
+        const handle = e.target.closest(".crop-handle");
+        const startX = e.clientX;
+        const startY = e.clientY;
+        const orig = { ...cropRect };
+        const maxW = cropImg.clientWidth;
+        const maxH = cropImg.clientHeight;
+
+        const onMove = (ev) => {
+          const dx = ev.clientX - startX;
+          const dy = ev.clientY - startY;
+
+          if (!handle) {
+            cropRect.x = clamp(orig.x + dx, 0, maxW - orig.w);
+            cropRect.y = clamp(orig.y + dy, 0, maxH - orig.h);
+            renderCropBox();
+            return;
+          }
+
+          const dir = handle.dataset.dir;
+          let { x, y, w, h } = orig;
+
+          if (dir.includes("e")) w = clamp(orig.w + dx, 24, maxW - orig.x);
+          if (dir.includes("s")) h = clamp(orig.h + dy, 24, maxH - orig.y);
+          if (dir.includes("w")) {
+            const nx = clamp(orig.x + dx, 0, orig.x + orig.w - 24);
+            w = orig.w + (orig.x - nx);
+            x = nx;
+          }
+          if (dir.includes("n")) {
+            const ny = clamp(orig.y + dy, 0, orig.y + orig.h - 24);
+            h = orig.h + (orig.y - ny);
+            y = ny;
+          }
+
+          if (cropAspect) {
+            if (dir === "n" || dir === "s") {
+              w = clamp(Math.round(h * cropAspect), 24, maxW - x);
+              h = Math.round(w / cropAspect);
+            } else {
+              h = clamp(Math.round(w / cropAspect), 24, maxH - y);
+              w = Math.round(h * cropAspect);
+            }
+          }
+
+          cropRect = { x: Math.round(x), y: Math.round(y), w: Math.round(w), h: Math.round(h) };
+          renderCropBox();
+        };
+
+        const onUp = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+        };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+      });
+
+      document.getElementById("crop-apply-btn").addEventListener("click", () => {
+        if (!croppingItem) return;
+        const dispW = cropImg.clientWidth || 1;
+        const dispH = cropImg.clientHeight || 1;
+        const natW = cropImg.naturalWidth || dispW;
+        const natH = cropImg.naturalHeight || dispH;
+
+        const scaleX = natW / dispW;
+        const scaleY = natH / dispH;
+
+        const sx = Math.max(0, Math.round(cropRect.x * scaleX));
+        const sy = Math.max(0, Math.round(cropRect.y * scaleY));
+        const sw = Math.max(1, Math.round(cropRect.w * scaleX));
+        const sh = Math.max(1, Math.round(cropRect.h * scaleY));
+
+        const off = document.createElement("canvas");
+        off.width = sw;
+        off.height = sh;
+        const ctx = off.getContext("2d");
+        ctx.drawImage(cropImg, sx, sy, sw, sh, 0, 0, sw, sh);
+
+        pushUndoSnapshot();
+        croppingItem.src = off.toDataURL("image/png");
+        croppingItem.naturalWidth = sw;
+        croppingItem.naturalHeight = sh;
+        croppingItem.height = Math.max(45, Math.round(croppingItem.width * (sh / sw)));
+
+        cropModal.classList.remove("open");
+        croppingItem = null;
+        renderItems();
+        scheduleSaveBoard();
+        showToast("已完成圖片修剪");
+      });
+
+      const closeCropModal = () => {
+        cropModal.classList.remove("open");
+        croppingItem = null;
+      };
+      document.getElementById("crop-cancel-btn").addEventListener("click", closeCropModal);
+      document.getElementById("crop-close-x").addEventListener("click", closeCropModal);
+
+      // 側欄筆記簿邏輯
+      function ensureNotebookPage() {
+        if (!state.notebook.pages.length) {
+          const first = {
+            id: uid(),
+            title: "隨手筆記 #1",
+            content: "",
+            updatedAt: new Date().toLocaleTimeString("zh-Hant", { hour: "2-digit", minute: "2-digit" })
+          };
+          state.notebook.pages.push(first);
+          state.notebook.activePageId = first.id;
+        }
+        if (!state.notebook.pages.some(p => p.id === state.notebook.activePageId)) {
+          state.notebook.activePageId = state.notebook.pages[0].id;
+        }
+      }
+
+      function getActiveNotePage() {
+        ensureNotebookPage();
+        return state.notebook.pages.find(p => p.id === state.notebook.activePageId);
+      }
+
+      function applyNotebookLayout() {
+        const isOpen = state.notebook.open;
+        nbSidebar.classList.toggle("open", isOpen);
+        nbSidebar.style.width = `${state.notebook.width}px`;
+        document.getElementById("btn-toggle-notebook").classList.toggle("active", isOpen);
+
+        const rightOffset = isOpen ? state.notebook.width + 16 : 16;
+        zoomControls.style.right = `${rightOffset}px`;
+        emptyHint.style.left = `calc(50% - ${isOpen ? state.notebook.width / 2 : 0}px)`;
+        updateFloatingBarPosition();
+      }
+
+      function renderNotebook() {
+        const page = getActiveNotePage();
+        nbPageSelect.innerHTML = "";
+        state.notebook.pages.forEach(p => {
+          const opt = document.createElement("option");
+          opt.value = p.id;
+          opt.textContent = p.title || "未命名筆記";
+          opt.selected = p.id === page.id;
+          nbPageSelect.appendChild(opt);
+        });
+
+        nbTitleInput.value = page.title || "";
+        nbTextarea.value = page.content || "";
+
+        nbTextarea.classList.remove("paper-cream", "paper-lined");
+        if (state.notebook.paper === "cream") nbTextarea.classList.add("paper-cream");
+        if (state.notebook.paper === "lined") nbTextarea.classList.add("paper-lined");
+
+        document.querySelectorAll(".paper-dot").forEach(dot => {
+          dot.classList.toggle("active", dot.dataset.paper === state.notebook.paper);
+        });
+
+        updateNotebookMeta();
+        applyNotebookLayout();
+      }
+
+      function updateNotebookMeta() {
+        const page = getActiveNotePage();
+        const len = (page.content || "").length;
+        nbMetaInfo.textContent = `${len} 字 · 更新於 ${page.updatedAt || "剛剛"}`;
+      }
+
+      function sendItemTextToNotebook(item) {
+        const txt = (item.text || "").trim();
+        if (!txt) {
+          showToast("此卡片目前沒有文字內容");
+          return;
+        }
+        state.notebook.open = true;
+        const page = getActiveNotePage();
+        const prefix = page.content && !page.content.endsWith("\n") ? "\n\n" : "";
+        page.content = (page.content || "") + prefix + txt;
+        page.updatedAt = new Date().toLocaleTimeString("zh-Hant", { hour: "2-digit", minute: "2-digit" });
+        renderNotebook();
+        nbTextarea.scrollTop = nbTextarea.scrollHeight;
+        scheduleSaveNotes();
+        showToast("已將文字收入筆記簿");
+      }
+
+      // 筆記簿拖曳調整寬度
+      nbResizer.addEventListener("pointerdown", (e) => {
+        e.preventDefault();
+        const startX = e.clientX;
+        const origW = state.notebook.width;
+        const onMove = (ev) => {
+          const nextW = clamp(origW + (startX - ev.clientX), 280, Math.min(640, window.innerWidth - 140));
+          state.notebook.width = Math.round(nextW);
+          applyNotebookLayout();
+        };
+        const onUp = () => {
+          window.removeEventListener("pointermove", onMove);
+          window.removeEventListener("pointerup", onUp);
+          scheduleSaveNotes();
+        };
+        window.addEventListener("pointermove", onMove);
+        window.addEventListener("pointerup", onUp);
+      });
+
+      nbPageSelect.addEventListener("change", () => {
+        state.notebook.activePageId = nbPageSelect.value;
+        renderNotebook();
+        scheduleSaveNotes();
+      });
+
+      document.getElementById("nb-new-page").addEventListener("click", () => {
+        const idx = state.notebook.pages.length + 1;
+        const page = {
+          id: uid(),
+          title: `隨手筆記 #${idx}`,
+          content: "",
+          updatedAt: new Date().toLocaleTimeString("zh-Hant", { hour: "2-digit", minute: "2-digit" })
+        };
+        state.notebook.pages.push(page);
+        state.notebook.activePageId = page.id;
+        renderNotebook();
+        scheduleSaveNotes();
+        nbTitleInput.focus();
+      });
+
+      document.getElementById("nb-del-page").addEventListener("click", async () => {
+        const page = getActiveNotePage();
+        if (page.content && page.content.trim()) {
+          const ok = await showConfirm("刪除筆記頁面", `確定要刪除「${page.title || "此筆記"}」嗎？`);
+          if (!ok) return;
+        }
+        state.notebook.pages = state.notebook.pages.filter(p => p.id !== page.id);
+        ensureNotebookPage();
+        renderNotebook();
+        scheduleSaveNotes();
+        showToast("已刪除筆記頁面");
+      });
+
+      document.getElementById("nb-close-btn").addEventListener("click", () => {
+        state.notebook.open = false;
+        applyNotebookLayout();
+        scheduleSaveNotes();
+      });
+
+      nbTitleInput.addEventListener("input", () => {
+        const page = getActiveNotePage();
+        page.title = nbTitleInput.value;
+        const opt = nbPageSelect.querySelector(`option[value="${page.id}"]`);
+        if (opt) opt.textContent = page.title || "未命名筆記";
+        scheduleSaveNotes();
+      });
+
+      nbTextarea.addEventListener("input", () => {
+        const page = getActiveNotePage();
+        page.content = nbTextarea.value;
+        page.updatedAt = new Date().toLocaleTimeString("zh-Hant", { hour: "2-digit", minute: "2-digit" });
+        updateNotebookMeta();
+        scheduleSaveNotes();
+      });
+
+      function insertAtNoteCursor(snippet) {
+        nbTextarea.focus();
+        const start = nbTextarea.selectionStart;
+        const end = nbTextarea.selectionEnd;
+        const val = nbTextarea.value;
+        const needNewline = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
+        const textToInsert = needNewline + snippet;
+        nbTextarea.value = val.slice(0, start) + textToInsert + val.slice(end);
+        const cursor = start + textToInsert.length;
+        nbTextarea.setSelectionRange(cursor, cursor);
+        nbTextarea.dispatchEvent(new Event("input"));
+      }
+
+      document.querySelectorAll("[data-insert]").forEach(btn => {
+        btn.addEventListener("click", () => insertAtNoteCursor(btn.dataset.insert));
+      });
+
+      document.getElementById("nb-insert-time").addEventListener("click", () => {
+        const now = new Date();
+        const stamp = `[${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}-${String(now.getDate()).padStart(2, "0")} ${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}] `;
+        insertAtNoteCursor(stamp);
+      });
+
+      document.getElementById("nb-insert-hr").addEventListener("click", () => {
+        insertAtNoteCursor("────────────────────\n");
+      });
+
+      document.querySelectorAll(".paper-dot").forEach(dot => {
+        dot.addEventListener("click", () => {
+          state.notebook.paper = dot.dataset.paper;
+          renderNotebook();
+          scheduleSaveNotes();
+        });
+      });
+
+      document.getElementById("nb-export-txt").addEventListener("click", () => {
+        const page = getActiveNotePage();
+        const blob = new Blob([`${page.title || "筆記"}\n====================\n\n${page.content || ""}`], { type: "text/plain;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `${(page.title || "whiteboard-note").replace(/[\\/:*?"<>|]/g, "_")}.txt`;
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      document.getElementById("nb-send-to-board").addEventListener("click", () => {
+        const start = nbTextarea.selectionStart;
+        const end = nbTextarea.selectionEnd;
+        const selectedText = nbTextarea.value.slice(start, end).trim();
+        const textToSend = selectedText || nbTextarea.value.trim();
+        if (!textToSend) {
+          showToast("筆記內容為空，無法傳送到白板");
+          return;
+        }
+        setMode("select");
+        createStickyItem(textToSend);
+        showToast(selectedText ? "已將選取段落傳送到白板" : "已將整篇筆記傳送到白板");
+      });
+
+      // 初始化記號筆色盤與控制項
+      function initPenControls() {
+        const wrap = document.getElementById("pen-swatches");
+        PEN_COLORS.forEach(c => {
+          const btn = document.createElement("button");
+          btn.className = "swatch" + (c === state.pen.color ? " active" : "");
+          btn.style.background = c;
+          btn.onclick = () => {
+            state.pen.color = c;
+            wrap.querySelectorAll(".swatch").forEach(s => s.classList.remove("active"));
+            btn.classList.add("active");
+            updateStrokePreview();
+          };
+          wrap.appendChild(btn);
+        });
+
+        document.querySelectorAll(".pen-type-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            document.querySelectorAll(".pen-type-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            state.pen.type = btn.dataset.pentype;
+            if (state.pen.type === "highlighter" && state.pen.width < 14) {
+              state.pen.width = 18;
+              document.getElementById("pen-size-slider").value = 18;
+            }
+            updateStrokePreview();
+          });
+        });
+
+        const slider = document.getElementById("pen-size-slider");
+        slider.addEventListener("input", () => {
+          state.pen.width = parseInt(slider.value, 10);
+          updateStrokePreview();
+        });
+        updateStrokePreview();
+      }
+
+      function updateStrokePreview() {
+        const dot = document.getElementById("stroke-preview-dot");
+        const val = document.getElementById("pen-size-val");
+        const visSize = clamp(state.pen.width, 3, 24);
+        dot.style.width = `${visSize}px`;
+        dot.style.height = `${visSize}px`;
+        dot.style.background = state.pen.color;
+        dot.style.opacity = state.pen.type === "highlighter" ? "0.42" : "1";
+        val.textContent = `${state.pen.width}px`;
+      }
+
+      // 工具列按鈕綁定
+      document.getElementById("tool-select").addEventListener("click", () => setMode("select"));
+      document.getElementById("tool-hand").addEventListener("click", () => setMode("hand"));
+      document.getElementById("tool-pen").addEventListener("click", () => setMode("pen"));
+      document.getElementById("tool-eraser").addEventListener("click", () => setMode("eraser"));
+
+      document.getElementById("btn-add-sticky").addEventListener("click", () => {
+        setMode("select");
+        createStickyItem("", null, "#fef3c7", true);
+      });
+      document.getElementById("btn-add-title").addEventListener("click", () => {
+        setMode("select");
+        createTitleItem("", null, true);
+      });
+      document.getElementById("btn-add-image").addEventListener("click", () => {
+        setMode("select");
+        document.getElementById("image-file-input").click();
+      });
+      document.getElementById("image-file-input").addEventListener("change", (e) => {
+        if (e.target.files && e.target.files.length) {
+          handleImageFiles(e.target.files);
+          e.target.value = "";
+        }
+      });
+
+      btnUndo.addEventListener("click", undo);
+
+      document.getElementById("btn-toggle-grid").addEventListener("click", (e) => {
+        state.showGrid = !state.showGrid;
+        viewport.classList.toggle("show-grid", state.showGrid);
+        e.currentTarget.classList.toggle("active", state.showGrid);
+        scheduleSaveBoard();
+      });
+
+      document.getElementById("btn-toggle-notebook").addEventListener("click", () => {
+        state.notebook.open = !state.notebook.open;
+        applyNotebookLayout();
+        scheduleSaveNotes();
+      });
+
+      // 縮放控制列
+      document.getElementById("btn-zoom-out").addEventListener("click", () => setZoomAt(state.zoom * 0.85));
+      document.getElementById("btn-zoom-in").addEventListener("click", () => setZoomAt(state.zoom * 1.15));
+      zoomSlider.addEventListener("input", () => setZoomAt(parseInt(zoomSlider.value, 10) / 100));
+      zoomLabel.addEventListener("click", () => setZoomAt(1));
+      document.getElementById("btn-fit-content").addEventListener("click", fitContentToView);
+
+      // JSON 匯出 / 匯入 / 清空
+      document.getElementById("btn-export-json").addEventListener("click", () => {
+        const exportData = {
+          version: 3,
+          exportedAt: new Date().toISOString(),
+          board: {
+            panX: state.panX,
+            panY: state.panY,
+            zoom: state.zoom,
+            showGrid: state.showGrid,
+            items: state.items,
+            strokes: state.strokes,
+            maxZ: state.maxZ
+          },
+          notebook: state.notebook
+        };
+        const blob = new Blob([JSON.stringify(exportData, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `whiteboard-backup-${new Date().toISOString().slice(0, 10)}.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast("已匯出 JSON 備份檔");
+      });
+
+      document.getElementById("btn-import-json").addEventListener("click", () => {
+        document.getElementById("json-file-input").click();
+      });
+
+      document.getElementById("json-file-input").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            const board = parsed.board || parsed;
+            if (!Array.isArray(board.items)) throw new Error("Invalid format");
+            pushUndoSnapshot();
+            state.panX = board.panX || 0;
+            state.panY = board.panY || 0;
+            state.zoom = board.zoom || 1;
+            state.showGrid = board.showGrid !== false;
+            state.items = board.items || [];
+            state.strokes = board.strokes || [];
+            state.maxZ = board.maxZ || 1;
+            state.selectedId = null;
+
+            if (parsed.notebook && Array.isArray(parsed.notebook.pages)) {
+              state.notebook = parsed.notebook;
+              renderNotebook();
+              scheduleSaveNotes();
+            }
+
+            viewport.classList.toggle("show-grid", state.showGrid);
+            document.getElementById("btn-toggle-grid").classList.toggle("active", state.showGrid);
+            renderAll();
+            scheduleSaveBoard();
+            showToast("已成功匯入備份");
+          } catch (err) {
+            showToast("⚠️ JSON 檔案格式不正確");
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = "";
+      });
+
+      document.getElementById("btn-clear-canvas").addEventListener("click", async () => {
+        if (!state.items.length && !state.strokes.length) {
+          showToast("畫布目前已經是空的");
+          return;
+        }
+        const ok = await showConfirm("清空整個畫布", "確定要清除畫布上所有的便條、圖片與手繪筆跡嗎？（此操作可透過 Ctrl+Z 復原）");
+        if (!ok) return;
+        pushUndoSnapshot();
+        state.items = [];
+        state.strokes = [];
+        state.selectedId = null;
+        renderAll();
+        scheduleSaveBoard();
+        showToast("已清空畫布");
+      });
+
+      // 全域鍵盤快捷鍵（輸入文字時完全隔離）
+      window.addEventListener("keydown", (e) => {
+        const confirmModal = document.getElementById("confirm-modal");
+        if (cropModal.classList.contains("open") || confirmModal.classList.contains("open")) {
+          if (e.key === "Escape") {
+            if (cropModal.classList.contains("open")) closeCropModal();
+            if (confirmModal.classList.contains("open")) document.getElementById("confirm-cancel").click();
+          }
+          return;
+        }
+
+        if (isEditingText(e.target)) {
+          if (e.key === "Escape") {
+            e.target.blur();
+          }
+          return;
+        }
+
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+          e.preventDefault();
+          undo();
+          return;
+        }
+
+        if (e.code === "Space" && !spaceHeld) {
+          e.preventDefault();
+          spaceHeld = true;
+          viewport.classList.add("mode-hand");
+          return;
+        }
+
+        if (e.key === "Delete" || e.key === "Backspace") {
+          if (state.selectedId) {
+            e.preventDefault();
+            deleteSelectedItem();
+          }
+          return;
+        }
+
+        const key = e.key.toLowerCase();
+        if (key === "v") setMode("select");
+        else if (key === "h") setMode("hand");
+        else if (key === "p") setMode("pen");
+        else if (key === "e") setMode("eraser");
+        else if (key === "s") { e.preventDefault(); setMode("select"); createStickyItem("", null, "#fef3c7", true); }
+        else if (key === "t") { e.preventDefault(); setMode("select"); createTitleItem("", null, true); }
+        else if (key === "i") { e.preventDefault(); setMode("select"); document.getElementById("image-file-input").click(); }
+        else if (key === "n") {
+          e.preventDefault();
+          state.notebook.open = !state.notebook.open;
+          applyNotebookLayout();
+          scheduleSaveNotes();
+        } else if (key === "escape") {
+          selectItem(null);
+        }
+      });
+
+      window.addEventListener("keyup", (e) => {
+        if (e.code === "Space") {
+          spaceHeld = false;
+          if (state.mode !== "hand") {
+            viewport.classList.remove("mode-hand", "panning");
+          }
+        }
+      });
+
+      window.addEventListener("resize", () => {
+        applyNotebookLayout();
+        updateFloatingBarPosition();
+      });
+
+      function renderAll() {
+        applyTransform();
+        renderItems();
+        renderStrokes();
+      }
+
+      // 啟動與載入儲存資料
+      function init() {
+        initPenControls();
+
+        try {
+          const savedBoard = JSON.parse(localStorage.getItem(STORAGE_BOARD_KEY) || "null");
+          if (savedBoard) {
+            state.panX = savedBoard.panX || 0;
+            state.panY = savedBoard.panY || 0;
+            state.zoom = savedBoard.zoom || 1;
+            state.showGrid = savedBoard.showGrid !== false;
+            state.items = Array.isArray(savedBoard.items) ? savedBoard.items : [];
+            state.strokes = Array.isArray(savedBoard.strokes) ? savedBoard.strokes : [];
+            state.maxZ = savedBoard.maxZ || 1;
+          }
+        } catch (e) {
+          // ignore corrupted storage
+        }
+
+        try {
+          const savedNotes = JSON.parse(localStorage.getItem(STORAGE_NOTES_KEY) || "null");
+          if (savedNotes && Array.isArray(savedNotes.pages)) {
+            state.notebook = {
+              open: !!savedNotes.open,
+              width: savedNotes.width || 360,
+              paper: savedNotes.paper || "white",
+              activePageId: savedNotes.activePageId,
+              pages: savedNotes.pages
+            };
+          }
+        } catch (e) {
+          // ignore
+        }
+
+        viewport.classList.toggle("show-grid", state.showGrid);
+        document.getElementById("btn-toggle-grid").classList.toggle("active", state.showGrid);
+
+        renderNotebook();
+        renderAll();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
