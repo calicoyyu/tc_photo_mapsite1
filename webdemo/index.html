@@ -277,12 +277,13 @@
   .tl-ev.above .ylab { top:-21px; }
   .tl-ev.below .ylab { top:9px; }
   .tl-note { font-size:11.5px; color:var(--muted); line-height:1.6; margin-top:10px; }
-  #tltip { position:fixed; z-index:4000; max-width:290px; background:#2e3a34; color:#f5f1e8;
-    border-radius:8px; padding:9px 12px; font-size:11.5px; line-height:1.55; pointer-events:none;
-    display:none; box-shadow:0 4px 14px rgba(0,0,0,.3); }
-  #tltip b { color:#fff; }
-  #tltip .tb { color:#cdbfa4; margin-top:4px; }
-  #tltip .tn { color:#b8cabd; margin-top:2px; }
+  #tltip { position:fixed; z-index:4000; max-width:min(290px, calc(100vw - 16px)); background:var(--card); color:var(--ink);
+    border:1px solid rgba(43,38,32,.22); border-top:3px solid var(--seal);
+    border-radius:6px; padding:9px 13px; font-size:12px; line-height:1.6; pointer-events:none;
+    display:none; box-shadow:0 10px 24px rgba(43,38,32,.18); }
+  #tltip b { color:var(--ink); }
+  #tltip .tb { color:#5a5147; margin-top:4px; }
+  #tltip .tn { color:var(--accent); margin-top:3px; }
   /* ---- T5 物件檔案＋娛樂場所清單 ---- */
   .t5lead { font-size:12px; color:var(--muted); margin:0 0 10px; line-height:1.6; }
   .objlist { display:flex; flex-direction:column; gap:10px; }
@@ -340,7 +341,7 @@
   .embed .embfig figcaption { font-size:10.5px; color:var(--muted); text-align:center; margin-top:5px; line-height:1.5; }
   .embed .embnote { font-size:11.5px; color:var(--muted); margin:9px 0 0; line-height:1.6; }
   .vosbtn { display:inline-block; margin-top:10px; padding:8px 14px; border-radius:8px;
-    background:#5a4632; color:#fffdf9 !important; font-size:13.5px; text-decoration:none; letter-spacing:.02em; font:600 12.5px/1.2 inherit; }
+    background:#5a4632; color:#f5efe2 !important; font-size:12.5px; text-decoration:none; letter-spacing:.02em; }
   .vosbtn:hover { background:#6d5730; }
   .t5table { width:100%; border-collapse:collapse; font-size:12px; margin-top:8px; }
   .t5table th, .t5table td { border:1px solid var(--line); padding:5px 8px; text-align:left; vertical-align:top; }
@@ -455,12 +456,16 @@
     background:linear-gradient(90deg,var(--accent),var(--seal)); }
   nav.top a.here { background:rgba(138,90,43,.16); color:var(--accent); font-weight:700; }
   /* 粵語詞典 */
-  .gterm { border-bottom:1px dashed rgba(138,90,43,.6); cursor:help; }
-  #glosstip { position:fixed; z-index:4000; max-width:260px; background:#2e3a34; color:#f5f1e8;
-    border-radius:8px; padding:9px 12px; font-size:12px; line-height:1.55; pointer-events:none;
-    display:none; box-shadow:0 4px 14px rgba(0,0,0,.3); }
-  #glosstip b { color:#fff; font-size:12.5px; }
-  #glosstip .gd { color:#cdbfa4; margin-top:3px; }
+  .gterm { border-bottom:1.5px dotted var(--seal); cursor:help; padding-bottom:1px; transition:background .15s; }
+  .gterm:hover { background:rgba(163,60,47,.08); }
+  .mback .gterm { border-bottom-color:#df9a8b; }
+  .mback .gterm:hover { background:rgba(223,154,139,.16); }
+  #glosstip { position:fixed; z-index:4000; max-width:min(270px, calc(100vw - 16px)); background:var(--card); color:var(--ink);
+    border:1px solid rgba(43,38,32,.22); border-top:3px solid var(--seal);
+    border-radius:6px; padding:10px 13px; font-size:13px; line-height:1.6; pointer-events:none;
+    display:none; box-shadow:0 10px 24px rgba(43,38,32,.18); }
+  #glosstip b { color:var(--ink); font-size:13.5px; }
+  #glosstip .gd { color:#5a5147; margin-top:3px; }
   @media (max-width:700px){
     /* 手機：疊列順序＝縮放/底圖 pill → 面板 → 按鈕列；整組貼地圖底部 */
     .mapfoot { display:flex; position:absolute; z-index:880; left:4vw; right:4vw; bottom:7vh;
@@ -694,7 +699,7 @@
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T1 子語料・只保留受訪者）。VOSviewer 群一 43 詞：回鄉、家鄉、日本人、廣州、越南……「寄錢」落在此群＝錢線從原鄉開始。</p>
       <div class="emb-actions">
-        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t1.html" data-wctitle="T1・原鄉家族與遷移｜互動文字雲">互動文字雲：點擊看原句</button>
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t1.html" data-wctitle="T1・原鄉家族與遷移｜互動文字雲">互動文字雲：點擊看原句 ✦</button>
         <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1PRYcOI2h8kYQSdvhZHKTchhSqxWuQ0sx" target="_blank" rel="noopener">VOSviewer 互動網絡：群一・原鄉家族與遷移 ↗</a>
       </div>
     </div>
@@ -770,7 +775,7 @@
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T2 子語料）。群二 23 詞：工作、照顧、僱主、工資、煮飯、服侍……「工資」出現 25 次、覆蓋 7 篇，是全網高頻節點。</p>
       <div class="emb-actions">
-        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t2.html" data-wctitle="T2・僱傭勞動與主僕｜互動文字雲">互動文字雲：點擊看原句</button>
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t2.html" data-wctitle="T2・僱傭勞動與主僕｜互動文字雲">互動文字雲：點擊看原句 ✦</button>
         <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1PTU4tmKDxmM3QQULEsSlJVj4NVHG-sNS" target="_blank" rel="noopener">VOSviewer 互動網絡：群二・僱傭勞動與主僕 ↗</a>
       </div>
     </div>
@@ -804,7 +809,7 @@
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T3 子語料）。群三 12 詞：梳起—拜神—結婚是「不嫁」論述的核心三角；做會／會頭／會份／借錢在此群＝互助金融是姊妹網絡的一部分。</p>
       <div class="emb-actions">
-        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t3.html" data-wctitle="T3・獨身信仰與姊妹｜互動文字雲">互動文字雲：點擊看原句</button>
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t3.html" data-wctitle="T3・獨身信仰與姊妹｜互動文字雲">互動文字雲：點擊看原句 ✦</button>
         <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1Ee0KR8vg_jklViA9t9OUzx5wH-pSaePD" target="_blank" rel="noopener">VOSviewer 互動網絡：群三・獨身信仰與姊妹 ↗</a>
       </div>
     </div>
@@ -851,7 +856,7 @@
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（T4 子語料）。群四 11 詞：退休、老人院、申請、政府、身體……「買樓／租金」落在此群＝錢線的終點是晚年居所。</p>
       <div class="emb-actions">
-        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t4.html" data-wctitle="T4・晚年身體與居住｜互動文字雲">互動文字雲：點擊看原句</button>
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/t4.html" data-wctitle="T4・晚年身體與居住｜互動文字雲">互動文字雲：點擊看原句 ✦</button>
         <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1rLcl4Mjd6zM9CWRmUTjEdeyDckdiQBeL" target="_blank" rel="noopener">VOSviewer 互動網絡：群四・晚年身體與居住 ↗</a>
       </div>
     </div>
@@ -1151,7 +1156,7 @@
       </div>
       <p class="embnote">Voyant Cirrus 詞雲（錢暗線子語料）。金錢詞在 VOSviewer 網絡橫跨四群：寄錢（群一）→工資（群二）→做會／借錢（群三）→買樓／租金（群四）——「錢串起四章」的網絡證據。</p>
       <div class="emb-actions">
-        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/money.html" data-wctitle="暗線・錢｜互動文字雲">互動文字雲：點擊看原句</button>
+        <button type="button" class="wcbtn wc-open" data-wc="wordcloud/money.html" data-wctitle="暗線・錢｜互動文字雲">互動文字雲：點擊看原句 ✦</button>
         <a class="vosbtn" href="https://app.vosviewer.com/?json=https%3A%2F%2Fdrive.google.com%2Fuc%3Fid%3D1_Jx8p-MVmC26FxIUJVwvAH9bSfuCaX-I" target="_blank" rel="noopener">VOSviewer 互動網絡：錢暗線（T0）↗</a>
       </div>
     </div>
@@ -1201,10 +1206,14 @@
       (ev.dataset.b ? '<div class="tb">' + ev.dataset.b + '</div>' : '') +
       (ev.dataset.n ? '<div class="tn">' + ev.dataset.n + '</div>' : '');
     tip.style.display = 'block';
+    const er = ev.getBoundingClientRect();
     const r = tip.getBoundingClientRect();
-    let tx = x + 14, ty = y + 14;
-    if (tx + r.width > innerWidth - 8) tx = x - r.width - 14;
-    if (ty + r.height > innerHeight - 8) ty = y - r.height - 14;
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    let tx = er.left + er.width / 2 - r.width / 2;
+    tx = Math.max(8, Math.min(tx, vw - r.width - 8));
+    let ty = er.bottom + 10;
+    if (ty + r.height > vh - 8) ty = er.top - r.height - 10;
+    ty = Math.max(8, Math.min(ty, vh - r.height - 8));
     tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
   }
   function locate(e){
@@ -2141,40 +2150,55 @@ document.querySelectorAll('.stats, .thesis, .card, .placeholder')
       n.parentNode.replaceChild(frag, n);
     }
   });
-  // tooltip（樣式與時間線 #tltip 同款）
+  // tooltip（參考 game.html：對齊元素居中並夾緊於視口內，避免手機超出螢幕）
   const tip = document.createElement('div'); tip.id = 'glosstip'; document.body.appendChild(tip);
-  function show(el, x, y){
+  let tipFor = null;
+  function placeTip(el){
+    const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
+    const vw = document.documentElement.clientWidth, vh = window.innerHeight;
+    let tx = r.left + r.width / 2 - tr.width / 2;
+    tx = Math.max(8, Math.min(tx, vw - tr.width - 8));
+    let ty = r.bottom + 8;
+    if (ty + tr.height > vh - 8) ty = r.top - tr.height - 8;
+    ty = Math.max(8, Math.min(ty, vh - tr.height - 8));
+    tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+  }
+  function hideTip(){ tip.style.display = 'none'; tipFor = null; }
+  function show(el){
     const def = GLOSS[el.dataset.term]; if (!def) return;
     tip.innerHTML = '<b>' + el.dataset.term + '</b><div class="gd">' + def + '</div>';
     tip.style.display = 'block';
-    const r = tip.getBoundingClientRect();
-    let tx = x + 14, ty = y + 14;
-    if (tx + r.width > innerWidth - 8) tx = x - r.width - 14;
-    if (ty + r.height > innerHeight - 8) ty = y - r.height - 14;
-    tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+    placeTip(el);
+    tipFor = el;
   }
   // 導覽連結：tooltip 固定顯示在連結正下方（nav 有 overflow-x:auto，用 body 上的 fixed tip 才不會被裁切）
   function showNav(el){
     tip.innerHTML = '<b>' + el.textContent + '</b><div class="gd">' + el.dataset.tip + '</div>';
     tip.style.display = 'block';
-    const r = el.getBoundingClientRect(), tr = tip.getBoundingClientRect();
-    let tx = r.left + r.width / 2 - tr.width / 2;
-    tx = Math.max(8, Math.min(tx, innerWidth - tr.width - 8));
-    let ty = r.bottom + 8;
-    if (ty + tr.height > innerHeight - 8) ty = r.top - tr.height - 8;
-    tip.style.left = tx + 'px'; tip.style.top = ty + 'px';
+    placeTip(el);
+    tipFor = el;
   }
-  document.addEventListener('mouseover', function(e){
-    const n = e.target.closest ? e.target.closest('nav.top a[data-tip]') : null;
-    if (n){ showNav(n); return; }
-    const t = e.target.closest ? e.target.closest('.gterm') : null;
-    if (t) show(t, e.clientX, e.clientY); else tip.style.display = 'none';
-  });
-  // 觸控：點詞顯示、點他處收起
+  const canHover = matchMedia('(hover: hover)').matches;
+  if (canHover){
+    document.addEventListener('mouseover', function(e){
+      const n = e.target.closest ? e.target.closest('nav.top a[data-tip]') : null;
+      if (n){ showNav(n); return; }
+      const t = e.target.closest ? e.target.closest('.gterm') : null;
+      if (t) show(t); else hideTip();
+    });
+  }
+  // 點擊／觸控：點詞顯示（再點同詞或他處收起）
   document.addEventListener('click', function(e){
     const t = e.target.closest ? e.target.closest('.gterm') : null;
-    if (t) show(t, e.clientX, e.clientY); else tip.style.display = 'none';
+    if (t){
+      if (tipFor === t && tip.style.display === 'block'){ hideTip(); return; }
+      show(t);
+    } else {
+      hideTip();
+    }
   });
+  window.addEventListener('scroll', hideTip, {passive:true});
+  window.addEventListener('resize', hideTip);
 })();
 </script>
 
@@ -2210,8 +2234,12 @@ document.querySelectorAll('.stats, .thesis, .card, .placeholder')
       c.querySelector('.mfront').setAttribute('aria-hidden', on?'true':'false');
       c.querySelector('.mback').setAttribute('aria-hidden', on?'false':'true');
     };
-    c.addEventListener('click', toggle);
+    c.addEventListener('click', function(e){
+      if (e.target && e.target.closest && e.target.closest('.gterm')) return;
+      toggle();
+    });
     c.addEventListener('keydown', function(e){
+      if (e.target && e.target.closest && e.target.closest('.gterm')) return;
       if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggle(); }
     });
   });
@@ -2235,9 +2263,9 @@ document.querySelectorAll('.stats, .thesis, .card, .placeholder')
     { key:'rl-b', color:'#5f5850',
       match: p => p.gone===true,
       legend: '灰＝已消失的地點，共 ' + cnt(p => p.gone===true) + ' 點：戲院、會屋、車站、度假別墅。她們看戲、埋會、出入的公共空間，今天還找得到嗎？絕大多數已被城市重建抹去，只剩口述記憶與舊照。' },
-    { key:'rl-c', color:'#A17ACC',
+    { key:'rl-c', color:'#7d4fb2',
       match: p => p.lat > 20,
-      styleOf: p => PRECISE[p.precision] ? { fillOpacity:.75, weight:2, dashArray:null } : { fillOpacity:.12, weight:2.4, dashArray:'4 4' },
+      styleOf: p => PRECISE[p.precision] ? { fillOpacity:.85, weight:2, dashArray:null } : { fillOpacity:.12, weight:2.4, dashArray:'4 4' },
       legend: '紫實心＝門牌／街道／地標級 ' + cnt(p => p.lat>20 && PRECISE[p.precision]) + ' 點；虛圈＝地區／村／模糊級 ' + cnt(p => p.lat>20 && !PRECISE[p.precision]) + ' 點。她們記得最清楚的，是住的地方還是做工的地方？空間銘刻，往往跟著勞動走。' },
     { key:'rl-d', color:'#a33c2f',
       match: p => !isHK(p),
