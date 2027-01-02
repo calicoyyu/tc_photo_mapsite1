@@ -1074,7 +1074,7 @@ var Player = (function(){
     ctx:null, master:null, comp:null, analyser:null, rev:null, revSend:null, conv:null,
     crackleGain:null, noiseBuf:null, bus:null, timer:null,
     ready:false, playing:false, loop:null, track:null, bus:null,
-    baseStart:0, nextLoopAt:0, nextLoopIdx:0, posBeats:0, posElapsed:0,
+    baseStart:0, schedPass:0, schedIdx:0, posBeats:0, posElapsed:0,
     vol:0.8, autoNext:true, onEnd:null, onState:null
   };
 
@@ -1207,15 +1207,34 @@ var Player = (function(){
     src.connect(bp); bp.connect(g); g.connect(bus);
     src.start(when, Math.random() * 1.4, 0.09);
   }
-  function scheduleLoop(startAt, loop, fromBeat, bus){
-    var ev = loop.ev, bd = loop.beatDur, now = P.ctx.currentTime;
-    for(var i=0;i<ev.length;i++){
-      var e = ev[i];
-      if(e.b < fromBeat - 1e-4) continue;
-      var when = startAt + (e.b - fromBeat) * bd;
-      if(when < now - 0.04) continue;
-      if(e.v === 'tick') playTick(when, e.vel, bus);
-      else playNote(e.v, e.m, when, e.d * bd, e.vel, bus);
+  /* 分段排程：每個 tick 只把「現在～前方 LOOKAHEAD 秒」的事件建出來，
+     一次只多幾十個節點，避免整輪一次建上千節點造成的主執行緒卡頓；
+     LOOKAHEAD 1.8s 也足以撐過背景分頁 1s 的計時器節流 */
+  var LOOKAHEAD = 1.8;
+  function firstIdx(loop, fb){
+    var ev = loop.ev, lo = 0, hi = ev.length;
+    while(lo < hi){ var mid = (lo + hi) >> 1; if(ev[mid].b < fb - 1e-4) lo = mid + 1; else hi = mid; }
+    return lo;
+  }
+  function schedChunk(){
+    var loop = P.loop, ev = loop.ev, bd = loop.beatDur;
+    var now = P.ctx.currentTime;
+    var horizon = now + LOOKAHEAD;
+    var passes = P.autoNext ? loop.loops : Infinity;
+    for(var guard = 0; guard < 5000; guard++){
+      if(P.schedPass >= passes) return;
+      if(P.schedIdx >= ev.length){
+        P.schedPass++; P.schedIdx = 0;
+        continue;
+      }
+      var e = ev[P.schedIdx];
+      var when = P.baseStart + (P.schedPass * loop.loopBeats + e.b) * bd;
+      if(when > horizon) return;
+      if(when >= now - 0.03){
+        if(e.v === 'tick') playTick(when, e.vel, P.bus);
+        else playNote(e.v, e.m, when, e.d * bd, e.vel, P.bus);
+      }
+      P.schedIdx++;
     }
   }
 
@@ -1236,9 +1255,8 @@ var Player = (function(){
     P.bus = newBus();
     P.baseStart = startAt - eb * loop.beatDur;
     P.posBeats = fb; P.posElapsed = eb;
-    scheduleLoop(startAt, loop, fb, P.bus);
-    P.nextLoopAt = startAt + (loop.loopBeats - fb) * loop.beatDur;
-    P.nextLoopIdx = Math.floor(eb / loop.loopBeats) + 1;
+    P.schedPass = Math.floor(eb / loop.loopBeats);
+    P.schedIdx = firstIdx(loop, fb);
     P.playing = true;
     setCrackle(1);
     if(!P.timer) P.timer = setInterval(tick, 30);
@@ -1263,14 +1281,11 @@ var Player = (function(){
   }
   function tick(){
     if(!P.playing || !P.ctx || !P.loop) return;
-    var now = P.ctx.currentTime, loop = P.loop, loopDur = loop.loopDur;
+    var now = P.ctx.currentTime, loop = P.loop;
     if(P.bus === null){ P.bus = newBus(); }
     if(P.autoNext){
       var endAt = P.baseStart + totalBeats() * loop.beatDur;
-      while(P.nextLoopAt < endAt - 0.02 && P.nextLoopAt < now + 0.30){
-        scheduleLoop(P.nextLoopAt, loop, 0, P.bus);
-        P.nextLoopAt += loopDur; P.nextLoopIdx++;
-      }
+      schedChunk();
       if(now >= endAt - 0.02){
         var cb = P.onEnd;
         P.playing = false;
@@ -1280,10 +1295,7 @@ var Player = (function(){
         return;
       }
     } else {
-      while(P.nextLoopAt < now + 0.35){
-        scheduleLoop(P.nextLoopAt, loop, 0, P.bus);
-        P.nextLoopAt += loopDur; P.nextLoopIdx++;
-      }
+      schedChunk();
     }
   }
   function load(track){
@@ -1291,7 +1303,7 @@ var Player = (function(){
     if(was){ P.playing = false; stopBus(0.06); setCrackle(0); }
     P.track = track;
     P.loop = track.loop || (track.loop = genLoop(track.style, track.key, track.mel));
-    P.posBeats = 0; P.posElapsed = 0; P.nextLoopIdx = 0;
+    P.posBeats = 0; P.posElapsed = 0; P.schedPass = 0; P.schedIdx = 0;
     if(was) play(0, 0); else emit();
   }
   function currentElapsed(){
@@ -1336,6 +1348,12 @@ var Player = (function(){
       P.master.gain.cancelScheduledValues(now);
       P.master.gain.setTargetAtTime(P.vol * 0.9, now, 0.04);
     }
+  }
+  /* 分頁回到前景時立刻補排程（背景期間計時器被節流也不斷歌） */
+  if(typeof document !== 'undefined' && document.addEventListener){
+    document.addEventListener('visibilitychange', function(){
+      if(!document.hidden && P.playing) tick();
+    });
   }
   return {
     get playing(){ return P.playing; },
