@@ -1,0 +1,1889 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>誰的唱片？· 真實旋律版</title>
+<style>
+  :root{
+    --ink:#f6ead8; --muted:#c9b79f; --gold:#e3b56a; --gold2:#f3d39a;
+    --panel:rgba(24,17,13,.66); --line:rgba(227,181,106,.22); --line2:rgba(227,181,106,.4);
+    --bg0:#140e0a; --bg1:#211610; --cream:#fbf4e8;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;min-height:100%;background:var(--bg0);color:var(--ink);
+    font-family:"Microsoft JhengHei","PingFang TC","Noto Sans TC",system-ui,sans-serif;}
+  body{position:relative;overflow-x:hidden;
+    background:
+      radial-gradient(1100px 620px at 18% -8%, rgba(120,74,40,.42), rgba(20,14,10,0) 62%),
+      radial-gradient(900px 560px at 86% 6%, rgba(70,52,110,.34), rgba(20,14,10,0) 60%),
+      radial-gradient(1000px 700px at 50% 118%, rgba(140,84,40,.30), rgba(20,14,10,0) 62%),
+      linear-gradient(180deg,#1b130e 0%, #130d09 100%);
+    background-attachment:fixed;}
+  body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+    background-image:radial-gradient(rgba(255,236,206,.55) .8px, transparent 1.1px);
+    background-size:46px 46px;
+    -webkit-mask-image:radial-gradient(ellipse at 50% 30%, #000 0%, transparent 72%);
+    mask-image:radial-gradient(ellipse at 50% 30%, #000 0%, transparent 72%);}
+  .wrap{position:relative;z-index:1;max-width:1400px;margin:0 auto;padding:22px 22px 40px;}
+
+  /* ── header ── */
+  header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+  .eyebrow{font-size:11.5px;letter-spacing:.32em;color:var(--gold);margin-bottom:6px}
+  h1{margin:0;font-family:Georgia,"Times New Roman","Microsoft JhengHei",serif;font-weight:600;
+    font-size:clamp(28px,3.4vw,40px);letter-spacing:.05em;text-shadow:0 2px 22px rgba(0,0,0,.6);line-height:1.1}
+  h1 span{color:var(--gold);font-size:.52em;letter-spacing:.14em;margin-left:10px;vertical-align:middle;font-family:inherit}
+  .tagline{margin:8px 0 0;font-size:12.5px;color:var(--muted);letter-spacing:.08em}
+  .top-acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .ghost{cursor:pointer;background:var(--panel);color:var(--ink);border:1px solid var(--line);
+    padding:9px 15px;border-radius:999px;font-size:12.5px;letter-spacing:.08em;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    font-family:inherit;transition:all .22s ease;white-space:nowrap}
+  .ghost:hover{border-color:rgba(227,181,106,.62);background:rgba(46,32,22,.8);transform:translateY(-1px)}
+  .ghost.off{color:var(--muted);border-color:rgba(255,240,220,.12);background:rgba(24,17,13,.42)}
+  .ghost.accent{border-color:rgba(227,181,106,.5);color:#f7dfb2}
+
+  /* ── layout ── */
+  main{display:grid;grid-template-columns:252px minmax(0,1fr) 296px;gap:18px;align-items:start}
+  .cardish{background:linear-gradient(170deg, rgba(40,28,20,.78), rgba(22,15,11,.8));border:1px solid var(--line);
+    border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.42), inset 0 1px 0 rgba(255,228,190,.06);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+
+  /* ── crate (left) ── */
+  #crate{padding:13px 12px 12px;display:flex;flex-direction:column;gap:10px;max-height:calc(100vh - 132px);min-height:420px;position:sticky;top:16px}
+  .crate-title{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:0 4px;
+    font-size:11.5px;letter-spacing:.2em;color:var(--gold)}
+  .crate-title span{font-size:10px;letter-spacing:.08em;color:var(--muted);opacity:.85}
+  #teamTabs{display:flex;flex-wrap:wrap;gap:5px;padding:0 2px}
+  .tab{cursor:pointer;border:1px solid transparent;background:rgba(255,240,220,.05);color:var(--muted);
+    border-radius:999px;padding:5px 10px;font-size:11px;letter-spacing:.06em;font-family:inherit;transition:all .2s ease}
+  .tab:hover{color:var(--ink);border-color:var(--line2)}
+  .tab.on{background:var(--gold);color:#23150c;font-weight:700}
+  #records{display:flex;flex-direction:column;gap:6px;overflow:auto;padding-right:2px;scrollbar-width:thin}
+  #records::-webkit-scrollbar{width:4px}
+  #records::-webkit-scrollbar-thumb{background:rgba(227,181,106,.3);border-radius:4px}
+  .rec-card{display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+    border:1px solid transparent;background:rgba(255,240,220,.035);color:var(--ink);
+    border-radius:13px;padding:7px 9px;font-family:inherit;transition:all .2s ease;position:relative;flex:0 0 auto}
+  .rec-card:hover{background:rgba(227,181,106,.12);border-color:rgba(227,181,106,.4);transform:translateX(2px)}
+  .rec-card.on{background:linear-gradient(90deg,rgba(227,181,106,.2),rgba(227,181,106,.05));border-color:rgba(227,181,106,.62)}
+  .rec-card .disc{flex:0 0 auto;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;
+    font:700 13px Georgia,serif;color:var(--cream);position:relative;
+    background:
+      radial-gradient(circle, var(--tc) 0 33%, #0d0b09 34% 100%),
+      repeating-radial-gradient(circle, rgba(255,255,255,.07) 0 1px, rgba(0,0,0,0) 1.4px 3.4px);
+    box-shadow:0 3px 10px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.08)}
+  .rec-card .disc.plain{font-size:15px}
+  .rec-card .disc i{position:absolute;inset:-3px;border-radius:50%;border:1px dashed rgba(227,181,106,.0)}
+  .rec-card.on .disc{box-shadow:0 0 0 2px rgba(20,13,9,.9), 0 0 0 3.5px var(--tc), 0 4px 14px rgba(0,0,0,.5)}
+  .rc-txt{min-width:0;flex:1}
+  .rc-txt b{display:block;font-size:13px;font-weight:600;letter-spacing:.04em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rc-txt i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .rc-play{flex:0 0 auto;font-size:10px;color:var(--gold);opacity:0;transition:opacity .2s ease}
+  .rec-card:hover .rc-play{opacity:.9}
+  .rec-card.on .rc-play{opacity:1}
+  .rec-card.playing .rc-play{opacity:1;display:inline-flex;align-items:flex-end;gap:2px;width:14px;height:13px}
+  .rec-card.playing .rc-play em{display:block;width:3px;border-radius:2px;background:var(--gold);animation:bounce 0.9s ease-in-out infinite;align-self:flex-end}
+  .rec-card.playing .rc-play em:nth-child(1){height:6px;animation-delay:-.2s}
+  .rec-card.playing .rc-play em:nth-child(2){height:12px;animation-delay:-.5s}
+  .rec-card.playing .rc-play em:nth-child(3){height:8px;animation-delay:-.05s}
+  @keyframes bounce{0%,100%{transform:scaleY(.4)}50%{transform:scaleY(1)}}
+  .crate-foot{font-size:10px;color:var(--muted);opacity:.72;letter-spacing:.03em;line-height:1.55;padding:2px 4px 0}
+
+  /* ── center: deck + player ── */
+  #mid{display:flex;flex-direction:column;gap:14px;min-width:0}
+  #deckWrap{padding:16px 16px 14px;display:flex;justify-content:center}
+  #deck{position:relative;width:min(100%,470px);aspect-ratio:1.08;user-select:none;filter:drop-shadow(0 28px 44px rgba(0,0,0,.55))}
+  .plinth{position:absolute;inset:0;border-radius:26px;border:1px solid rgba(227,181,106,.28);
+    background:
+      repeating-linear-gradient(93deg, rgba(0,0,0,.12) 0 2px, rgba(0,0,0,0) 2px 24px),
+      radial-gradient(120% 90% at 20% 0%, rgba(255,196,128,.20), rgba(0,0,0,0) 55%),
+      linear-gradient(155deg,#5a3a22 0%,#3a2413 42%,#2a190c 100%);
+    box-shadow:inset 0 1px 0 rgba(255,224,180,.22), inset 0 -18px 30px rgba(0,0,0,.5), inset 0 0 0 5px rgba(26,15,8,.45)}
+  .plinth:before{content:"";position:absolute;inset:9px;border-radius:19px;border:1px solid rgba(227,181,106,.18);pointer-events:none}
+  .deck-brand{position:absolute;left:7%;bottom:4.5%;font:600 10px/1 Georgia,"Times New Roman",serif;letter-spacing:.32em;
+    color:rgba(243,211,154,.72);text-shadow:0 1px 0 rgba(0,0,0,.6);white-space:nowrap}
+  .deck-brand b{color:rgba(243,211,154,.95);font-weight:600}
+  .deck-knobs{position:absolute;right:8.5%;bottom:6%;display:flex;gap:9px;align-items:center}
+  .knob{width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%, #f3d39a, #8c5f2c 70%, #3a2512);
+    box-shadow:0 3px 7px rgba(0,0,0,.55), inset 0 0 0 1px rgba(0,0,0,.35);position:relative}
+  .knob:after{content:"";position:absolute;left:50%;top:50%;width:2px;height:6px;background:#2a180c;border-radius:2px;
+    transform-origin:50% 0;transform:rotate(-28deg);margin-left:-1px}
+  .deck-knobs span{font:600 8.5px/1 Georgia,serif;letter-spacing:.1em;color:rgba(243,211,154,.62)}
+  .deck-led{position:absolute;left:7%;bottom:9.4%;width:7px;height:7px;border-radius:50%;background:#3d2a18;transition:all .4s ease}
+  body.is-playing .deck-led{background:#ffcf7d;box-shadow:0 0 10px 2px rgba(255,190,100,.8)}
+
+  .platter{position:absolute;left:5%;top:9%;width:68%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 50% 46%, #241a12 0%, #140e0a 60%, #0c0806 100%);
+    box-shadow:0 0 0 7px #3e2a18, 0 0 0 9px rgba(227,181,106,.35), 0 0 0 11px #23160d, 0 18px 34px rgba(0,0,0,.6),
+      inset 0 10px 26px rgba(0,0,0,.75), inset 0 -4px 10px rgba(255,220,170,.06)}
+  .platter:after{content:"";position:absolute;left:50%;top:50%;width:5.2%;height:5.2%;transform:translate(-50%,-50%);
+    border-radius:50%;z-index:5;pointer-events:none;
+    background:radial-gradient(circle at 36% 30%, #fff4dc 0%, #d9b47c 42%, #6d4b24 100%);
+    box-shadow:0 1px 4px rgba(0,0,0,.7), 0 0 0 1.5px rgba(20,12,7,.9)}
+  #record{position:absolute;inset:4.2%;border-radius:50%;z-index:2;
+    background:
+      repeating-radial-gradient(circle at 50% 50%, rgba(255,255,255,.06) 0 1px, rgba(255,255,255,0) 1.5px 4px),
+      radial-gradient(circle at 50% 50%, #191410 0%, #0e0b09 58%, #17120e 82%, #0b0908 100%);
+    box-shadow:0 10px 22px rgba(0,0,0,.55), inset 0 0 0 1px rgba(255,255,255,.07), inset 0 0 26px rgba(0,0,0,.6);
+    animation:spin 1.85s linear infinite;animation-play-state:paused;will-change:transform}
+  body.is-playing #record{animation-play-state:running}
+  #record.slow{animation-duration:2.35s}
+  @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  #labelCv{position:absolute;left:50%;top:50%;width:35%;height:35%;transform:translate(-50%,-50%);border-radius:50%;
+    box-shadow:0 0 0 2px rgba(0,0,0,.45), 0 2px 8px rgba(0,0,0,.55)}
+  #record .sheen{position:absolute;inset:0;border-radius:50%;pointer-events:none;mix-blend-mode:screen;
+    background:conic-gradient(from 18deg, rgba(255,255,255,0) 0deg, rgba(255,240,214,.16) 26deg, rgba(255,255,255,0) 58deg,
+      rgba(255,255,255,0) 168deg, rgba(255,240,214,.09) 198deg, rgba(255,255,255,0) 232deg, rgba(255,255,255,0) 360deg)}
+  #record .groove{position:absolute;inset:9%;border-radius:50%;pointer-events:none;
+    border:1px solid rgba(255,255,255,.05);box-shadow:0 0 0 1px rgba(0,0,0,.35)}
+
+  .arm{position:absolute;right:4.6%;top:4%;width:11%;height:76%;z-index:4;pointer-events:none;
+    transform-origin:50% 6%;transform:rotate(-9deg);transition:transform .95s cubic-bezier(.3,.7,.2,1)}
+  body.is-playing .arm{transform:rotate(35deg)}
+  .arm-base{position:absolute;left:50%;top:6%;width:158%;aspect-ratio:1;transform:translate(-50%,-38%);border-radius:50%;
+    background:radial-gradient(circle at 36% 30%, #f0cf95 0%, #a8763f 38%, #57381b 72%, #2a1a0d 100%);
+    box-shadow:0 8px 18px rgba(0,0,0,.55), inset 0 0 0 2px rgba(30,18,10,.7), 0 0 0 4px rgba(22,14,8,.65)}
+  .arm-base:after{content:"";position:absolute;left:50%;top:50%;width:34%;height:34%;transform:translate(-50%,-50%);border-radius:50%;
+    background:radial-gradient(circle at 38% 32%, #fff2d8, #b98a4d 60%, #4c3117);box-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .arm-rod{position:absolute;left:50%;top:6%;width:34%;height:84%;transform:translateX(-50%);
+    border-radius:6px 6px 5px 5px;
+    background:linear-gradient(90deg,#5a3d1f 0%, #e2c288 22%, #f7e3bd 42%, #c1965b 68%, #6a4a25 100%);
+    box-shadow:2px 4px 8px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,246,226,.6)}
+  .arm-weight{position:absolute;left:50%;top:-7%;width:118%;height:9.5%;transform:translateX(-50%);border-radius:7px;
+    background:linear-gradient(180deg,#d9b47c 0%, #8a5f2e 55%, #4a3118 100%);box-shadow:0 4px 10px rgba(0,0,0,.5), inset 0 1px 0 rgba(255,240,210,.5)}
+  .arm-head{position:absolute;left:49%;top:87%;width:125%;height:13%;transform:translateX(-42%) rotate(16deg);transform-origin:20% 50%;
+    border-radius:5px 8px 9px 5px;background:linear-gradient(160deg,#3c2a1c 0%, #1f150d 70%);
+    box-shadow:0 5px 10px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,220,170,.22)}
+  .arm-head:before{content:"";position:absolute;left:16%;top:18%;width:52%;height:64%;border-radius:3px;
+    background:linear-gradient(180deg,#e7c78f,#a5773f);opacity:.85}
+  .arm-head:after{content:"";position:absolute;right:-10%;bottom:-20%;width:16%;height:70%;border-radius:2px;
+    background:linear-gradient(180deg,#f6e6c8,#8f6a3c);transform:rotate(18deg);box-shadow:0 2px 4px rgba(0,0,0,.5)}
+
+  /* ── player bar ── */
+  #player{padding:15px 18px 13px 18px;display:flex;flex-direction:column;gap:11px}
+  .np-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+  .np-main{min-width:0}
+  .np-kind{display:inline-block;font-size:10.5px;letter-spacing:.14em;padding:3px 10px;border-radius:999px;margin-bottom:7px;
+    background:rgba(227,181,106,.16);color:var(--gold2);border:1px solid rgba(227,181,106,.35)}
+  .np-kind.k-main{background:rgba(214,90,76,.2);color:#ffc9be;border-color:rgba(214,90,76,.5)}
+  .np-kind.k-sec{background:rgba(90,134,201,.2);color:#c6dcff;border-color:rgba(90,134,201,.5)}
+  .np-kind.k-piano{background:rgba(120,200,170,.16);color:#c4f0de;border-color:rgba(120,200,170,.42)}
+  .np-kind.k-jp{background:rgba(200,120,190,.18);color:#f3c6ee;border-color:rgba(200,120,190,.45)}
+  .np-title{font-family:Georgia,"Times New Roman","Microsoft JhengHei",serif;font-size:clamp(21px,2.3vw,29px);font-weight:600;
+    letter-spacing:.03em;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 2px 16px rgba(0,0,0,.5)}
+  .np-artist{font-size:12.5px;color:var(--muted);letter-spacing:.08em;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .np-who{flex:0 0 auto;display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;border-radius:999px;
+    background:rgba(255,240,220,.05);border:1px solid var(--line)}
+  .np-who .badge{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;font:700 14px Georgia,serif;color:#22150b;
+    background:radial-gradient(circle at 36% 30%, #fbe3b4, var(--tc,#e3b56a) 70%);box-shadow:0 2px 8px rgba(0,0,0,.45)}
+  .np-who small{font-size:11.5px;letter-spacing:.06em;color:var(--ink);white-space:nowrap}
+
+  .ctl-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .rnd{cursor:pointer;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto;
+    border:1px solid var(--line);background:rgba(255,240,220,.05);color:var(--ink);font-size:14px;font-family:inherit;
+    transition:all .2s ease;line-height:1}
+  .rnd:hover{border-color:var(--line2);background:rgba(227,181,106,.16);transform:translateY(-1px)}
+  .rnd:active{transform:scale(.95)}
+  .rnd.play{width:52px;height:52px;font-size:19px;color:#24160b;border-color:transparent;
+    background:radial-gradient(circle at 36% 28%, #ffe9c2, #e3b56a 58%, #b8853f 100%);
+    box-shadow:0 8px 22px rgba(0,0,0,.5), 0 0 0 1px rgba(255,236,200,.4) inset, 0 0 22px rgba(227,181,106,.28)}
+  .rnd.play:hover{filter:brightness(1.07);transform:translateY(-1px)}
+  .prog-wrap{flex:1 1 180px;min-width:150px;display:flex;flex-direction:column;gap:5px}
+  .prog{position:relative;height:16px;cursor:pointer}
+  .prog:before{content:"";position:absolute;left:0;right:0;top:50%;height:5px;margin-top:-2.5px;border-radius:99px;background:rgba(255,240,220,.1)}
+  .prog i{position:absolute;left:0;top:50%;height:5px;margin-top:-2.5px;width:0%;border-radius:99px;
+    background:linear-gradient(90deg,#b8853f,#f3d39a);box-shadow:0 0 10px rgba(227,181,106,.5)}
+  .prog b{position:absolute;top:50%;left:0%;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%, #fff, #e3b56a 70%);box-shadow:0 2px 6px rgba(0,0,0,.55)}
+  .prog-time{display:flex;justify-content:space-between;font:11px/1 Georgia,serif;color:var(--muted);letter-spacing:.06em}
+  .prog-time em{font-style:normal;opacity:.75;font-family:inherit;font-size:10.5px;letter-spacing:.05em}
+  .vol-wrap{display:flex;align-items:center;gap:6px;flex:0 0 auto;font-size:12px;color:var(--muted)}
+  input[type=range]{-webkit-appearance:none;appearance:none;width:86px;height:4px;border-radius:99px;background:rgba(255,240,220,.16);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;
+    background:radial-gradient(circle at 36% 30%,#fff,#e3b56a 70%);box-shadow:0 2px 5px rgba(0,0,0,.5);cursor:pointer}
+  input[type=range]::-moz-range-thumb{width:13px;height:13px;border:none;border-radius:50%;background:#e3b56a;cursor:pointer}
+
+  #eq{width:100%;height:46px;display:block;border-radius:10px;background:rgba(10,7,5,.35);border:1px solid rgba(227,181,106,.1)}
+  .status-line{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--muted);letter-spacing:.06em;min-height:16px}
+  .status-line .dot{width:7px;height:7px;border-radius:50%;background:rgba(255,240,220,.2);flex:0 0 auto;transition:all .3s ease}
+  body.is-playing .status-line .dot{background:#ffcf7d;box-shadow:0 0 9px rgba(255,190,100,.9);animation:pulse 1.9s ease-in-out infinite}
+  @keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+  .status-line .key{margin-left:auto;font:10.5px Georgia,serif;color:rgba(243,211,154,.7);letter-spacing:.08em;white-space:nowrap}
+
+  /* ── side: sleeve + tracklist ── */
+  #side{padding:13px 13px 14px;display:flex;flex-direction:column;gap:12px;position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;scrollbar-width:thin}
+  #side::-webkit-scrollbar{width:4px}
+  #side::-webkit-scrollbar-thumb{background:rgba(227,181,106,.3);border-radius:4px}
+  #sleeveBox{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 16px 36px rgba(0,0,0,.55), 0 0 0 1px rgba(227,181,106,.22);aspect-ratio:1;background:#17110d}
+  #sleeveCv{display:block;width:100%;height:100%}
+  #sleeveBox:after{content:"";position:absolute;left:0;top:0;bottom:0;width:9px;background:linear-gradient(90deg,rgba(0,0,0,.55),rgba(0,0,0,0));pointer-events:none}
+  .sleeve-tag{position:absolute;right:9px;top:9px;font:600 9.5px/1 Georgia,serif;letter-spacing:.16em;padding:5px 8px;border-radius:999px;
+    background:rgba(15,10,7,.7);color:var(--gold2);border:1px solid rgba(227,181,106,.35)}
+  .meta-name{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .meta-name b{font:700 22px Georgia,serif;color:var(--ink);letter-spacing:.02em}
+  .meta-name span{font-size:13px;color:var(--ink);letter-spacing:.06em}
+  .meta-name em{font-style:normal;font-size:10.5px;color:var(--gold);letter-spacing:.1em;border:1px solid rgba(227,181,106,.32);
+    padding:2px 8px;border-radius:999px;margin-left:auto}
+  .ch-quote{margin:8px 0 0;font-size:11.5px;line-height:1.65;color:var(--muted);letter-spacing:.03em;padding-left:10px;border-left:2px solid rgba(227,181,106,.35)}
+  .tl-head{display:flex;align-items:center;justify-content:space-between;margin-top:13px;padding-top:11px;border-top:1px solid rgba(227,181,106,.16);
+    font-size:10.5px;letter-spacing:.22em;color:var(--gold)}
+  .tl-head span{font-size:10px;letter-spacing:.06em;color:var(--muted);opacity:.8}
+  #tracklist{display:flex;flex-direction:column;gap:5px;margin-top:8px}
+  .tl-item{display:flex;align-items:center;gap:9px;width:100%;text-align:left;cursor:pointer;border:1px solid transparent;
+    background:rgba(255,240,220,.03);color:var(--ink);border-radius:11px;padding:7px 9px;font-family:inherit;transition:all .2s ease}
+  .tl-item:hover{background:rgba(227,181,106,.11);border-color:rgba(227,181,106,.36)}
+  .tl-item.on{background:linear-gradient(90deg,rgba(227,181,106,.18),rgba(227,181,106,.03));border-color:rgba(227,181,106,.55)}
+  .tl-no{flex:0 0 auto;width:18px;font:11px Georgia,serif;color:var(--muted);text-align:center}
+  .tl-item.on .tl-no{color:var(--gold2)}
+  .tl-txt{min-width:0;flex:1}
+  .tl-txt b{display:block;font-size:12.5px;font-weight:600;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tl-txt i{display:block;font-style:normal;font-size:10.5px;color:var(--muted);letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+  .tl-kind{flex:0 0 auto;font-size:9.5px;letter-spacing:.06em;padding:2px 7px;border-radius:999px;color:var(--gold2);
+    background:rgba(227,181,106,.13);border:1px solid rgba(227,181,106,.26);white-space:nowrap}
+  .tl-kind.k-main{color:#ffc9be;background:rgba(214,90,76,.16);border-color:rgba(214,90,76,.38)}
+  .tl-kind.k-sec{color:#c6dcff;background:rgba(90,134,201,.16);border-color:rgba(90,134,201,.4)}
+  .tl-kind.k-piano{color:#c4f0de;background:rgba(120,200,170,.12);border-color:rgba(120,200,170,.34)}
+  .tl-kind.k-jp{color:#f3c6ee;background:rgba(200,120,190,.14);border-color:rgba(200,120,190,.36)}
+
+  /* ── footer / help ── */
+  footer{margin-top:22px;font-size:11px;line-height:1.75;color:var(--muted);letter-spacing:.04em;opacity:.86;
+    padding:12px 16px;border-radius:16px;border:1px dashed rgba(227,181,106,.24);background:rgba(18,12,9,.45)}
+  footer b{color:var(--gold2);font-weight:600}
+  footer kbd{font-family:inherit;font-size:10.5px;color:#f2d9ae;background:rgba(227,181,106,.12);
+    border:1px solid rgba(227,181,106,.28);border-radius:5px;padding:1px 6px;white-space:nowrap}
+  #toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,16px);z-index:30;max-width:min(560px,88vw);
+    background:rgba(21,15,11,.88);border:1px solid var(--line);border-radius:14px;padding:11px 18px;font-size:12.5px;letter-spacing:.05em;
+    color:var(--ink);box-shadow:0 14px 40px rgba(0,0,0,.5);opacity:0;pointer-events:none;transition:all .35s cubic-bezier(.2,.7,.2,1);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+  #toast.show{opacity:1;transform:translate(-50%,0)}
+
+  @media (max-width:1180px){
+    main{grid-template-columns:minmax(0,1fr) 286px}
+    #crate{grid-column:1 / -1;order:3;max-height:none;min-height:0;position:static}
+    #records{flex-direction:row;overflow-x:auto;padding-bottom:4px}
+    .rec-card{flex:0 0 auto;width:172px}
+    #mid{order:1}
+    #side{order:2;position:static;max-height:none}
+  }
+  @media (max-width:820px){
+    .wrap{padding:16px 14px 30px}
+    main{grid-template-columns:minmax(0,1fr);gap:14px}
+    #side{order:3}
+    #deckWrap{padding:12px 10px 10px}
+    .np-who{display:none}
+    .vol-wrap{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #record,.rec-card.playing .rc-play em{animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="eyebrow">❄ 2026 · 二十一人合宿 · 聖誕客廳的角落</div>
+      <h1>誰的唱片？<span>REAL MELODY EDITION</span></h1>
+      <p class="tagline">公有領域的曲子（古典樂、傳統民謠）照真實旋律演奏 ♪；流行歌的旋律有版權，仍以印象樂句呈現並標註。</p>
+    </div>
+    <div class="top-acts">
+      <button id="randBtn" class="ghost accent" type="button" title="隨機挑一首歌">🎲 隨機點一首</button>
+      <button id="autoBtn" class="ghost" type="button" title="一首播完自動接下一首">🔁 自動接歌：開</button>
+    </div>
+  </header>
+
+  <main>
+    <aside id="crate" class="cardish">
+      <div class="crate-title">唱片櫃 <span id="crateCount"></span></div>
+      <div id="teamTabs"></div>
+      <div id="records"></div>
+      <div class="crate-foot">點唱片就播它的主打；右邊可選這張唱片的其他曲目。</div>
+    </aside>
+
+    <section id="mid">
+      <div id="deckWrap" class="cardish">
+        <div id="deck" aria-hidden="true">
+          <div class="plinth">
+            <div class="deck-brand"><b>TWENTY-ONE</b> · RECORD PLAYER</div>
+            <div class="deck-led"></div>
+            <div class="platter">
+              <div id="record">
+                <canvas id="labelCv" width="360" height="360"></canvas>
+                <div class="groove"></div>
+                <div class="sheen"></div>
+              </div>
+            </div>
+            <div class="arm">
+              <div class="arm-base"></div>
+              <div class="arm-weight"></div>
+              <div class="arm-rod"></div>
+              <div class="arm-head"></div>
+            </div>
+            <div class="deck-knobs"><span>33⅓</span><i class="knob"></i><i class="knob"></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="player" class="cardish">
+        <div class="np-row">
+          <div class="np-main">
+            <div class="np-kind" id="npKind">主打</div>
+            <div class="np-title" id="npTitle">選一張唱片吧</div>
+            <div class="np-artist" id="npArtist">—</div>
+          </div>
+          <div class="np-who"><span class="badge" id="npBadge">♪</span><small id="npWho">—</small></div>
+        </div>
+        <div class="ctl-row">
+          <button id="prevBtn" class="rnd" type="button" title="上一首（←）" aria-label="上一首">⏮</button>
+          <button id="playBtn" class="rnd play" type="button" title="播放／暫停（空白鍵）" aria-label="播放或暫停">▶</button>
+          <button id="nextBtn" class="rnd" type="button" title="下一首（→）" aria-label="下一首">⏭</button>
+          <div class="prog-wrap">
+            <div id="prog" class="prog" title="點一下跳到那個位置"><i id="progFill"></i><b id="progKnob"></b></div>
+            <div class="prog-time"><span id="tCur">0:00</span><span><em id="tFlag">↻ 循環</em> <span id="tTot">0:00</span></span></div>
+          </div>
+          <div class="vol-wrap"><span>🔊</span><input id="vol" type="range" min="0" max="100" value="80" aria-label="音量"/></div>
+        </div>
+        <canvas id="eq" height="46"></canvas>
+        <div class="status-line"><span class="dot"></span><span id="stText">選一張唱片，按 ▶ 開始</span><span class="key" id="stKey"></span></div>
+      </div>
+    </section>
+
+    <aside id="side" class="cardish">
+      <div id="sleeveBox">
+        <canvas id="sleeveCv" width="520" height="520"></canvas>
+        <div class="sleeve-tag" id="sleeveTag">NO.01</div>
+      </div>
+      <div class="meta">
+        <div class="meta-name"><b id="chLetter">H</b><span id="chAnimal">烏鴉</span><em id="chArch">優雅瘋批</em></div>
+        <p class="ch-quote" id="chQuote">—</p>
+      </div>
+      <div class="tl-head">這張唱片 <span id="tlCount"></span></div>
+      <div id="tracklist"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <b>關於聲音：</b>這台唱片機沒有連網，也不放原曲錄音。標了 <b>♪ 真實旋律</b> 的曲目（蕭邦、德布西、巴哈、莫札特、薩提、葛利格、貝多芬、喬普林、普契尼、蓋希文、拉威爾、李斯特、聖桑與傳統民謠等公有領域作品）照該曲主題的真實旋律演奏；現代流行歌的旋律受版權保護，無法重製，仍以「原創印象樂句」呈現該曲的氣質。兩者都由網頁即時合成。
+    切歌、播放與音量都在本機完成。<br/>
+    <b>操作：</b><kbd>空白鍵</kbd> 播放／暫停　<kbd>←</kbd> <kbd>→</kbd> 換曲　<kbd>R</kbd> 隨機點歌；拖曳音量可小聲一點，半夜兩點半請自己節制。
+  </footer>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+/* ============================================================
+   0. 小工具
+============================================================ */
+var $ = function(s, el){ return (el || document).querySelector(s); };
+function clamp(v, a, b){ return v < a ? a : (v > b ? b : v); }
+function hexA(hex, a){
+  var n = parseInt(hex.slice(1), 16);
+  return 'rgba(' + ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255) + ',' + a + ')';
+}
+function fmtTime(sec){
+  sec = Math.max(0, sec || 0);
+  var m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+var toastTimer = null;
+function toast(msg){
+  var t = $('#toast'); if(!t) return;
+  t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function(){ t.classList.remove('show'); }, 2600);
+}
+
+/* ============================================================
+   1. 隊伍 / 角色 / 歌單資料
+============================================================ */
+var TEAMS = {
+  A:{ key:'A', name:'紅A', color:'#d65a4c', deep:'#6f2a24', light:'#f4b0a5', full:'紅A · 操盤、吐槽、混戰翻盤' },
+  B:{ key:'B', name:'紅B', color:'#b3443b', deep:'#5a211d', light:'#e9a79c', full:'紅B · 穩盤、算帳、硬核護短' },
+  C:{ key:'C', name:'藍A', color:'#5a86c9', deep:'#2a4a78', light:'#b3cdf0', full:'藍A · 破局、扛傷、直球推進' },
+  D:{ key:'D', name:'藍B', color:'#3f6ba6', deep:'#1f3859', light:'#9fbfe4', full:'藍B · 控場、傲嬌、微光降溫' },
+  Y:{ key:'Y', name:'黃組', color:'#d9a441', deep:'#74541a', light:'#f6d992', full:'黃組 · 新搬入的四人' },
+  ALL:{ key:'ALL', name:'全屋', color:'#c49a58', deep:'#5e4526', light:'#f1dcb4', full:'全屋輪播合輯 · 一天版' }
+};
+
+/* 曲目格式：[曲名, 演出者, 類型, 曲風標籤, 一句話] */
+var CHARS = [
+  { id:'H', team:'A', animal:'烏鴉', arch:'優雅瘋批', tr:[
+    ['浮誇','陳奕迅','主打','ballad','唱得越大聲，越像在說反話。'],
+    ['Feeling Good','Nina Simone','私藏','jazz','半夜兩點半、燈只開一盞，他才會放這首。'],
+    ['Smooth Criminal','Michael Jackson','外語','disco','優雅地犯罪，還帶著愉快的步法。'],
+    ['死之舞（聖桑／李斯特改編）','Saint-Saëns · Liszt','鋼琴','virtuoso','半夜三個人的骷髏之舞；他自己拉小提琴也毫不心虛。'],
+    ['本能','椎名林檎','日韓','rock','危險的優雅。']
+  ]},
+  { id:'J', team:'A', animal:'游隼', arch:'冷冽審判者', tr:[
+    ['夜的第七章','周杰倫','主打','nocturne','倫敦的霧、檔案，和一場不在場證明。'],
+    ['Moon River','Andy Williams','私藏','ballad','他不會解釋為什麼是這首，只會說「安靜」。'],
+    ['Hurt','Johnny Cash','外語','folk','低沉、克制，自己審判自己。'],
+    ['Spiegel im Spiegel','阿福·佩爾特','鋼琴','ambient','音越走越高，像他沉默的注視。']
+  ]},
+  { id:'R', team:'A', animal:'赤狐', arch:'精密策士', tr:[
+    ['女爵','楊乃文','主打','rock','颯爽、不好惹，行程表精確到秒。'],
+    ['旅行的意義','陳綺貞','私藏','indie','排行程排到分鐘，寫退路時卻在哼這首。'],
+    ['Bad Reputation','Joan Jett','外語','rock','颯爽又不好惹。'],
+    ['革命練習曲 Op.10 No.12','蕭邦','鋼琴','virtuoso','左手一路奔騰，就是她的行動力。']
+  ]},
+  { id:'E', team:'A', animal:'橘貓', arch:'懶散系幕後天才', tr:[
+    ['春風吹','方大同','主打','jazz','躺在沙發上，滑手機的節奏都跟音樂對上。'],
+    ['迷宮','王若琳','私藏','jazz','慵懶的轉音，像午後的陽光。'],
+    ['Don\'t Know Why','Norah Jones','外語','lofi','懶洋洋滑進耳朵的爵士。'],
+    ['Gymnopédie No.1','薩提','鋼琴','ambient','懸浮、半睡半醒，很好。']
+  ]},
+  { id:'X', team:'A', animal:'喜鵲', arch:'滿嘴幹話吐槽役', tr:[
+    ['威廉古堡','周杰倫','主打','waltz','古堡、蝙蝠，和一隻不太盡責的管家。'],
+    ['OH YEAH!!!','盧廣仲','私藏','indie','前奏一響，他就跳起來找怪書。'],
+    ['Bohemian Rhapsody','Queen','外語','opera','故事又長又荒唐，他很愛唱。'],
+    ['山魔王的宮殿','葛利格','鋼琴','virtuoso','越跑越快，像他那些沒人看管的鬼點子。']
+  ]},
+  { id:'L', team:'B', animal:'白尾鹿', arch:'純粹沉重與救贖派', tr:[
+    ['魚仔','盧廣仲','主打','folk','用一首歌，把家鄉慢慢唱回來。'],
+    ['寧夏','梁靜茹','私藏','ballad','慌到不行時，他會單曲循環讓自己鎮定。'],
+    ['Vincent','Don McLean','外語','folk','看畫、看人、看夜裡的光。'],
+    ['Nuvole Bianche','艾諾迪','鋼琴','nocturne','溫柔得像一盞落地燈。']
+  ]},
+  { id:'Z', team:'B', animal:'灰狼', arch:'實幹型硬核守衛', tr:[
+    ['不再讓你孤單','陳昇','主打','ballad','護短護得毫無懸念，這首歌就是他的說明書。'],
+    ['突然的自我','伍佰','私藏','rock','乾了這杯，明天照常上工。'],
+    ['Simple Man','Lynyrd Skynyrd','外語','folk','踏實、守家、話不多。'],
+    ['悲愴奏鳴曲 第二樂章','貝多芬','鋼琴','nocturne','一步一步，穩穩的。']
+  ]},
+  { id:'B', team:'B', animal:'邊境牧羊犬', arch:'冷面控場兼看戲的強者', tr:[
+    ['Weightless','Marconi Union','主打','ambient','寫規範時的背景音。'],
+    ['櫻桃小丸子主題曲','B.B.Queens','私藏','musicbox','秘密是這首兒歌。'],
+    ['Everything in Its Right Place','Radiohead','外語','synth','歌名就是他的最高原則。'],
+    ['平均律第一冊 C 大調前奏曲 BWV 846','巴哈','鋼琴','chamber','規則、秩序、乾淨的幾何。']
+  ]},
+  { id:'G', team:'B', animal:'大黃狗', arch:'江湖氣重的自由派管家', tr:[
+    ['瀟灑走一回','葉蒨文','主打','anthem','人生得意須盡歡，他一開口全場跟著唱。'],
+    ['沙龍','陳奕迅','私藏','ballad','一邊拍限動，一邊感慨人生。'],
+    ['Girls Just Want to Have Fun','Cyndi Lauper','外語','disco','大姊一開口，全場都笑了。'],
+    ['The Entertainer','喬普林','鋼琴','ragtime','街頭鋼琴，茶餐廳的味道。']
+  ]},
+  { id:'W', team:'C', animal:'雪鴞', arch:'溫柔殉道者', tr:[
+    ['陪你度過漫長歲月','陳奕迅','主打','ballad','無聲飛行的人，把燈留給別人。'],
+    ['Clair de Lune（月光）','德布西','私藏','nocturne','安靜到會發光的鋼琴曲。'],
+    ['Bridge Over Troubled Water','Simon & Garfunkel','外語','ballad','留給別人一座橋的人。'],
+    ['Aqua','坂本龍一','鋼琴','nocturne','安安靜靜的水面。']
+  ]},
+  { id:'P', team:'C', animal:'海獺', arch:'萬能百搭大總管', tr:[
+    ['牛仔很忙','周杰倫','主打','country','萬能總管連聽歌都在趕行程。'],
+    ['Di Da Di','李玟','私藏','latin','被誇衣品時嘴硬，轉頭偷偷跟著節奏晃。'],
+    ['Suit & Tie','Justin Timberlake','外語','jazz','剪裁、大衣、體面。'],
+    ['藍色狂想曲','蓋希文','鋼琴','ragtime','大城市裡走得步履輕快。']
+  ]},
+  { id:'V', team:'C', animal:'紅胸鴝', arch:'灰燼裡的溫柔守燈人', tr:[
+    ['寶貝','張懸','主打','folk','小小聲的搖籃曲，唱給所有怕黑的人。'],
+    ['Merry Christmas Mr. Lawrence','坂本龍一','私藏','nocturne','容易受驚的小鳥，其實聽得懂最冷的冬天。'],
+    ['Blackbird','The Beatles','外語','folk','小鳥、翅膀、被壓抑但沒碎掉。'],
+    ['升 C 小調夜曲','蕭邦','鋼琴','nocturne','細膩、易碎、捨不得。']
+  ]},
+  { id:'T', team:'C', animal:'金毛', arch:'高能量直球行動派', tr:[
+    ['派對動物','五月天','主打','anthem','她一放這首，全屋沒人敢喊小聲。'],
+    ['你是我的花朵','伍佰','私藏','disco','音量永遠是全屋最大。'],
+    ['Don\'t Stop Me Now','Queen','外語','rock','滿格、直球、誰都攔不住。'],
+    ['英雄波蘭舞曲 Op.53','蕭邦','鋼琴','virtuoso','氣勢一開就是全場的太陽。']
+  ]},
+  { id:'M', team:'D', animal:'白鶴', arch:'悲劇微光', tr:[
+    ['我好想你','蘇打綠','主打','ballad','雨天窗邊的專屬座位。'],
+    ['關於我愛你','張懸','私藏','folk','聽完會自己嘀咕「這是不是太矯情了」。'],
+    ['What a Wonderful World','Louis Armstrong','外語','jazz','雨天聽會剛好，他會這樣說。'],
+    ['Pavane pour une infante défunte','拉威爾','鋼琴','nocturne','細細的憂鬱，像窗上那層霧。'],
+    ['雪の華','中島美嘉','日韓','ballad','冬天的文青。']
+  ]},
+  { id:'S', team:'D', animal:'長毛白貓', arch:'高位審判與救贖者', tr:[
+    ['被遺忘的時光','蔡琴','主打','jazz','85°C 的精準控場。'],
+    ['三天三夜','張惠妹','私藏','rock','關起門來，也能吼出完全不同的人。'],
+    ['Somewhere Over the Rainbow','Ella Fitzgerald','外語','jazz','體面、漂亮，什麼角度都完美。'],
+    ['降 E 大調夜曲 Op.9 No.2','蕭邦','鋼琴','nocturne','最標準的優雅。']
+  ]},
+  { id:'C', team:'D', animal:'猞猁', arch:'傲嬌理智派', tr:[
+    ['證據','楊乃文','主打','rock','嘴上嫌老套，唱得比誰都用力。'],
+    ['遇見','孫燕姿','私藏','ballad','嘴上嫌老套，其實會跟著哼。'],
+    ['Creep','Radiohead','外語','rock','表面冷漠，內裡卻怕被討厭。'],
+    ['E 小調前奏曲 Op.28 No.4','蕭邦','鋼琴','nocturne','短而憂鬱；他會冷冷說「比你的人生有層次」。'],
+    ['가시나','선미','日韓','disco','漂亮、帶刺、嘴硬。']
+  ]},
+  { id:'D', team:'D', animal:'水豚', arch:'慢節奏治癒系定海神針', tr:[
+    ['海洋','陳建年','主打','folk','像午後的海風，慢慢的。'],
+    ['晚安曲','費玉清','私藏','ballad','全屋的固定壓軸，播完就該睡了。'],
+    ['Dream a Little Dream of Me','Ella Fitzgerald','外語','jazz','半夢半醒，連歌名都像她。'],
+    ['Rêverie（白日夢）','德布西','鋼琴','nocturne','白日夢，也是一種睡姿。'],
+    ['いつも何度でも','木村弓','日韓','lullaby','像她睡前的小小呢喃。']
+  ]},
+  { id:'I', team:'Y', animal:'考據狂', arch:'考據狂', tr:[
+    ['Scarborough Fair','Simon & Garfunkel','主打','folk','一開口就想幫大家考據年代。'],
+    ['小步舞曲','陳綺貞','私藏','waltz','抱著資料夾小跑步趕場。'],
+    ['O Mio Babbino Caro','普契尼','外語','opera','詠嘆調的年份、版本、首演歌劇院，她全查好了。'],
+    ['郭德堡變奏曲 Aria','巴哈','鋼琴','chamber','結構美，越聽越想查資料。']
+  ]},
+  { id:'Y', team:'Y', animal:'紳士', arch:'紳士', tr:[
+    ['朋友','周華健','主打','ballad','唱到副歌，全屋都會跟著唱。'],
+    ['平凡之路','朴樹','私藏','folk','走了很遠才發現，平凡最好。'],
+    ['Lean on Me','Bill Withers','外語','jazz','靠得住的那個人。'],
+    ['Kiss the Rain','李閏珉','鋼琴','nocturne','溫柔，像下雨天也不催人。']
+  ]},
+  { id:'U', team:'Y', animal:'貴族', arch:'貴族', tr:[
+    ['G 弦之歌','巴哈','主打','chamber','沙龍裡的高貴與從容。'],
+    ['La Vie En Rose','Édith Piaf','私藏','waltz','嘴上說流行歌俗氣，洗碗時卻跟著哼。'],
+    ['Nessun Dorma','普契尼','外語','opera','他會單手按胸、微微仰頭。'],
+    ['Consolation No.3','李斯特','鋼琴','nocturne','沙龍裡的高貴和安慰。']
+  ]},
+  { id:'F', team:'Y', animal:'好孩子', arch:'好孩子', tr:[
+    ['It\'s a Small World','迪士尼樂園','主打','musicbox','聽歌時會很認真地盯著封面。'],
+    ['Rudolph the Red-Nosed Reindeer','Gene Autry','私藏','musicbox','他自己在聖誕派對上點的那首。'],
+    ['Count on Me','Bruno Mars','外語','indie','小小聲的約定。'],
+    ['小星星變奏曲 K.265','莫札特','鋼琴','musicbox','他很得意地說：「這首我會彈前半段。」'],
+    ['さんぽ','井上あずみ','日韓','march','走路歌，他會邊走邊唱。']
+  ]},
+  { id:'ALL', team:'ALL', animal:'全屋輪播', arch:'一天版合輯', tr:[
+    ['早安，晨之美','盧廣仲','06:45 起床','indie','B 的鬧鐘，順便叫醒全部人。'],
+    ['乾杯','五月天','12:30 開飯','anthem','G 負責按播放。'],
+    ['月亮代表我的心','鄧麗君','18:30 做飯','waltz','M 挑的，理由是「廚房燈光剛好」。'],
+    ['Almost Blue','Chet Baker','02:00 深夜','jazz','H 和 E 各佔沙發一端時放的。'],
+    ['晚安曲','費玉清','睡前','ballad','D 的固定壓軸，播完就熄燈。']
+  ]}
+];
+
+/* ============================================================
+   2. 樂理與作曲：為每首歌生成一段原創「印象樂句」
+============================================================ */
+var SCALES = { major:[0,2,4,5,7,9,11], minor:[0,2,3,5,7,8,10], dorian:[0,2,3,5,7,9,10] };
+var TONICS = { major:[0,7,5,2,10,9,3], minor:[9,4,2,7,0,5,11], dorian:[2,9,7,0,5,10,3] };
+var KEYNAMES = ['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
+var ROM = { I:0, II:1, III:2, IV:3, V:4, VI:5, VII:6 };
+var R4 = [
+  [[0,1],[1,1],[2,1],[3,1]], [[0,2],[2,1],[3,1]], [[0,1.5],[1.5,.5],[2,1],[3,1]],
+  [[0,1],[1,1],[2,2]], [[0,1],[1,.5],[1.5,.5],[2,1.5],[3.5,.5]], [[0,2],[2,2]],
+  [[0,1.5],[1.5,.5],[2,2]], [[0,1],[1,1.5],[2.5,.5],[3,1]]
+];
+var R4SLOW = [ [[0,1.5],[1.5,1.5],[3,1]], [[0,2.5],[2.5,1.5]], [[0,2],[2,2]], [[0,1],[1,2],[3,1]] ];
+var R3 = [ [[0,1],[1,1],[2,1]], [[0,2],[2,1]], [[0,1.5],[1.5,1.5]], [[0,1],[1,.5],[1.5,.5],[2,1]], [[0,2.5],[2.5,.5]] ];
+
+var STYLES = {
+  ballad: { label:'抒情慢板', bpm:68, beats:4, mode:'major',
+    progs:[['I','V','vi','IV'],['I','vi','IV','V'],['vi','IV','I','V'],['IV','I','V','vi']],
+    lead:'piano', leadVel:.25, leadIn:4, rhythms:R4,
+    arp:{ voice:'piano', step:.5, pat:[0,1,2,3,2,1,2,1], vel:.10 },
+    pad:{ voice:'strings', vel:.042 },
+    bass:{ voice:'bass', vel:.20, pat:[[0,2,'r'],[2,1.6,'f'],[3.5,.4,'r']] } },
+  nocturne: { label:'夜曲', bpm:63, beats:4, mode:'any', minorBias:.62,
+    progs:[['I','vi','IV','V'],['vi','IV','I','V']],
+    progsMinor:[['i','VI','iv','V'],['i','VII','VI','V'],['i','iv','VII','III'],['i','VI','III','VII']],
+    lead:'piano', leadVel:.23, leadIn:2, rhythms:R4SLOW,
+    arp:{ voice:'piano', step:.5, pat:[0,2,1,3,2,1,3,2], vel:.085 },
+    pad:{ voice:'pad', vel:.04 },
+    bass:{ voice:'bass', vel:.16, pat:[[0,2.4,'r'],[2.5,1.2,'f']] } },
+  lullaby: { label:'音樂盒搖籃曲', bpm:88, beats:3, mode:'major',
+    progs:[['I','IV','I','V'],['I','vi','ii','V'],['I','V','vi','IV']],
+    lead:'musicbox', leadVel:.22, leadIn:2, rhythms:R3,
+    arp:{ voice:'musicbox', step:.5, pat:[0,1,2,1,2,1], vel:.07 },
+    pad:{ voice:'pad', vel:.05 },
+    bass:{ voice:'bass', vel:.15, pat:[[0,1.6,'r'],[2,.6,'f']] },
+    tick:{ step:.5, pat:[.5,0,.3,.5,0,.3], vel:.02 } },
+  musicbox: { label:'輕快音樂盒', bpm:112, beats:4, mode:'major',
+    progs:[['I','IV','V','I'],['I','vi','IV','V']],
+    lead:'musicbox', leadVel:.23, leadIn:2, rhythms:R4,
+    arp:{ voice:'marimba', step:.5, pat:[0,1,2,3,2,1,2,1], vel:.075 },
+    pad:{ voice:'pad', vel:.035 },
+    bass:{ voice:'bass', vel:.17, pat:[[0,1.5,'r'],[2,1.5,'f']] },
+    tick:{ step:.5, pat:[.7,0,.35,0,.7,0,.35,.35], vel:.022 } },
+  folk: { label:'木吉他民謠', bpm:96, beats:4, mode:'any', minorBias:.3,
+    progs:[['I','IV','I','V'],['I','V','vi','IV'],['I','vi','IV','V']],
+    progsMinor:[['i','VII','i','VII'],['i','VII','VI','VII']],
+    lead:'pluck', leadVel:.2, leadIn:2, rhythms:R4,
+    arp:{ voice:'pluck', step:.5, pat:[0,1,2,3,2,1,0,1], vel:.08 },
+    pad:{ voice:'strings', vel:.028 },
+    bass:{ voice:'bass', vel:.17, pat:[[0,1.8,'r'],[2,1.8,'f']] } },
+  indie: { label:'清新樂隊', bpm:104, beats:4, mode:'major',
+    progs:[['I','V','vi','IV'],['vi','IV','I','V'],['I','vi','IV','V']],
+    lead:'epiano', leadVel:.2, leadIn:4, rhythms:R4,
+    arp:{ voice:'pluck', step:.5, pat:[0,1,2,3,2,1,2,1], vel:.075 },
+    pad:{ voice:'strings', vel:.032 },
+    bass:{ voice:'bass', vel:.17, pat:[[0,1.5,'r'],[2,1.5,'f']] },
+    tick:{ step:.5, pat:[.8,0,.4,.4,.8,0,.4,.4], vel:.02 } },
+  jazz: { label:'爵士', bpm:88, beats:4, mode:'any', minorBias:.35, swing:.34, seventh:true,
+    progs:[['ii','V','I','vi'],['I','vi','ii','V'],['iii','vi','ii','V']],
+    progsMinor:[['ii','V','i','VI'],['iv','VII','i','V']],
+    lead:'epiano', leadVel:.21, leadIn:4, rhythms:R4,
+    arp:{ voice:'epiano', step:.5, pat:[-1,-1,'c',-1,-1,'c',-1,-1], vel:.085 },
+    bass:{ voice:'bass', vel:.19, pat:[[0,1.6,'r'],[2,1.2,'f'],[3.5,.5,'t']] },
+    tick:{ step:.5, pat:[.9,.3,.6,.3,.9,.3,.6,.3], vel:.03 } },
+  lofi: { label:'慢拍', bpm:78, beats:4, mode:'any', minorBias:.45, swing:.2, seventh:true,
+    progs:[['I','vi','IV','V'],['vi','IV','I','V']],
+    progsMinor:[['i','VI','III','VII'],['i','iv','VI','V']],
+    lead:'epiano', leadVel:.19, leadIn:4, rhythms:R4SLOW,
+    arp:{ voice:'epiano', step:.5, pat:[0,2,1,3,2,1,3,2], vel:.07 },
+    pad:{ voice:'pad', vel:.045 },
+    bass:{ voice:'bass', vel:.19, pat:[[0,1.6,'r'],[2.5,1,'f']] },
+    tick:{ step:.5, pat:[.7,0,.4,0,.7,0,.4,.4], vel:.02 } },
+  waltz: { label:'華爾茲', bpm:116, beats:3, mode:'any', minorBias:.25,
+    progs:[['I','IV','V','I'],['I','vi','ii','V'],['I','V','vi','IV']],
+    progsMinor:[['i','VI','III','VII'],['i','iv','v','i']],
+    lead:'piano', leadVel:.2, leadIn:4, rhythms:R3,
+    arp:{ voice:'piano', step:1, pat:[-1,'c','c'], vel:.085 },
+    pad:{ voice:'strings', vel:.028 },
+    bass:{ voice:'bass', vel:.19, pat:[[0,1.1,'r'],[1,.5,'f'],[2,.5,'r']] } },
+  march: { label:'明亮進行曲', bpm:118, beats:4, mode:'major',
+    progs:[['I','IV','V','I'],['I','V','IV','V'],['I','vi','IV','V']],
+    lead:'marimba', leadVel:.21, leadIn:2, rhythms:R4,
+    arp:{ voice:'pluck', step:.5, pat:[0,1,2,3,2,1,2,1], vel:.06 },
+    pad:{ voice:'strings', vel:.03 },
+    bass:{ voice:'bass', vel:.19, pat:[[0,.8,'r'],[1,.5,'f'],[2,.8,'r'],[3,.5,'f']] },
+    tick:{ step:.5, pat:[.8,0,.5,.4,.8,0,.5,.45], vel:.025 } },
+  anthem: { label:'熱血應援', bpm:128, beats:4, mode:'major',
+    progs:[['I','V','vi','IV'],['IV','V','iii','vi'],['vi','IV','I','V']],
+    lead:'piano', leadVel:.24, leadIn:4, rhythms:R4,
+    arp:{ voice:'piano', step:.5, pat:[0,1,2,3,2,1,2,1], vel:.085 },
+    pad:{ voice:'strings', vel:.05 },
+    bass:{ voice:'bass', vel:.2, pat:[[0,1.5,'r'],[1.5,.5,'r'],[2,1.5,'f'],[3.5,.5,'r']] },
+    tick:{ step:.5, pat:[.9,0,.5,.5,.9,0,.5,.5], vel:.03 } },
+  rock: { label:'輕搖滾', bpm:124, beats:4, mode:'any', minorBias:.65,
+    progs:[['I','V','vi','IV'],['I','vi','IV','V']],
+    progsMinor:[['i','VII','VI','VII'],['i','VI','III','VII'],['i','VII','iv','VI']],
+    lead:'pluck', leadVel:.2, leadIn:4, rhythms:R4,
+    arp:{ voice:'plucklow', step:.5, pat:[0,2,1,2,0,2,1,2], vel:.085 },
+    pad:{ voice:'strings', vel:.05 },
+    bass:{ voice:'bass', vel:.21, pat:[[0,.45,'r'],[.5,.45,'r'],[1,.45,'r'],[1.5,.45,'r'],[2,.45,'r'],[2.5,.45,'r'],[3,.45,'r'],[3.5,.45,'r']] },
+    tick:{ step:.5, pat:[1,0,1,0,1,0,1,0], vel:.034 } },
+  latin: { label:'陽光拉丁', bpm:104, beats:4, mode:'major',
+    progs:[['I','IV','V','I'],['vi','IV','I','V'],['I','V','vi','IV']],
+    lead:'marimba', leadVel:.21, leadIn:4, rhythms:R4,
+    arp:{ voice:'pluck', step:.5, pat:[0,-1,1,2,-1,3,2,-1], vel:.07 },
+    pad:{ voice:'strings', vel:.025 },
+    bass:{ voice:'bass', vel:.2, pat:[[0,.6,'r'],[1.5,.5,'r'],[2,.6,'f'],[3,.5,'r']] },
+    tick:{ step:.5, pat:[.8,.3,.5,.5,.8,.3,.6,.3], vel:.028 } },
+  disco: { label:'迪斯可', bpm:116, beats:4, mode:'any', minorBias:.35,
+    progs:[['I','V','vi','IV'],['vi','IV','I','V']],
+    progsMinor:[['i','VII','VI','VII'],['i','VI','III','VII']],
+    lead:'epiano', leadVel:.21, leadIn:4, rhythms:R4,
+    arp:{ voice:'pluck', step:.5, pat:[0,2,1,2,0,2,1,3], vel:.07 },
+    pad:{ voice:'strings', vel:.035 },
+    bass:{ voice:'bass', vel:.2, pat:[[0,.45,'r'],[.5,.45,'r'],[1,.45,'o'],[1.5,.45,'r'],[2,.45,'r'],[2.5,.45,'r'],[3,.45,'f'],[3.5,.45,'o']] },
+    tick:{ step:.5, pat:[.8,0,.6,.2,.8,0,.6,.2], vel:.028 } },
+  synth: { label:'合成氛圍', bpm:96, beats:4, mode:'any', minorBias:.5, seventh:true,
+    progs:[['I','vi','IV','V'],['vi','IV','I','V']],
+    progsMinor:[['i','VII','VI','VII'],['i','VI','III','VII']],
+    lead:'epiano', leadVel:.18, leadIn:2, rhythms:R4SLOW,
+    arp:{ voice:'epiano', step:.5, pat:[0,2,1,2,3,2,1,2], vel:.06 },
+    pad:{ voice:'pad', vel:.06 },
+    bass:{ voice:'bass', vel:.17, pat:[[0,2.5,'r'],[2.5,1.2,'f']] },
+    tick:{ step:.5, pat:[.4,0,.2,0,.4,0,.2,0], vel:.012 } },
+  ambient: { label:'環境', bpm:56, beats:4, mode:'any', minorBias:.5,
+    progs:[['I','IV'],['IV','I'],['vi','IV']],
+    progsMinor:[['i','VI'],['i','VII']],
+    lead:'bell', leadVel:.14, leadIn:8, rhythms:R4SLOW,
+    arp:{ voice:'bell', step:1, pat:[0,-1,2,-1], vel:.045 },
+    pad:{ voice:'pad', vel:.075 },
+    bass:{ voice:'bass', vel:.12, pat:[[0,3,'r']] } },
+  chamber: { label:'室內樂', bpm:78, beats:4, mode:'any', minorBias:.35,
+    progs:[['I','IV','V','I'],['I','vi','ii','V']],
+    progsMinor:[['i','iv','V','i'],['i','VI','iv','V']],
+    lead:'flute', leadVel:.18, leadIn:0, rhythms:R4,
+    arp:{ voice:'piano', step:.5, pat:[0,1,2,1,3,1,2,1], vel:.085 },
+    pad:{ voice:'strings', vel:.04 },
+    bass:{ voice:'bass', vel:.17, pat:[[0,2,'r'],[2,2,'f']] } },
+  opera: { label:'歌劇詠嘆', bpm:80, beats:4, mode:'any', minorBias:.55,
+    progs:[['I','IV','V','I'],['I','vi','IV','V']],
+    progsMinor:[['i','VI','iv','V'],['i','iv','V','i']],
+    lead:'strings', leadVel:.2, leadIn:2, rhythms:R4SLOW,
+    arp:{ voice:'piano', step:.5, pat:[0,1,2,3,2,1,2,1], vel:.06 },
+    pad:{ voice:'organ', vel:.035 },
+    bass:{ voice:'bass', vel:.19, pat:[[0,2,'r'],[2,1.6,'f'],[3.5,.4,'r']] } },
+  virtuoso: { label:'炫技鋼琴', bpm:132, beats:4, mode:'minor', loops:3,
+    progs:[['i','VI','III','VII'],['i','iv','VI','V'],['i','VII','VI','V']],
+    lead:'piano', leadVel:.22, leadIn:4,
+    rhythms:[ [[0,.5],[.5,.5],[1,.5],[1.5,.5],[2,.5],[2.5,.5],[3,.5],[3.5,.5]],
+              [[0,1],[1,.5],[1.5,.5],[2,1],[3,.5],[3.5,.5]] ],
+    arp:{ voice:'piano', step:.25, pat:[0,1,2,3,2,1,0,1,2,3,2,1,2,3,2,1], vel:.07 },
+    pad:{ voice:'strings', vel:.04 },
+    bass:{ voice:'bass', vel:.2, pat:[[0,1,'r'],[1,.5,'r'],[2,1,'f'],[3,.5,'r']] },
+    tick:{ step:.5, pat:[.6,0,.3,0,.6,0,.3,0], vel:.018 } },
+  ragtime: { label:'散拍鋼琴', bpm:106, beats:4, mode:'major', swing:.18,
+    progs:[['I','IV','V','I'],['I','vi','ii','V']],
+    lead:'piano', leadVel:.21, leadIn:4, rhythms:R4,
+    arp:{ voice:'piano', step:.5, pat:['c',-1,-1,'c',-1,-1,'c',-1], vel:.085 },
+    bass:{ voice:'bass', vel:.2, pat:[[0,.8,'r'],[1,.4,'f'],[2,.8,'r'],[3,.4,'f']] },
+    tick:{ step:.5, pat:[.5,0,.25,0,.5,0,.25,0], vel:.015 } },
+  country: { label:'鄉村彈跳', bpm:122, beats:4, mode:'major', swing:.12,
+    progs:[['I','IV','I','V'],['I','V','IV','V']],
+    lead:'pluck', leadVel:.2, leadIn:4, rhythms:R4,
+    arp:{ voice:'pluck', step:.5, pat:[-1,'c',-1,'c',-1,'c',-1,'c'], vel:.08 },
+    bass:{ voice:'bass', vel:.21, pat:[[0,.8,'r'],[1,.5,'f'],[2,.8,'r'],[3,.5,'f']] },
+    tick:{ step:.5, pat:[.6,0,.3,.3,.6,0,.3,.3], vel:.02 } }
+};
+var BASS_DEG = { r:0, f:4, t:2, o:7 };
+
+/* ============================================================
+   2.5 真實旋律表：僅收錄「公有領域」作品的主題（簡化編訂）
+   key = '角色ID:曲目序'，值：
+   { name:曲名, tonic:調性音級, mode:'major'|'minor'|'dorian', bpm, beats:每小節拍數,
+     bars, leadIn:主題進場小節, voice:主奏音色(可省), prog:和弦進行(可省, 逐小節循環),
+     mel:[[midi|null, 拍長], ...] （C4=60；公有領域主題之簡化編訂） }
+============================================================ */
+var MELO = {
+  'F:3': { name:'莫札特〈小星星變奏曲〉主題', tonic:0, mode:'major', bpm:106, beats:4, bars:12, leadIn:0,
+    voice:'musicbox', prog:['I','IV','I','V','I','I','I','IV','I','V','I','IV'],
+    mel:[[60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],
+         [65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2],
+         [67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2],
+         [67,1],[67,1],[65,1],[65,1],[64,1],[64,1],[62,2],
+         [60,1],[60,1],[67,1],[67,1],[69,1],[69,1],[67,2],
+         [65,1],[65,1],[64,1],[64,1],[62,1],[62,1],[60,2]] },
+  'I:0': { name:'傳統民謠〈Scarborough Fair〉', tonic:2, mode:'dorian', bpm:100, beats:3, bars:16, leadIn:1,
+    voice:'pluck', prog:['i','VII','VI','VII','i','VII','VI','VII'],
+    mel:[[69,.5],[69,.5],[76,1],[69,1],
+         [71,1],[72,.5],[71,.5],[69,1],
+         [76,1],[76,1],[74,1],
+         [72,.5],[73,.5],[72,.5],[69,.5],[67,1],
+         [69,.5],[69,.5],[76,1],[69,1],
+         [71,1],[72,.5],[71,.5],[69,1],
+         [76,1],[76,1],[74,1],
+         [72,.5],[73,.5],[72,.5],[69,.5],[69,1]] },
+  'E:3': { name:'薩提〈Gymnopédie No.1〉', tonic:2, mode:'major', bpm:66, beats:3, bars:16, leadIn:2,
+    voice:'piano',
+    mel:[[74,3],
+         [76,1],[78,1],[79,1],
+         [78,3],
+         [76,1],[74,1],[73,1],
+         [74,3],
+         [73,1],[71,1],[69,1],
+         [71,3],
+         [74,3]] },
+  'B:3': { name:'巴哈〈平均律 C 大調前奏曲〉BWV 846', tonic:0, mode:'major', bpm:76, beats:4, bars:16, leadIn:0,
+    voice:'piano', prog:['I','I','I','ii'],
+    mel:[[60,.5],[64,.5],[67,.5],[72,.5],[76,.5],[72,.5],[67,.5],[64,.5],
+         [60,.5],[64,.5],[67,.5],[72,.5],[76,.5],[72,.5],[67,.5],[64,.5],
+         [60,.5],[64,.5],[67,.5],[72,.5],[76,.5],[72,.5],[67,.5],[64,.5],
+         [62,.5],[65,.5],[69,.5],[74,.5],[77,.5],[74,.5],[69,.5],[65,.5]] },
+  'I:2': { name:'普契尼〈O Mio Babbino Caro〉', tonic:8, mode:'major', bpm:62, beats:4, bars:16, leadIn:2,
+    voice:'strings', prog:['I','IV','vi','ii','V','I','IV','I'],
+    mel:[[75,2],[72,1],[70,1],
+         [68,2],[70,1],[72,1],
+         [72,1],[70,1],[68,2],
+         [70,1],[72,1],[75,2],
+         [77,2],[75,1],[72,1],
+         [75,1],[72,1],[70,2],
+         [68,1],[70,1],[72,1],[75,1],
+         [72,4]] },
+  'I:3': { name:'巴哈〈郭德堡變奏曲〉Aria', tonic:7, mode:'major', bpm:72, beats:3, bars:16, leadIn:1,
+    voice:'piano',
+    mel:[[79,1],[78,.5],[79,.5],[81,.5],[83,.5],
+         [83,1],[84,.5],[83,.5],[81,.5],[79,.5],
+         [78,1],[79,.5],[78,.5],[76,.5],[74,.5],
+         [79,3],
+         [74,1],[76,.5],[74,.5],[72,.5],[71,.5],
+         [72,1],[74,.5],[72,.5],[71,.5],[67,.5],
+         [69,1],[71,.5],[69,.5],[67,.5],[66,.5],
+         [67,3]] },
+  'U:0': { name:'巴哈〈G 弦之歌〉Air', tonic:2, mode:'major', bpm:64, beats:4, bars:16, leadIn:1,
+    voice:'strings',
+    mel:[[78,4],
+         [76,2],[74,2],
+         [73,2],[74,2],
+         [71,4],
+         [76,1],[78,1],[79,1],[81,1],
+         [83,1],[81,1],[79,1],[78,1],
+         [79,2],[78,2],
+         [78,4]] },
+  'U:2': { name:'普契尼〈Nessun Dorma〉', tonic:7, mode:'major', bpm:66, beats:4, bars:16, leadIn:2,
+    voice:'strings',
+    mel:[[71,2],[69,1],[67,1],
+         [67,1],[69,1],[67,2],
+         [71,2],[69,1],[67,1],
+         [69,1],[67,2],[62,1],
+         [67,1],[69,1],[71,1],[74,1],
+         [76,1],[78,1],[79,2],
+         [79,1],[78,1],[79,2],
+         [79,4]] },
+  'U:3': { name:'李斯特〈Consolation No.3〉', tonic:1, mode:'major', bpm:60, beats:4, bars:16, leadIn:2,
+    voice:'piano',
+    mel:[[77,2],[75,1],[73,1],
+         [73,2],[70,2],
+         [75,2],[73,1],[72,1],
+         [68,4],
+         [77,2],[75,1],[73,1],
+         [73,1],[75,1],[77,2],
+         [75,2],[73,1],[72,1],
+         [68,4]] },
+  'W:1': { name:'德布西〈月光〉Clair de Lune', tonic:1, mode:'major', bpm:54, beats:3, bars:16, leadIn:2,
+    voice:'piano',
+    mel:[[68,3],
+         [77,1.5],[75,1.5],
+         [72,3],
+         [68,1],[72,1],[75,1],
+         [77,3],
+         [80,1.5],[77,1.5],
+         [75,3],
+         [72,3]] },
+  'G:3': { name:'喬普林〈The Entertainer〉', tonic:0, mode:'major', bpm:100, beats:4, bars:16, leadIn:0,
+    voice:'piano',
+    mel:[[74,.25],[75,.25],[76,.25],[72,.25],[76,.25],[72,.25],[76,.5],
+         [74,.25],[75,.25],[76,.25],[72,.25],[76,.25],[72,.25],[76,.5],
+         [74,.25],[75,.25],[76,.25],[72,.25],[76,.25],[72,.25],[76,.5],
+         [74,.25],[75,.25],[76,.25],[72,.25],[76,.25],[72,.25],[76,.5],
+         [76,.5],[72,.5],[76,.5],[72,.5],[76,.5],[72,.5],[76,1],
+         [74,.25],[75,.25],[76,.25],[72,.25],[76,.25],[72,.25],[76,.5],
+         [74,.25],[75,.25],[76,.25],[72,.25],[76,.25],[72,.25],[76,.5]] },
+  'Z:3': { name:'貝多芬〈悲愴〉第二樂章主題', tonic:8, mode:'major', bpm:72, beats:4, bars:16, leadIn:1,
+    voice:'strings',
+    mel:[[72,2],[70,1],[72,1],[68,2],[65,1],[67,1],[68,2],[70,1],[72,1],[68,4]] },
+  'S:3': { name:'蕭邦〈降 E 大調夜曲〉Op.9 No.2', tonic:3, mode:'major', bpm:64, beats:4, bars:16, leadIn:1,
+    voice:'piano',
+    mel:[[70,2],[67,1],[65,1],
+         [67,2],[70,2],
+         [75,1],[74,.5],[72,.5],[70,2],
+         [67,4],
+         [70,2],[67,1],[65,1],
+         [67,2],[70,2],
+         [75,1],[77,1],[79,2],
+         [79,1.5],[75,.5],[70,2]] },
+  'C:3': { name:'蕭邦〈E 小調前奏曲〉Op.28 No.4', tonic:4, mode:'minor', bpm:54, beats:4, bars:16, leadIn:1,
+    voice:'strings',
+    mel:[[71,1],[71,1],[71,1],[71,1],
+         [70,1],[71,.5],[70,.5],[69,1],[69,1],
+         [68,1],[67,.5],[66,.5],[65,1],[65,1],
+         [64,2],[62,2],
+         [71,1],[71,1],[71,1],[71,1],
+         [70,1],[71,.5],[70,.5],[69,1],[69,1],
+         [68,1],[67,.5],[66,.5],[65,1],[65,1],
+         [64,4]] },
+  'D:3': { name:'德布西〈Rêverie〉', tonic:5, mode:'major', bpm:66, beats:4, bars:16, leadIn:2,
+    voice:'piano',
+    mel:[[69,2],[72,1],[74,1],
+         [72,2],[70,1],[69,1],
+         [67,2],[65,1],[67,1],
+         [69,4],
+         [69,1],[72,1],[74,1],[77,1],
+         [76,1],[74,1],[72,2],
+         [70,1],[72,1],[74,1],[76,1],
+         [77,2],[69,2]] },
+  'V:3': { name:'蕭邦〈升 C 小調夜曲〉', tonic:1, mode:'minor', bpm:58, beats:4, bars:16, leadIn:1,
+    voice:'piano',
+    mel:[[68,2],[71,1],[73,1],
+         [71,1],[68,2],[66,1],
+         [68,1],[71,1],[73,2],
+         [71,1],[68,1],[66,2],
+         [68,2],[71,1],[73,1],
+         [75,1],[73,1],[71,2],
+         [68,2],[66,1],[64,1],
+         [61,4]] },
+  'T:3': { name:'蕭邦〈英雄波蘭舞曲〉Op.53', tonic:9, mode:'major', bpm:126, beats:3, bars:16, leadIn:2,
+    voice:'piano',
+    mel:[[76,.75],[75,.25],[76,1],[78,1],
+         [79,1.5],[78,.5],[76,1],
+         [76,.75],[75,.25],[76,1],[73,1],
+         [74,2],[73,1],
+         [76,.75],[75,.25],[76,1],[78,1],
+         [79,1.5],[81,1.5],
+         [83,1.5],[81,1.5],
+         [69,3]] },
+  'M:3': { name:'拉威爾〈悼念公主的帕凡舞曲〉', tonic:7, mode:'minor', bpm:68, beats:4, bars:16, leadIn:2,
+    voice:'strings',
+    mel:[[74,2],[70,1],[69,1],
+         [67,2],[70,2],
+         [74,2],[70,1],[69,1],
+         [67,2],[74,2],
+         [79,2],[76,1],[74,1],
+         [72,2],[74,2],
+         [77,2],[74,1],[72,1],
+         [70,2],[67,2]] },
+  'R:3': { name:'蕭邦〈革命練習曲〉Op.10 No.12', tonic:0, mode:'minor', bpm:76, beats:4, bars:16, leadIn:2,
+    voice:'piano',
+    mel:[[72,1.5],[71,.5],[72,1],[68,1],
+         [67,2],[65,1],[63,1],
+         [67,1.5],[68,.5],[67,1],[65,1],
+         [63,1],[65,1],[67,2]] },
+  'P:3': { name:'蓋希文〈藍色狂想曲〉開場主題', tonic:10, mode:'major', bpm:116, beats:4, bars:16, leadIn:2,
+    voice:'piano',
+    mel:[[70,2],[72,.25],[73,.25],[74,.5],[77,1],
+         [77,1],[75,.5],[73,.5],[72,.5],[70,.5],[67,1],
+         [70,2],[72,.25],[73,.25],[74,.5],[77,1],
+         [79,1],[77,.5],[75,.5],[73,2]] },
+  'X:3': { name:'葛利格〈山魔王的宮殿〉', tonic:11, mode:'minor', bpm:140, beats:4, bars:16, leadIn:0,
+    voice:'pluck', prog:['i','i','V','i','i','i','V','i'],
+    mel:[[71,.5],[73,.5],[74,.5],[76,.5],[74,.5],[71,.5],[74,1],
+         [73,.5],[70,.5],[73,3],
+         [71,.5],[73,.5],[74,.5],[76,.5],[74,.5],[71,.5],[74,1],
+         [73,.5],[70,.5],[73,3],
+         [74,.5],[76,.5],[78,.5],[79,.5],[78,.5],[74,.5],[78,1],
+         [76,.5],[73,.5],[76,3],
+         [76,.5],[78,.5],[79,.5],[81,.5],[79,.5],[76,.5],[79,1],
+         [78,.5],[74,.5],[78,3]] },
+  'H:3': { name:'聖桑〈死之舞〉主題', tonic:7, mode:'minor', bpm:126, beats:3, bars:16, leadIn:2,
+    voice:'pluck',
+    mel:[[74,1],[74,1],[74,1],
+         [79,1.5],[83,1.5],
+         [81,1],[79,1],[78,1],
+         [79,3],
+         [79,.5],[78,.5],[79,2],
+         [83,.5],[81,.5],[79,.5],[78,.5],[75,1],
+         [78,.5],[79,.5],[78,1],[74,1],
+         [79,3]] }
+};
+
+function makeRng(seedStr){
+  var h = 2166136261 >>> 0;
+  for(var i=0;i<seedStr.length;i++){ h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; }
+  var a = h >>> 0;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function genLoop(styleKey, seedBase, melDef){
+  var st = STYLES[styleKey] || STYLES.ballad;
+  var bpb = (melDef && melDef.beats) || st.beats || 4;
+  var bars = (melDef && melDef.bars) || st.bars || 16;
+  var bpm = (melDef && melDef.bpm) || st.bpm;
+  var beatDur = 60 / bpm;
+  var mode = melDef ? melDef.mode : (st.mode || 'major');
+  if(mode === 'any') mode = (st.progsMinor && makeRng(seedBase + '|mode')() < (st.minorBias || 0.4)) ? 'minor' : 'major';
+  var progs = ((mode === 'minor' || mode === 'dorian') && st.progsMinor) ? st.progsMinor : st.progs;
+  var prog = (melDef && melDef.prog) ? melDef.prog
+    : progs[Math.floor(makeRng(seedBase + '|prog')() * progs.length)];
+  var tonicList = TONICS[mode] || TONICS.major;
+  var tonicPc = melDef ? melDef.tonic
+    : tonicList[Math.floor(makeRng(seedBase + '|key')() * tonicList.length)];
+  var sc = SCALES[mode], sev = !!st.seventh;
+  function dm(deg, oct){
+    var o = Math.floor(deg / 7), i = deg - o * 7;
+    return 48 + tonicPc + sc[i] + 12 * (o + oct);
+  }
+  var ev = [];
+  var leadIn = melDef ? (melDef.leadIn != null ? melDef.leadIn : 0) : (st.leadIn == null ? 4 : st.leadIn);
+  var melCursor = 0, melIdx = 0, melBeat0 = leadIn * bpb;
+  for(var bar=0; bar<bars; bar++){
+    var ch = prog[bar % prog.length];
+    var deg = ROM[ch.replace('7','').toUpperCase()];
+    var barBeat = bar * bpb;
+    var rng = makeRng(seedBase + '|' + bar);
+    function jit(){ return 0.88 + rng() * 0.24; }
+    var triad = [dm(deg,0), dm(deg+2,0), dm(deg+4,0)];
+    if(sev) triad.push(dm(deg+6,0));
+    var ladder = [dm(deg,1), dm(deg+2,1), dm(deg+4,1), dm(deg+7,1)];
+    var comp = [dm(deg,1), dm(deg+2,1), dm(deg+4,1)];
+    var i, off;
+    /* 鋪底和聲 */
+    if(st.pad){
+      for(i=0;i<triad.length;i++) ev.push({ b:barBeat, v:st.pad.voice, m:triad[i], d:bpb*0.98, vel:st.pad.vel * jit() });
+    }
+    /* 低音 */
+    if(st.bass){
+      for(i=0;i<st.bass.pat.length;i++){
+        var bp = st.bass.pat[i];
+        ev.push({ b:barBeat + bp[0], v:st.bass.voice, m:dm(deg - 7 + BASS_DEG[bp[2]], 0), d:bp[1], vel:st.bass.vel * jit() });
+      }
+    }
+    /* 分解和弦／和弦按壓 */
+    if(st.arp){
+      var arp = st.arp;
+      for(i=0;i<arp.pat.length;i++){
+        var pt = arp.pat[i];
+        if(pt === -1) continue;
+        off = i * arp.step;
+        if(st.swing && arp.step <= 0.5 && (i % 2 === 1)) off += st.swing * arp.step;
+        if(pt === 'c'){
+          for(var q=0;q<comp.length;q++) ev.push({ b:barBeat + off, v:arp.voice, m:comp[q], d:arp.step*1.5, vel:arp.vel*1.9*jit() });
+        } else {
+          var acc = off < 0.001 ? 1 : (Math.abs(off - Math.round(off)) < 0.02 ? 0.85 : 0.72);
+          ev.push({ b:barBeat + off, v:arp.voice, m:ladder[pt % 4], d:arp.step*0.95, vel:arp.vel*acc*jit() });
+        }
+      }
+    }
+    /* 鼓刷／沙鈴 */
+    if(st.tick){
+      var tk = st.tick;
+      for(i=0;i<tk.pat.length;i++){
+        if(tk.pat[i] <= 0) continue;
+        off = i * tk.step;
+        if(st.swing && tk.step <= 0.5 && (i % 2 === 1)) off += st.swing * tk.step;
+        ev.push({ b:barBeat + off, v:'tick', m:0, d:0.04, vel:tk.vel * tk.pat[i] * jit() });
+      }
+    }
+    /* 主旋律：真實旋律（公有領域主題）或原創印象樂句 */
+    if(melDef){
+      if(bar >= leadIn){
+        while(melCursor < (bar + 1) * bpb){
+          var nd = melDef.mel[melIdx % melDef.mel.length];
+          if(nd[0] !== null && melCursor >= bar * bpb){
+            ev.push({ b:melCursor, v:melDef.voice || st.lead, m:nd[0], d:Math.max(0.24, nd[1] * 0.94),
+              vel:(st.leadVel || 0.22) * (melCursor === melBeat0 ? 1 : 0.84) * jit() });
+          }
+          melCursor += nd[1]; melIdx++;
+        }
+      }
+    } else if(st.lead && bar >= leadIn){
+      var rh = st.rhythms[Math.floor(rng() * st.rhythms.length)];
+      var tones = [ladder[0], ladder[1], ladder[2], ladder[3], dm(deg+9,1)];
+      var idx = Math.floor(rng() * 4), dir = rng() < 0.5 ? 1 : -1;
+      for(var k=0;k<rh.length;k++){
+        var loff = rh[k][0], ldur = rh[k][1];
+        if(k > 0){
+          if(rng() < 0.16){ /* 同音重複 */ }
+          else {
+            idx += dir;
+            if(idx > 4){ idx = 3; dir = -1; } else if(idx < 0){ idx = 1; dir = 1; }
+            if(rng() < 0.3) dir = -dir;
+          }
+        }
+        ev.push({ b:barBeat + loff, v:st.lead, m:tones[idx], d:Math.max(0.24, ldur*0.94),
+          vel:st.leadVel * (loff === 0 ? 1 : 0.82) * jit() });
+      }
+    }
+  }
+  ev.sort(function(a,b){ return a.b - b.b; });
+  var totalBeats = bars * bpb;
+  return {
+    ev: ev, evList: ev, beats: bpb, bars: bars, beatDur: beatDur, bpm: bpm,
+    loopBeats: totalBeats, loopDur: totalBeats * beatDur, loops: st.loops || 2,
+    mode: mode, tonicPc: tonicPc, prog: prog,
+    keyText: KEYNAMES[tonicPc] + ' ' + (mode === 'minor' ? '小調' : mode === 'dorian' ? '多利亞調式' : '大調'),
+    label: st.label, real: !!melDef, melName: melDef ? melDef.name : null
+  };
+}
+
+/* ============================================================
+   3. 聲音引擎：Web Audio 合成 + 黑膠底噪 + 空間殘響
+============================================================ */
+var VOICES = {
+  piano:    { o:[['triangle',1,1,0],['sine',2,0.3,0]], att:0.006, rel:0.35, hold:0.5, ring:1.05, filt:[1500,0.6] },
+  epiano:   { o:[['sine',1,1,0],['sine',2,0.3,0.06],['sine',3,0.1,0]], att:0.012, rel:0.4, hold:0.55, ring:1.15, filt:[2600,0.5] },
+  musicbox: { o:[['sine',1,1,0],['sine',3,0.18,0],['sine',5.4,0.06,0]], att:0.003, rel:0.35, hold:0.22, ring:1.9 },
+  bell:     { o:[['sine',1,0.9,0],['triangle',2.76,0.22,0],['sine',5.4,0.07,0]], att:0.004, rel:0.5, hold:0.2, ring:2.2 },
+  marimba:  { o:[['sine',1,1,0],['sine',4,0.22,0]], att:0.004, rel:0.25, hold:0.25, ring:1.3 },
+  pluck:    { o:[['sawtooth',1,0.42,0],['triangle',1,0.55,8]], att:0.005, rel:0.25, hold:0.35, ring:1.0, filt:[1900,1.1] },
+  plucklow: { o:[['sawtooth',1,0.5,0],['square',0.5,0.22,0]], att:0.006, rel:0.22, hold:0.4, ring:1.0, filt:[720,1.3] },
+  flute:    { o:[['sine',1,1,0],['triangle',2,0.14,0]], att:0.075, rel:0.22, hold:0.85, ring:1.0, vib:[5.3,10] },
+  strings:  { o:[['sawtooth',1,0.36,-7],['sawtooth',1,0.36,7],['triangle',0.5,0.3,0]], att:0.24, rel:0.45, hold:0.82, ring:1.1, filt:[1250,0.6] },
+  pad:      { o:[['sawtooth',1,0.26,-9],['sawtooth',1,0.26,9],['sine',0.5,0.4,0]], att:0.9, rel:1.1, hold:0.85, ring:1.15, filt:[760,0.5] },
+  organ:    { o:[['sine',1,0.62,0],['sine',2,0.28,0],['sine',3,0.13,0],['sine',4,0.07,0]], att:0.035, rel:0.35, hold:0.88, ring:1.0 },
+  bass:     { o:[['sine',1,0.9,0],['triangle',2,0.2,0]], att:0.012, rel:0.18, hold:0.72, ring:0.95, filt:[430,0.7] }
+};
+
+var Player = (function(){
+  var AC = window.AudioContext || window.webkitAudioContext;
+  var P = {
+    ctx:null, master:null, comp:null, analyser:null, rev:null, revSend:null, conv:null,
+    crackleGain:null, noiseBuf:null, bus:null, timer:null,
+    ready:false, playing:false, loop:null, track:null, bus:null,
+    baseStart:0, nextLoopAt:0, nextLoopIdx:0, posBeats:0, posElapsed:0,
+    vol:0.8, autoNext:true, onEnd:null, onState:null
+  };
+
+  function makeNoise(c){
+    var len = Math.floor(c.sampleRate * 2);
+    var b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+    for(var i=0;i<len;i++) d[i] = Math.random() * 2 - 1;
+    return b;
+  }
+  function makeImpulse(c, dur){
+    var len = Math.floor(c.sampleRate * dur);
+    var b = c.createBuffer(2, len, c.sampleRate);
+    for(var ch=0; ch<2; ch++){
+      var d = b.getChannelData(ch);
+      for(var i=0;i<len;i++){
+        var t = i / len;
+        var fadeIn = i < c.sampleRate * 0.01 ? i / (c.sampleRate * 0.01) : 1;
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - t, 2.8) * fadeIn * 0.55;
+      }
+    }
+    return b;
+  }
+  function makeCrackle(c){
+    var sr = c.sampleRate, len = Math.floor(sr * 3.2);
+    var b = c.createBuffer(1, len, sr), d = b.getChannelData(0);
+    var i, r = Math.random;
+    for(i=0;i<len;i++) d[i] = (r() * 2 - 1) * 0.010;
+    var pops = Math.floor(len / sr * 24);
+    for(var p=0;p<pops;p++){
+      var pos = Math.floor(r() * (len - 40));
+      var amp = 0.05 + 0.5 * r() * r();
+      var w = 1 + Math.floor(r() * 3);
+      for(i=0;i<w;i++) d[pos + i] += (r() * 2 - 1) * amp;
+      d[pos + w] += (r() * 2 - 1) * amp * -0.4;
+    }
+    return b;
+  }
+
+  function init(){
+    if(P.ready || !AC) return;
+    var c = P.ctx = new AC();
+    P.master = c.createGain(); P.master.gain.value = P.vol * 0.9;
+    P.comp = c.createDynamicsCompressor();
+    if(P.comp.threshold) P.comp.threshold.value = -16;
+    P.comp.knee.value = 18; P.comp.ratio.value = 3; P.comp.attack.value = 0.008; P.comp.release.value = 0.25;
+    P.analyser = c.createAnalyser(); P.analyser.fftSize = 128; P.analyser.smoothingTimeConstant = 0.82;
+    P.master.connect(P.comp); P.comp.connect(P.analyser); P.analyser.connect(c.destination);
+    /* 空間殘響 */
+    P.conv = c.createConvolver(); P.conv.buffer = makeImpulse(c, 2.6);
+    P.revSend = c.createGain(); P.revSend.gain.value = 0.32;
+    P.rev = c.createGain(); P.rev.gain.value = 0.75;
+    P.revSend.connect(P.conv); P.conv.connect(P.rev); P.rev.connect(P.master);
+    /* 黑膠底噪 */
+    P.noiseBuf = makeNoise(c);
+    var cs = c.createBufferSource(); cs.buffer = makeCrackle(c); cs.loop = true;
+    var hp = c.createBiquadFilter(); hp.type = 'lowpass'; hp.frequency.value = 5600;
+    P.crackleGain = c.createGain(); P.crackleGain.gain.value = 0;
+    cs.connect(hp); hp.connect(P.crackleGain); P.crackleGain.connect(P.master);
+    cs.start();
+    P.ready = true;
+  }
+
+  function newBus(){
+    var c = P.ctx, b = c.createGain(); b.gain.value = 1;
+    b.connect(P.master); b.connect(P.revSend);
+    return b;
+  }
+  function stopBus(fade){
+    var b = P.bus; if(!b) return;
+    P.bus = null;
+    var c = P.ctx, now = c.currentTime;
+    try{
+      b.gain.cancelScheduledValues(now);
+      b.gain.setValueAtTime(b.gain.value, now);
+      b.gain.linearRampToValueAtTime(0, now + fade);
+    }catch(e){}
+    setTimeout(function(){ try{ b.disconnect(); }catch(e){} }, (fade + 0.2) * 1000);
+  }
+  function setCrackle(on){
+    if(!P.ctx || !P.crackleGain) return;
+    var now = P.ctx.currentTime;
+    try{
+      P.crackleGain.gain.cancelScheduledValues(now);
+      P.crackleGain.gain.setValueAtTime(P.crackleGain.gain.value, now);
+      P.crackleGain.gain.linearRampToValueAtTime(on ? 0.05 : 0, now + 0.35);
+    }catch(e){}
+  }
+
+  function playNote(name, midi, when, dur, vel, bus){
+    var v = VOICES[name]; if(!v) return;
+    var c = P.ctx;
+    var f = 440 * Math.pow(2, (midi - 69) / 12);
+    if(!isFinite(f) || f <= 0) return;
+    var ring = dur * v.ring;
+    var end = when + Math.max(v.att + 0.04, ring);
+    var stopAt = end + v.rel + 0.06;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, when);
+    g.gain.linearRampToValueAtTime(vel, when + v.att);
+    g.gain.exponentialRampToValueAtTime(Math.max(0.0002, vel * v.hold), end);
+    g.gain.exponentialRampToValueAtTime(0.0001, end + v.rel);
+    var out = g;
+    if(v.filt){
+      var fl = c.createBiquadFilter(); fl.type = 'lowpass';
+      fl.frequency.value = Math.min(16000, v.filt[0] + f * 0.6); fl.Q.value = v.filt[1];
+      g.connect(fl); out = fl;
+    }
+    out.connect(bus);
+    for(var i=0;i<v.o.length;i++){
+      var o = c.createOscillator();
+      o.type = v.o[i][0]; o.frequency.value = f * v.o[i][1]; o.detune.value = v.o[i][3];
+      var og = c.createGain(); og.gain.value = v.o[i][2];
+      o.connect(og); og.connect(g);
+      if(v.vib){
+        var lfo = c.createOscillator(); lfo.frequency.value = v.vib[0];
+        var lg = c.createGain(); lg.gain.value = v.vib[1];
+        lfo.connect(lg); lg.connect(o.detune);
+        lfo.start(when); lfo.stop(stopAt);
+      }
+      o.start(when); o.stop(stopAt);
+    }
+  }
+  function playTick(when, vel, bus){
+    var c = P.ctx;
+    var src = c.createBufferSource(); src.buffer = P.noiseBuf;
+    var bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 7200; bp.Q.value = 0.9;
+    var g = c.createGain();
+    g.gain.setValueAtTime(vel, when);
+    g.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+    src.connect(bp); bp.connect(g); g.connect(bus);
+    src.start(when, Math.random() * 1.4, 0.09);
+  }
+  function scheduleLoop(startAt, loop, fromBeat, bus){
+    var ev = loop.ev, bd = loop.beatDur, now = P.ctx.currentTime;
+    for(var i=0;i<ev.length;i++){
+      var e = ev[i];
+      if(e.b < fromBeat - 1e-4) continue;
+      var when = startAt + (e.b - fromBeat) * bd;
+      if(when < now - 0.04) continue;
+      if(e.v === 'tick') playTick(when, e.vel, bus);
+      else playNote(e.v, e.m, when, e.d * bd, e.vel, bus);
+    }
+  }
+
+  function emit(){ if(P.onState) P.onState(P.playing); }
+  function totalBeats(){ return P.loop ? P.loop.loopBeats * P.loop.loops : 0; }
+
+  function play(fromBeats, elapsedBeats){
+    if(!P.loop) return;
+    init();
+    if(!AC || !P.ctx) return;
+    if(P.ctx.state === 'suspended'){ try{ P.ctx.resume(); }catch(e){} }
+    var c = P.ctx, loop = P.loop;
+    stopBus(0.06);
+    var fb = clamp(fromBeats || 0, 0, loop.loopBeats - 0.001);
+    var eb = elapsedBeats == null ? fb : clamp(elapsedBeats, 0, totalBeats() - 0.001);
+    if(P.autoNext) eb = eb % totalBeats();
+    var startAt = c.currentTime + 0.07;
+    P.bus = newBus();
+    P.baseStart = startAt - eb * loop.beatDur;
+    P.posBeats = fb; P.posElapsed = eb;
+    scheduleLoop(startAt, loop, fb, P.bus);
+    P.nextLoopAt = startAt + (loop.loopBeats - fb) * loop.beatDur;
+    P.nextLoopIdx = Math.floor(eb / loop.loopBeats) + 1;
+    P.playing = true;
+    setCrackle(1);
+    if(!P.timer) P.timer = setInterval(tick, 30);
+    emit();
+    tick();
+  }
+  function pause(){
+    if(!P.playing) return;
+    if(P.ctx){
+      var now = P.ctx.currentTime;
+      P.posElapsed = clamp((now - P.baseStart) / P.loop.beatDur, 0, totalBeats());
+      P.posBeats = ((P.posElapsed % P.loop.loopBeats) + P.loop.loopBeats) % P.loop.loopBeats;
+      stopBus(0.12);
+      setCrackle(0);
+    }
+    P.playing = false;
+    emit();
+  }
+  function toggle(){
+    if(P.playing) pause();
+    else play(P.posBeats, P.autoNext ? P.posElapsed : P.posBeats);
+  }
+  function tick(){
+    if(!P.playing || !P.ctx || !P.loop) return;
+    var now = P.ctx.currentTime, loop = P.loop, loopDur = loop.loopDur;
+    if(P.bus === null){ P.bus = newBus(); }
+    if(P.autoNext){
+      var endAt = P.baseStart + totalBeats() * loop.beatDur;
+      while(P.nextLoopAt < endAt - 0.02 && P.nextLoopAt < now + 0.30){
+        scheduleLoop(P.nextLoopAt, loop, 0, P.bus);
+        P.nextLoopAt += loopDur; P.nextLoopIdx++;
+      }
+      if(now >= endAt - 0.02){
+        var cb = P.onEnd;
+        P.playing = false;
+        stopBus(0.05); setCrackle(0);
+        emit();
+        if(cb) cb();
+        return;
+      }
+    } else {
+      while(P.nextLoopAt < now + 0.35){
+        scheduleLoop(P.nextLoopAt, loop, 0, P.bus);
+        P.nextLoopAt += loopDur; P.nextLoopIdx++;
+      }
+    }
+  }
+  function load(track){
+    var was = P.playing;
+    if(was){ P.playing = false; stopBus(0.06); setCrackle(0); }
+    P.track = track;
+    P.loop = track.loop || (track.loop = genLoop(track.style, track.key, track.mel));
+    P.posBeats = 0; P.posElapsed = 0; P.nextLoopIdx = 0;
+    if(was) play(0, 0); else emit();
+  }
+  function currentElapsed(){
+    if(!P.ctx || !P.loop) return 0;
+    if(!P.playing) return P.posElapsed;
+    var now = P.ctx.currentTime;
+    var loopBeats = P.loop.loopBeats;
+    if(P.autoNext) return clamp((now - P.baseStart) / P.loop.beatDur, 0, totalBeats());
+    return (((now - P.baseStart) / P.loop.beatDur) % loopBeats + loopBeats) % loopBeats;
+  }
+  function seekRatio(r){
+    if(!P.loop) return;
+    r = clamp(r, 0, 0.999);
+    var loop = P.loop;
+    if(P.autoNext){
+      var eb = r * totalBeats();
+      play(eb % loop.loopBeats, eb);
+    } else {
+      play(r * loop.loopBeats, r * loop.loopBeats);
+    }
+  }
+  function setAutoNext(on){
+    if(P.autoNext === on) return;
+    var wasPlaying = P.playing;
+    var cur = wasPlaying ? currentElapsed() : 0; /* 依舊規則量到的位置 */
+    P.autoNext = on;
+    syncAutoBtn();
+    if(wasPlaying){
+      /* 依新規則換算：開 → 目前輪內位置；關 → 目前輪內位置（循環） */
+      var fb = P.autoNext ? cur : (cur % P.loop.loopBeats);
+      fb = ((fb % P.loop.loopBeats) + P.loop.loopBeats) % P.loop.loopBeats;
+      P.playing = false;
+      stopBus(0.08);
+      P.posBeats = fb; P.posElapsed = fb;
+      play(fb, fb);
+    }
+  }
+  function setVolume(v){
+    P.vol = clamp(v, 0, 1);
+    if(P.master && P.ctx){
+      var now = P.ctx.currentTime;
+      P.master.gain.cancelScheduledValues(now);
+      P.master.gain.setTargetAtTime(P.vol * 0.9, now, 0.04);
+    }
+  }
+  return {
+    get playing(){ return P.playing; },
+    get autoNext(){ return P.autoNext; },
+    get track(){ return P.track; },
+    get loop(){ return P.loop; },
+    get analyser(){ return P.analyser; },
+    get ctx(){ return P.ctx; },
+    load: load, play: function(){ play(0, 0); }, toggle: toggle, pause: pause,
+    currentElapsed: currentElapsed, seekRatio: seekRatio, setAutoNext: setAutoNext,
+    setVolume: setVolume,
+    set onEnd(fn){ P.onEnd = fn; }, set onState(fn){ P.onState = fn; }
+  };
+})();
+
+/* ============================================================
+   4. 唱片視覺：封套與圓標
+============================================================ */
+function drawSleeve(cv, ch){
+  var c = cv.getContext('2d'), S = cv.width;
+  var team = TEAMS[ch.team] || TEAMS.ALL;
+  var rng = makeRng('sleeve|' + ch.id);
+  var i, x, y;
+  c.setTransform(1,0,0,1,0,0);
+  c.clearRect(0, 0, S, S);
+  /* 底色＋團隊色光暈 */
+  c.fillStyle = '#16100c'; c.fillRect(0, 0, S, S);
+  var g = c.createRadialGradient(S*0.28, S*0.22, 8, S*0.5, S*0.52, S*0.82);
+  g.addColorStop(0, hexA(team.color, .62));
+  g.addColorStop(.5, hexA(team.deep, .55));
+  g.addColorStop(1, '#15100c');
+  c.fillStyle = g; c.fillRect(0, 0, S, S);
+  /* 紋理：直向紙紋 */
+  c.globalAlpha = .05;
+  for(i=0;i<90;i++){ c.fillStyle = (i%2 ? '#fff' : '#000'); c.fillRect(rng()*S, 0, 1, S); }
+  c.globalAlpha = 1;
+  /* 四種圖案輪替 */
+  var motif = Math.floor(rng() * 4);
+  c.save();
+  if(motif === 0){
+    /* 同心圓唱片紋 */
+    c.strokeStyle = hexA(team.light, .20); c.lineWidth = 2;
+    var ccx = S*0.76, ccy = S*0.24;
+    for(i=1;i<=11;i++){ c.beginPath(); c.arc(ccx, ccy, i*S*0.052, 0, Math.PI*2); c.stroke(); }
+  } else if(motif === 1){
+    /* 斜線 */
+    c.strokeStyle = hexA(team.light, .16); c.lineWidth = S*0.022;
+    for(i=-8;i<24;i++){ x = i*S*0.075; c.beginPath(); c.moveTo(x, S); c.lineTo(x + S*0.55, 0); c.stroke(); }
+  } else if(motif === 2){
+    /* 大圓太陽＋地平線＋星點 */
+    c.fillStyle = hexA(team.light, .28);
+    c.beginPath(); c.arc(S*0.70, S*0.30, S*0.21, 0, Math.PI*2); c.fill();
+    c.strokeStyle = hexA('#fbf4e8', .22); c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(S*0.08, S*0.62); c.lineTo(S*0.92, S*0.62); c.stroke();
+    c.fillStyle = 'rgba(251,244,232,.5)';
+    for(i=0;i<26;i++){ c.beginPath(); c.arc(rng()*S, rng()*S*0.55, 1 + rng()*1.6, 0, Math.PI*2); c.fill(); }
+  } else {
+    /* 雪點格 */
+    c.fillStyle = hexA(team.light, .26);
+    for(y=0;y<9;y++) for(x=0;x<9;x++){
+      var rr = 1.4 + rng()*2.2;
+      c.beginPath(); c.arc(S*0.1 + x*S*0.1 + (y%2)*S*0.05, S*0.14 + y*S*0.1, rr, 0, Math.PI*2); c.fill();
+    }
+  }
+  c.restore();
+  /* 底部暗帶 */
+  var gb = c.createLinearGradient(0, S*0.55, 0, S);
+  gb.addColorStop(0, 'rgba(13,9,6,0)'); gb.addColorStop(1, 'rgba(13,9,6,.88)');
+  c.fillStyle = gb; c.fillRect(0, S*0.55, S, S*0.45);
+  /* 細框 */
+  c.strokeStyle = hexA('#e3b56a', .55); c.lineWidth = 2;
+  c.strokeRect(S*0.045, S*0.045, S*0.91, S*0.91);
+  c.strokeStyle = hexA('#e3b56a', .2); c.lineWidth = 1;
+  c.strokeRect(S*0.066, S*0.066, S*0.868, S*0.868);
+  /* 上方小字 */
+  c.fillStyle = hexA('#f3d39a', .85);
+  c.font = '600 ' + (S*0.028) + 'px Georgia, "Times New Roman", serif';
+  c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  c.fillText('TWENTY-ONE VINYL · SIDE A', S*0.095, S*0.125);
+  var idxNo = 0;
+  for(i=0;i<CHARS.length;i++){ if(CHARS[i].id === ch.id){ idxNo = i + 1; break; } }
+  c.textAlign = 'right';
+  c.fillText('NO.' + (idxNo < 10 ? '0' : '') + idxNo, S*0.905, S*0.125);
+  /* 中央大字 */
+  var letter = ch.id === 'ALL' ? '21' : ch.id;
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.save();
+  c.shadowColor = 'rgba(0,0,0,.55)'; c.shadowBlur = S*0.03; c.shadowOffsetY = S*0.012;
+  c.fillStyle = '#fbf4e8';
+  var fs = letter.length > 1 ? S*0.3 : S*0.46;
+  c.font = '700 ' + fs + 'px Georgia, "Times New Roman", serif';
+  c.fillText(letter, S*0.5, S*0.46);
+  c.restore();
+  /* 名字 */
+  c.fillStyle = '#fbf4e8';
+  c.font = '600 ' + (S*0.055) + 'px "Microsoft JhengHei", "PingFang TC", sans-serif';
+  c.fillText(ch.id === 'ALL' ? '全屋輪播合輯' : (ch.id + ' · ' + ch.animal), S*0.5, S*0.735);
+  c.fillStyle = hexA('#f3d39a', .9);
+  c.font = '500 ' + (S*0.033) + 'px "Microsoft JhengHei", "PingFang TC", sans-serif';
+  c.fillText(ch.id === 'ALL' ? '一天版 · 五個時刻' : ch.arch, S*0.5, S*0.795);
+  /* 底部樂團風小字 */
+  c.fillStyle = 'rgba(246,234,216,.5)';
+  c.font = '600 ' + (S*0.024) + 'px Georgia, "Times New Roman", serif';
+  c.fillText(team.full, S*0.5, S*0.875);
+  c.fillStyle = 'rgba(246,234,216,.35)';
+  c.font = '500 ' + (S*0.022) + 'px Georgia, serif';
+  c.fillText('33⅓ RPM · STEREO · 2026', S*0.5, S*0.925);
+}
+
+function drawLabel(cv, ch, ti){
+  var c = cv.getContext('2d'), S = cv.width, R = S/2;
+  var team = TEAMS[ch.team] || TEAMS.ALL;
+  c.setTransform(1,0,0,1,0,0);
+  c.clearRect(0, 0, S, S);
+  c.save();
+  c.beginPath(); c.arc(R, R, R - 1, 0, Math.PI*2); c.clip();
+  var g = c.createRadialGradient(S*0.36, S*0.3, 4, R, R, R);
+  g.addColorStop(0, team.light); g.addColorStop(.42, team.color); g.addColorStop(1, team.deep);
+  c.fillStyle = g; c.fillRect(0, 0, S, S);
+  /* 細圈 */
+  c.strokeStyle = 'rgba(251,244,232,.55)'; c.lineWidth = 3;
+  c.beginPath(); c.arc(R, R, R*0.88, 0, Math.PI*2); c.stroke();
+  c.strokeStyle = 'rgba(20,12,7,.25)'; c.lineWidth = 1.5;
+  c.beginPath(); c.arc(R, R, R*0.64, 0, Math.PI*2); c.stroke();
+  /* 上弧字 */
+  c.fillStyle = 'rgba(251,244,232,.92)';
+  c.font = '600 ' + (S*0.068) + 'px Georgia, "Times New Roman", serif';
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('SIDE A · 33⅓ RPM', R, R*0.52);
+  /* 大字 */
+  var letter = ch.id === 'ALL' ? '♪' : ch.id;
+  c.save();
+  c.shadowColor = 'rgba(20,10,6,.45)'; c.shadowBlur = 8; c.shadowOffsetY = 3;
+  c.fillStyle = '#fbf4e8';
+  c.font = '700 ' + (S*0.42) + 'px Georgia, "Times New Roman", serif';
+  c.fillText(letter, R, R*1.03);
+  c.restore();
+  /* 名字 */
+  c.fillStyle = 'rgba(251,244,232,.95)';
+  c.font = '600 ' + (S*0.062) + 'px "Microsoft JhengHei", "PingFang TC", sans-serif';
+  c.fillText(ch.id === 'ALL' ? '全屋合輯' : ch.animal, R, R*1.42);
+  /* 下弧字 */
+  c.fillStyle = 'rgba(251,244,232,.75)';
+  c.font = '600 ' + (S*0.052) + 'px Georgia, serif';
+  c.fillText('TRACK 0' + (ti + 1) + ' · 2026', R, R*1.64);
+  c.restore();
+  /* 中心孔 */
+  c.fillStyle = '#140d09';
+  c.beginPath(); c.arc(R, R, S*0.055, 0, Math.PI*2); c.fill();
+  c.strokeStyle = 'rgba(251,244,232,.3)'; c.lineWidth = 2;
+  c.beginPath(); c.arc(R, R, S*0.055, 0, Math.PI*2); c.stroke();
+  /* 外緣陰影 */
+  c.strokeStyle = 'rgba(0,0,0,.4)'; c.lineWidth = 3;
+  c.beginPath(); c.arc(R, R, R - 1.5, 0, Math.PI*2); c.stroke();
+}
+
+/* ============================================================
+   5. UI
+============================================================ */
+/* 把資料攤平 */
+CHARS.forEach(function(ch, ci){
+  ch.idx = ci;
+  ch.tracks = ch.tr.map(function(r, ti){
+    return { t:r[0], a:r[1], k:r[2], style:r[3], q:r[4], ch:ch, ti:ti, key:ch.id + '|' + ti + '|' + r[0],
+      mel: MELO[ch.id + ':' + ti] || null };
+  });
+});
+var TOTAL_TRACKS = CHARS.reduce(function(n, c){ return n + c.tracks.length; }, 0);
+
+var UI = { filter:'all', charIdx:0, trackIdx:0, started:false };
+var body = document.body;
+var elRecords = $('#records'), elTabs = $('#teamTabs'), elTracklist = $('#tracklist');
+var labelCv = $('#labelCv'), sleeveCv = $('#sleeveCv'), eqCv = $('#eq');
+var playBtn = $('#playBtn');
+
+function curChar(){ return CHARS[UI.charIdx]; }
+function curTrack(){ return curChar().tracks[UI.trackIdx]; }
+
+function kindClass(k){
+  if(k === '主打') return 'k-main';
+  if(k === '私藏') return 'k-sec';
+  if(k === '鋼琴') return 'k-piano';
+  if(k === '日韓') return 'k-jp';
+  return '';
+}
+
+/* 隊伍分頁 */
+var TABS = [
+  { id:'all', label:'全部' }, { id:'A', label:'🔴 紅A' }, { id:'B', label:'🔴 紅B' },
+  { id:'C', label:'🔵 藍A' }, { id:'D', label:'🔵 藍B' }, { id:'Y', label:'🟡 黃組' }
+];
+function renderTabs(){
+  elTabs.innerHTML = '';
+  TABS.forEach(function(t){
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'tab' + (UI.filter === t.id ? ' on' : '');
+    b.textContent = t.label;
+    b.addEventListener('click', function(){
+      UI.filter = t.id; renderTabs(); renderCrate();
+    });
+    elTabs.appendChild(b);
+  });
+}
+/* 唱片櫃 */
+function renderCrate(){
+  elRecords.innerHTML = '';
+  var shown = 0;
+  CHARS.forEach(function(ch, ci){
+    if(UI.filter !== 'all' && ch.team !== UI.filter) return;
+    shown++;
+    var team = TEAMS[ch.team];
+    var b = document.createElement('button');
+    b.type = 'button';
+    var isCur = ci === UI.charIdx;
+    b.className = 'rec-card' + (isCur ? ' on' : '') + (isCur && Player.playing ? ' playing' : '');
+    b.dataset.i = ci;
+    var letter = ch.id === 'ALL' ? '♪' : ch.id;
+    var playingIcon = (isCur && Player.playing)
+      ? '<span class="rc-play" aria-hidden="true"><em></em><em></em><em></em></span>'
+      : '<span class="rc-play" aria-hidden="true">▶</span>';
+    b.innerHTML =
+      '<span class="disc' + (ch.id === 'ALL' ? ' plain' : '') + '" style="--tc:' + team.color + '">' + letter + '</span>' +
+      '<span class="rc-txt"><b>' + (ch.id === 'ALL' ? '全屋輪播' : (ch.id + ' · ' + ch.animal)) + '</b>' +
+      '<i>' + ch.arch + ' · ' + ch.tracks.length + ' 首</i></span>' + playingIcon;
+    b.title = ch.id === 'ALL' ? '全屋一天版合輯' : (team.full + ' — ' + ch.arch);
+    b.addEventListener('click', function(){
+      if(ci === UI.charIdx && Player.playing){ Player.toggle(); return; }
+      selectChar(ci, true);
+    });
+    elRecords.appendChild(b);
+  });
+  var shownTracks = 0;
+  CHARS.forEach(function(ch){ if(UI.filter === 'all' || ch.team === UI.filter) shownTracks += ch.tracks.length; });
+  $('#crateCount').textContent = shown + ' 張 · ' + shownTracks + ' 首';
+}
+
+/* 封套與資訊 */
+function renderSleeve(){
+  var ch = curChar(), team = TEAMS[ch.team];
+  drawSleeve(sleeveCv, ch);
+  var idxNo = UI.charIdx + 1;
+  $('#sleeveTag').textContent = 'NO.' + (idxNo < 10 ? '0' : '') + idxNo + ' / ' + CHARS.length;
+  $('#chLetter').textContent = ch.id === 'ALL' ? '21' : ch.id;
+  $('#chAnimal').textContent = ch.id === 'ALL' ? '全屋輪播合輯' : ch.animal;
+  $('#chArch').textContent = ch.arch;
+  $('#chQuote').textContent = ch.id === 'ALL'
+    ? '一天版的五個時刻：起床、開飯、做飯、深夜、睡前。誰按播放都行，別吵醒 D 就好。'
+    : team.full + '。點右邊清單或下面的曲目，聽聽他們平常在聽什麼。';
+}
+function renderTracklist(){
+  var ch = curChar();
+  elTracklist.innerHTML = '';
+  $('#tlCount').textContent = ch.tracks.length + ' 首 · 點一下播放';
+  ch.tracks.forEach(function(tr, ti){
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'tl-item' + (ti === UI.trackIdx ? ' on' : '');
+    b.innerHTML =
+      '<span class="tl-no">' + (ti === UI.trackIdx && Player.playing ? '♫' : (ti + 1)) + '</span>' +
+      '<span class="tl-txt"><b>' + esc(tr.t) + '</b><i>' + esc(tr.a) + (tr.mel ? '　♪ 真實旋律' : '') + '</i></span>' +
+      '<span class="tl-kind ' + kindClass(tr.k) + '">' + esc(tr.k) + '</span>';
+    b.title = (tr.mel ? '♪ 真實旋律：' + tr.mel.name : tr.q);
+    b.addEventListener('click', function(){
+      if(ti === UI.trackIdx){ Player.toggle(); return; }
+      selectTrack(ti, true);
+    });
+    elTracklist.appendChild(b);
+  });
+}
+function esc(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* 正在播放 */
+function renderNow(){
+  var ch = curChar(), tr = curTrack(), team = TEAMS[ch.team];
+  var kind = $('#npKind');
+  kind.textContent = tr.k; kind.className = 'np-kind ' + kindClass(tr.k);
+  $('#npTitle').textContent = tr.t;
+  $('#npArtist').textContent = tr.a + '　—　' + (ch.id === 'ALL' ? '全屋輪播' : (ch.id + '（' + ch.animal + '）'));
+  $('#npBadge').textContent = ch.id === 'ALL' ? '♪' : ch.id;
+  $('#npBadge').style.setProperty('--tc', team.color);
+  $('#npWho').textContent = ch.id === 'ALL' ? '全屋輪播合輯' : (ch.arch + ' · ' + ch.animal)
+    + (tr.mel ? '　·　♪ 真實旋律：' + tr.mel.name : '　·　原創印象樂句');
+  $('#npWho').title = tr.mel ? ('真實旋律：' + tr.mel.name) : (ch.id === 'ALL' ? '' : ch.arch);
+  drawLabel(labelCv, ch, UI.trackIdx);
+  var rec = $('#record');
+  rec.classList.toggle('slow', tr.style === 'waltz' || tr.style === 'lullaby' || tr.style === 'waltz3'
+    || (tr.mel && tr.mel.beats === 3));
+}
+function renderStatus(){
+  var loop = Player.loop;
+  if(!loop){ $('#stText').textContent = '選一張唱片，按 ▶ 開始'; $('#stKey').textContent = ''; return; }
+  var st = Player.playing ? '正在轉' : (Player.currentElapsed() > 0.01 ? '暫停中' : '準備好了');
+  $('#stText').textContent = st + ' · ' + loop.label + ' · ' + loop.bars + ' 小節'
+    + (Player.autoNext ? (' · 這首播完自動接下一首') : ' · 循環播放中');
+  $('#stKey').textContent = loop.keyText + ' · ' + loop.bpm + ' BPM · '
+    + (loop.real ? ('♪ 真實旋律：' + loop.melName) : '原創印象樂句');
+}
+
+/* 選擇 */
+function selectChar(ci, autoplay){
+  UI.charIdx = ci;
+  UI.started = true;
+  if(!Player.playing && autoplay){
+    UI.trackIdx = 0; loadCurrent(autoplay);
+  } else {
+    UI.trackIdx = 0; loadCurrent(autoplay);
+  }
+  renderCrate(); renderSleeve(); renderTracklist();
+}
+function selectTrack(ti, autoplay){
+  UI.trackIdx = ti; UI.started = true;
+  loadCurrent(autoplay);
+  renderTracklist();
+}
+function loadCurrent(autoplay){
+  var ch = curChar(), tr = curTrack();
+  renderNow();
+  if(autoplay){
+    Player.load(tr);
+    if(!Player.playing) Player.play();
+  } else {
+    /* 若是暫停中，載入新曲目但不自動播放 */
+    if(Player.playing) Player.load(tr);
+    else Player.load(tr);
+  }
+  renderStatus(); renderTracklist(); renderCrate();
+}
+function stepTrack(dir){
+  var ch = curChar();
+  var n = ch.tracks.length;
+  var ti = (UI.trackIdx + dir + n) % n;
+  UI.trackIdx = ti; UI.started = true;
+  loadCurrent(true);
+  renderTracklist();
+  renderNow();
+}
+function nextCharAndPlay(dir){
+  var ci = (UI.charIdx + dir + CHARS.length) % CHARS.length;
+  if(UI.filter !== 'all'){
+    /* 在篩選中自動接歌時，只在該隊裡輪流 */
+    var pool = [];
+    CHARS.forEach(function(c, i){ if(c.team === UI.filter) pool.push(i); });
+    if(pool.length){
+      var k = pool.indexOf(UI.charIdx);
+      if(k < 0) k = 0; else k = (k + dir + pool.length) % pool.length;
+      ci = pool[k];
+    }
+  }
+  UI.charIdx = ci; UI.trackIdx = 0; UI.started = true;
+  loadCurrent(true);
+  renderSleeve(); renderTracklist(); renderCrate();
+}
+function afterTrackEnd(){
+  /* 自動接歌：先把目前的 team 篩選列入考量 */
+  var ch = curChar();
+  if(!Player.autoNext){ return; }
+  if(UI.trackIdx + 1 < ch.tracks.length){
+    UI.trackIdx++;
+    loadCurrent(true);
+    renderTracklist(); renderNow();
+  } else {
+    /* 換下一張唱片的第一首 */
+    var pool = [];
+    CHARS.forEach(function(c, i){ if(UI.filter === 'all' || c.team === UI.filter) pool.push(i); });
+    if(!pool.length) pool = CHARS.map(function(c, i){ return i; });
+    var k = pool.indexOf(UI.charIdx);
+    if(k < 0) k = 0; else k = (k + 1) % pool.length;
+    UI.charIdx = pool[k]; UI.trackIdx = 0;
+    loadCurrent(true);
+    renderSleeve(); renderTracklist(); renderCrate();
+  }
+}
+
+/* 播放狀態 → UI */
+Player.onState = function(playing){
+  body.classList.toggle('is-playing', playing);
+  playBtn.textContent = playing ? '⏸' : '▶';
+  playBtn.setAttribute('aria-label', playing ? '暫停' : '播放');
+  renderCrate();
+  renderTracklist();
+  renderStatus();
+};
+Player.onEnd = function(){ afterTrackEnd(); };
+
+/* 進度條 */
+var prog = $('#prog'), progFill = $('#progFill'), progKnob = $('#progKnob');
+function updateProgress(){
+  var loop = Player.loop;
+  if(loop){
+    var totalSec, curSec, ratio;
+    if(Player.autoNext){
+      totalSec = loop.loopDur * loop.loops;
+      curSec = Player.currentElapsed() * loop.beatDur;
+      ratio = clamp(curSec / totalSec, 0, 1);
+      $('#tFlag').textContent = '↻ ' + loop.loops + ' 輪';
+    } else {
+      totalSec = loop.loopDur;
+      curSec = Player.currentElapsed() * loop.beatDur;
+      ratio = clamp(curSec / totalSec, 0, 1);
+      $('#tFlag').textContent = '↻ 循環';
+    }
+    progFill.style.width = (ratio * 100).toFixed(2) + '%';
+    progKnob.style.left = (ratio * 100).toFixed(2) + '%';
+    $('#tCur').textContent = fmtTime(curSec);
+    $('#tTot').textContent = fmtTime(totalSec);
+  }
+  requestAnimationFrame(updateProgress);
+}
+
+/* 頻譜 */
+var eqCtx = eqCv.getContext('2d');
+var eqBars = new Float32Array(40);
+var eqFreq = null;
+function sizeEq(){
+  var dpr = Math.min(window.devicePixelRatio || 1, 2);
+  var w = eqCv.clientWidth || 300, h = 46;
+  if(eqCv.width !== Math.round(w * dpr) || eqCv.height !== Math.round(h * dpr)){
+    eqCv.width = Math.round(w * dpr); eqCv.height = Math.round(h * dpr);
+  }
+  eqCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+function drawEq(){
+  requestAnimationFrame(drawEq);
+  sizeEq();
+  var W = eqCv.clientWidth || 300, H = 46;
+  eqCtx.clearRect(0, 0, W, H);
+  var an = Player.analyser, data = null;
+  if(an && Player.playing){
+    if(!eqFreq || eqFreq.length !== an.frequencyBinCount) eqFreq = new Uint8Array(an.frequencyBinCount);
+    an.getByteFrequencyData(eqFreq);
+  }
+  var n = eqBars.length, bw = W / n;
+  var teamColor = (TEAMS[curChar().team] || TEAMS.ALL).color;
+  for(var i=0;i<n;i++){
+    var target = 0;
+    if(eqFreq){
+      var k = Math.floor(Math.pow(i / n, 1.4) * (eqFreq.length * 0.72));
+      target = eqFreq[Math.min(eqFreq.length - 1, k)] / 255;
+      target = Math.pow(target, 1.2);
+    }
+    eqBars[i] += (target - eqBars[i]) * (target > eqBars[i] ? 0.5 : 0.12);
+    var h = Math.max(2, eqBars[i] * (H - 12));
+    var x = i * bw + 2, y = H - 5 - h;
+    var grd = eqCtx.createLinearGradient(0, H, 0, 0);
+    grd.addColorStop(0, hexA(teamColor, .85));
+    grd.addColorStop(1, 'rgba(243,211,154,.95)');
+    eqCtx.fillStyle = grd;
+    var w = Math.max(2, bw - 4);
+    if(eqCtx.roundRect){ eqCtx.beginPath(); eqCtx.roundRect(x, y, w, h, 2.5); eqCtx.fill(); }
+    else eqCtx.fillRect(x, y, w, h);
+  }
+}
+
+/* ── 事件 ── */
+playBtn.addEventListener('click', function(){
+  if(!UI.started){ UI.started = true; UI.charIdx = 0; UI.trackIdx = 0; loadCurrent(true); renderSleeve(); return; }
+  Player.toggle();
+});
+$('#prevBtn').addEventListener('click', function(){ stepTrack(-1); });
+$('#nextBtn').addEventListener('click', function(){ stepTrack(1); });
+$('#randBtn').addEventListener('click', function(){ randomPick(); });
+$('#autoBtn').addEventListener('click', function(){
+  var on = !Player.autoNext;
+  Player.setAutoNext(on);
+  syncAutoBtn();
+  toast(on ? '🔁 自動接歌打開了：一首播完會自己接下一首。' : '↻ 自動接歌關了：這一首會一直循環，直到你換歌。');
+  renderStatus();
+});
+function syncAutoBtn(){
+  var b = $('#autoBtn');
+  b.textContent = Player.autoNext ? '🔁 自動接歌：開' : '↻ 自動接歌：關';
+  b.classList.toggle('off', !Player.autoNext);
+}
+function randomPick(){
+  var pool = [];
+  CHARS.forEach(function(ch, ci){ if(UI.filter === 'all' || ch.team === UI.filter) pool.push(ci); });
+  if(!pool.length) pool = CHARS.map(function(c, i){ return i; });
+  var ci = pool[Math.floor(Math.random() * pool.length)];
+  var ch = CHARS[ci];
+  var ti = Math.floor(Math.random() * ch.tracks.length);
+  UI.charIdx = ci; UI.trackIdx = ti; UI.started = true;
+  loadCurrent(true);
+  renderSleeve(); renderTracklist(); renderCrate();
+  toast('🎲 隨機點歌：' + (ch.id === 'ALL' ? '全屋輪播' : (ch.id + ' · ' + ch.animal)) + '《' + ch.tracks[ti].t + '》');
+}
+
+prog.addEventListener('click', function(e){
+  if(!Player.loop) return;
+  var r = prog.getBoundingClientRect();
+  Player.seekRatio((e.clientX - r.left) / r.width);
+});
+$('#vol').addEventListener('input', function(e){
+  Player.setVolume((+e.target.value) / 100);
+});
+window.addEventListener('keydown', function(e){
+  var tag = (e.target && e.target.tagName) || '';
+  if(/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+  if(e.code === 'Space' || e.key === ' '){
+    e.preventDefault();
+    if(!UI.started){ UI.started = true; loadCurrent(true); renderSleeve(); }
+    else Player.toggle();
+  } else if(e.key === 'ArrowLeft'){ e.preventDefault(); stepTrack(-1); }
+  else if(e.key === 'ArrowRight'){ e.preventDefault(); stepTrack(1); }
+  else if(e.key === 'r' || e.key === 'R'){ randomPick(); }
+});
+
+/* 初始 */
+renderTabs();
+renderCrate();
+renderSleeve();
+renderTracklist();
+renderNow();
+renderStatus();
+syncAutoBtn();
+/* 第一張唱片先「放在唱盤上」，但不自動出聲（等使用者按播放） */
+(function initFirst(){
+  var tr = curTrack();
+  Player.load(tr);
+  renderNow(); renderStatus();
+})();
+updateProgress();
+drawEq();
+
+/* 測試 / 除錯用（不影響遊玩）：?track=H-1 直接指定，?autoplay=1 自動播 */
+(function bootQuery(){
+  try{
+    var q = location.search || '';
+    var m = /[?&]char=([A-Za-z]+)/.exec(q);
+    if(m){
+      var id = m[1].toUpperCase();
+      for(var i=0;i<CHARS.length;i++){ if(CHARS[i].id === id){ UI.charIdx = i; break; } }
+      var mt = /[?&]ti=(\d+)/.exec(q);
+      UI.trackIdx = mt ? clamp(+mt[1], 0, curChar().tracks.length - 1) : 0;
+      UI.started = true;
+      loadCurrent(false);
+      renderSleeve(); renderTracklist(); renderCrate();
+    }
+  }catch(e){}
+})();
+
+window.__vinyl = {
+  CHARS: CHARS, STYLES: STYLES, TEAMS: TEAMS, Player: Player, UI: UI,
+  genLoop: genLoop,
+  selectChar: selectChar, selectTrack: selectTrack, stepTrack: stepTrack,
+  nextCharAndPlay: nextCharAndPlay, randomPick: randomPick, afterTrackEnd: afterTrackEnd,
+  drawSleeve: drawSleeve, drawLabel: drawLabel, TOTAL_TRACKS: TOTAL_TRACKS
+};
+})();
+</script>
+</body>
+</html>
